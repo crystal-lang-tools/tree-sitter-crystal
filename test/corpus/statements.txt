@@ -1955,3 +1955,107 @@ end
               (pointer_type
                 (constant))
               (constant))))))))
+
+=================================================================
+compiler syntax for shorthand parameters and foreign declarations
+:language(crystal)
+=================================================================
+
+class Example
+  def initialize(@value : T, &@callback : T -> T) forall T
+    @value = @callback.call(@value)
+  end
+
+  def update(@other)
+  end
+end
+
+module Container(*T)
+end
+
+lib Platform
+  struct Pair
+    left, right : Int32
+  end
+
+  fun Open = "open"(Int32, flags : Int32) : Int32
+end
+
+private macro dispatch(*args, **kwargs, &block)
+  {{block}}
+end
+
+---
+
+(expressions
+  (class_def
+    name: (constant)
+    body: (expressions
+      (method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (instance_var)
+            type: (constant))
+          (block_param
+            name: (instance_var)
+            type: (proc_type
+              (constant)
+              return: (constant))))
+        forall: (forall
+          (constant))
+        body: (expressions
+          (assign
+            lhs: (instance_var)
+            rhs: (call
+              receiver: (instance_var)
+              method: (identifier)
+              arguments: (argument_list
+                (instance_var))))))
+      (method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (instance_var))))))
+  (module_def
+    name: (generic_type
+      (constant)
+      params: (param_list
+        (splat
+          (constant)))))
+  (lib_def
+    name: (constant)
+    body: (expressions
+      (c_struct_def
+        name: (constant)
+        body: (expressions
+          (c_struct_fields
+            name: (identifier)
+            name: (identifier)
+            type: (constant))))
+      (fun_def
+        name: (constant)
+        real_name: (string
+          (literal_content))
+        params: (param_list
+          (constant)
+          (fun_param
+            name: (identifier)
+            type: (constant)))
+        type: (constant))))
+  (visibility_modifier
+    visibility: (private)
+    (macro_def
+      name: (identifier)
+      params: (param_list
+        (splat_param
+          name: (identifier))
+        (double_splat_param
+          name: (identifier))
+        (block_param
+          name: (identifier)))
+      body: (expressions
+        (macro_content)
+        (macro_expression
+          (identifier))
+        (macro_content)))))

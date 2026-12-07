@@ -858,7 +858,8 @@ class SExpVisitor < Crystal::Visitor
         end
 
         field "body" do
-          if (body = node.body).is_a?(Expressions)
+          body = node.body
+          unless body.is_a?(Nop)
             in_node("expressions") do
               field_name = if node.union?
                              "union_fields"
@@ -866,12 +867,16 @@ class SExpVisitor < Crystal::Visitor
                              "c_struct_fields"
                            end
 
-              body.expressions.each do |member|
-                case member
-                when TypeDeclaration
+              members = body.is_a?(Expressions) ? body.expressions : [body] of ASTNode
+              members.chunk_while do |left, right|
+                left.is_a?(TypeDeclaration) && right.is_a?(TypeDeclaration) &&
+                  left.declared_type.same?(right.declared_type)
+              end.each do |group|
+                member = group.first
+                if member.is_a?(TypeDeclaration)
                   in_node(field_name) do
                     field "name" do
-                      print_node("identifier")
+                      group.each { print_node("identifier") }
                     end
 
                     field "type" do
@@ -949,12 +954,15 @@ class SExpVisitor < Crystal::Visitor
   def visit(node : FunDef)
     in_node("fun_def") do
       field "name" do
-        print_node("identifier")
+        print_node(node.name.matches?(/\A[\p{Lu}\p{Lt}]/) ? "constant" : "identifier")
       end
 
       field "real_name" do
-        next if node.real_name == node.name
-        if node.real_name.starts_with?(/[A-Z]/)
+        alias_source = source_at(node.name_location).try &.[node.name.size..].lstrip
+        next if node.real_name == node.name && !alias_source.try(&.starts_with?('='))
+        if alias_source.try &.matches?(/\A=\s*["%]/)
+          in_node("string") { print_node("literal_content") unless node.real_name.empty? }
+        elsif node.real_name.starts_with?(/[A-Z]/)
           print_node("constant")
         else
           print_node("identifier")
@@ -966,9 +974,13 @@ class SExpVisitor < Crystal::Visitor
       field "params" do
         if node.args.size > 0
           in_node("param_list") do
-            node.args.each_with_index do |arg, i|
-              alias_next_node!("fun_param")
-              arg.accept self
+            node.args.each do |arg|
+              if arg.name.empty?
+                arg.restriction.try &.accept(self)
+              else
+                alias_next_node!("fun_param")
+                arg.accept self
+              end
             end
           end
         end
