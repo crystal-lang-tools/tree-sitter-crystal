@@ -12,12 +12,10 @@ big/number.cr
 bit_array.cr
 channel.cr
 channel/select.cr
-channel/select/select_action.cr
 channel/select/timeout_action.cr
 char.cr
 char/reader.cr
 colorize.cr
-comparable.cr
 compiler/crystal/annotatable.cr
 compiler/crystal/codegen/abi/x86_64.cr
 compiler/crystal/codegen/ast.cr
@@ -258,14 +256,10 @@ fiber/list.cr
 file.cr
 file/tempfile.cr
 file_utils.cr
-float/fast_float/decimal_to_binary.cr
 float/fast_float/digit_comparison.cr
-float/fast_float/float_common.cr
-float/fast_float/parse_number.cr
 float/printer.cr
 float/printer/cached_powers.cr
 float/printer/dragonbox.cr
-float/printer/dragonbox_cache.cr
 float/printer/grisu3.cr
 float/printer/hexfloat.cr
 float/printer/ryu_printf_table.cr

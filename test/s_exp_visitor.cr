@@ -742,29 +742,7 @@ class SExpVisitor < Crystal::Visitor
 
     with_visibility_modifier(node) do
       in_node(node_type) do
-        field "name" do
-          if (type_vars = node.type_vars)
-            in_node("generic_type") do
-              node.name.accept self
-
-              field "params" do
-                in_node("param_list") do
-                  splat_index = node.splat_index || -1
-
-                  type_vars.each_with_index do |_type_var, i|
-                    if i == splat_index
-                      in_node("splat") { print_node("constant") }
-                    else
-                      print_node("constant")
-                    end
-                  end
-                end
-              end
-            end
-          else
-            node.name.accept self
-          end
-        end
+        type_def_name(node)
 
         field "superclass" { node.superclass.try(&.accept self) }
 
@@ -778,15 +756,37 @@ class SExpVisitor < Crystal::Visitor
   def visit(node : ModuleDef)
     with_visibility_modifier(node) do
       in_node("module_def") do
-        field "name" do
-          node.name.accept self
-        end
+        type_def_name(node)
 
         body_field(node.body)
       end
     end
 
     false
+  end
+
+  def type_def_name(node : ClassDef | ModuleDef)
+    field "name" do
+      if (type_vars = node.type_vars)
+        in_node("generic_type") do
+          node.name.accept self
+
+          field "params" do
+            in_node("param_list") do
+              type_vars.each_with_index do |_type_var, i|
+                if i == node.splat_index
+                  in_node("splat") { print_node("constant") }
+                else
+                  print_node("constant")
+                end
+              end
+            end
+          end
+        end
+      else
+        node.name.accept self
+      end
+    end
   end
 
   def visit(node : LibDef)
