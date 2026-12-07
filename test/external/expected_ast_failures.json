@@ -366,12 +366,6 @@
     "fingerprint": "647c5d89e03942ab576aafdb20e0a041ea7dc1acb39cbebdd601131319ec413b"
   },
   {
-    "repo": "crystallabs/bindgen",
-    "path": "src/bindgen/call_builder/crystal_superclass_init.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "fcb9ecb2cb57930b045ede1d2c15b0a35be158d33b6468535265324d7a8df647"
-  },
-  {
     "repo": "Axentro/Axentro",
     "path": "src/cli/axe/client.cr",
     "kind": "tree_mismatch",
@@ -574,6 +568,12 @@
     "path": "src/gori/tui/runner.cr",
     "kind": "tree_mismatch",
     "fingerprint": "073f68db7f5a864166a72a62bcf982315da273baf15a1fa64a3364ea201a1296"
+  },
+  {
+    "repo": "straight-shoota/crinja",
+    "path": "spec/lib/tests_spec.cr",
+    "kind": "tree_mismatch",
+    "fingerprint": "61732d648195d2af5a1d37d85a2f0d2aca5813aacb992672d39df5fde104367a"
   },
   {
     "repo": "straight-shoota/crinja",

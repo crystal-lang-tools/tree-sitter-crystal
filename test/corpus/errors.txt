@@ -536,3 +536,22 @@ Foo { a: 1 }
         (ERROR)
         arguments: (argument_list
           (integer))))))
+
+================================================================
+Continued percent strings require the original closing delimiter
+================================================================
+
+message = %(first) \
+  %[second]
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (chained_string
+      (string
+        (literal_content))
+      (string
+        (literal_content)
+        (MISSING """)))))

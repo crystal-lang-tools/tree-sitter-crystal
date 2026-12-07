@@ -2588,18 +2588,84 @@
       ]
     },
     "chained_string": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "string"
+            },
+            {
+              "type": "REPEAT1",
+              "content": {
+                "type": "SYMBOL",
+                "name": "string"
+              }
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "string_percent_literal"
+              },
+              "named": true,
+              "value": "string"
+            },
+            {
+              "type": "REPEAT1",
+              "content": {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_continued_percent_string"
+                },
+                "named": true,
+                "value": "string"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "_continued_percent_string": {
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "string"
-        },
-        {
-          "type": "REPEAT1",
+          "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "string"
-          }
+            "name": "_continued_percent_string_start"
+          },
+          "named": false,
+          "value": "\""
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_string_percent_literal_content"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_percent_literal_end"
+          },
+          "named": false,
+          "value": "\""
         }
       ]
     },
@@ -16198,6 +16264,10 @@
     {
       "type": "SYMBOL",
       "name": "_string_percent_literal_start"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_continued_percent_string_start"
     },
     {
       "type": "SYMBOL",

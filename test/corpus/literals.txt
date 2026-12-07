@@ -2547,3 +2547,44 @@ Explicit root-qualified array element types
   (array
     (symbol
       (literal_content))))
+
+==========================================
+Percent strings continued on the next line
+:language(crystal)
+==========================================
+
+message = %(first) \
+  %(#{second}) \
+  %(third)
+pipe = %Q|first| \
+  %Q|second|
+result = %(left) % variable
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (chained_string
+      (string
+        (literal_content))
+      (string
+        (interpolation
+          (identifier)))
+      (string
+        (literal_content))))
+  (assign
+    lhs: (identifier)
+    rhs: (chained_string
+      (string
+        (literal_content))
+      (string
+        (literal_content))))
+  (assign
+    lhs: (identifier)
+    rhs: (call
+      receiver: (string
+        (literal_content))
+      method: (operator)
+      arguments: (argument_list
+        (identifier)))))

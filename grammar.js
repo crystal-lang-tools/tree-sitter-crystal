@@ -123,6 +123,7 @@ module.exports = grammar({
     $._command_literal_end,
 
     $._string_percent_literal_start,
+    $._continued_percent_string_start,
     $._command_percent_literal_start,
     $._string_array_percent_literal_start,
     $._symbol_array_percent_literal_start,
@@ -772,7 +773,19 @@ module.exports = grammar({
     // Represents multiple strings joined by line continuations. $._line_continuation is
     // not actually included here because it doesn't play with `extras`, see
     // https://github.com/tree-sitter/tree-sitter/issues/1950
-    chained_string: $ => seq($.string, repeat1($.string)),
+    chained_string: $ => choice(
+      seq($.string, repeat1($.string)),
+      seq(
+        alias($.string_percent_literal, $.string),
+        repeat1(alias($._continued_percent_string, $.string)),
+      ),
+    ),
+
+    _continued_percent_string: $ => seq(
+      alias($._continued_percent_string_start, '"'),
+      optional($._string_percent_literal_content),
+      alias($._percent_literal_end, '"'),
+    ),
 
     ignored_backslash: $ => {
       return token.immediate(seq('\\',

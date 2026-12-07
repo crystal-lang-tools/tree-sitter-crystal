@@ -88,6 +88,7 @@ enum Token {
     COMMAND_LITERAL_END,
 
     STRING_PERCENT_LITERAL_START,
+    CONTINUED_PERCENT_STRING_START,
     COMMAND_PERCENT_LITERAL_START,
     STRING_ARRAY_PERCENT_LITERAL_START,
     SYMBOL_ARRAY_PERCENT_LITERAL_START,
@@ -192,6 +193,7 @@ typedef struct MacroState MacroState;
 struct State {
     bool has_leading_whitespace;
     bool previous_line_continued;
+    uint8_t previous_percent_opener;
 
     MacroState macro_state;
 
@@ -2014,11 +2016,10 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
         return true;
     }
 
-    // The previous_line_continued flag only matters for check_for_heredoc_start,
-    // so it can now be cleared.
-    if (state->previous_line_continued) {
-        state->previous_line_continued = false;
-    }
+    bool continued_line = state->previous_line_continued;
+    uint8_t previous_percent_opener = state->previous_percent_opener;
+    state->previous_line_continued = false;
+    state->previous_percent_opener = 0;
 
     if ((valid_symbols[DELIMITED_STRING_CONTENTS] || valid_symbols[MACRO_STRING_CONTENTS]) && HAS_ACTIVE_LITERAL(state)) {
         switch (scan_string_contents(state, lexer, valid_symbols)) {
@@ -2076,7 +2077,10 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
     if (valid_symbols[PERCENT_LITERAL_END] && HAS_ACTIVE_LITERAL(state)) {
         if (lexer->lookahead == ACTIVE_LITERAL(state)->closing_char) {
             lex_advance(lexer);
-            (void)POP_LITERAL(state);
+            PercentLiteral literal = POP_LITERAL(state);
+            if (literal.type == STRING || literal.type == STRING_NO_ESCAPE) {
+                state->previous_percent_opener = (uint8_t)literal.opening_char;
+            }
             lexer->result_symbol = PERCENT_LITERAL_END;
             return true;
         }
@@ -2772,14 +2776,15 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 return false;
             }
 
-            if (valid_symbols[STRING_PERCENT_LITERAL_START]
+            bool continued_string = continued_line && previous_percent_opener && valid_symbols[CONTINUED_PERCENT_STRING_START];
+            if (valid_symbols[STRING_PERCENT_LITERAL_START] || continued_string
                 || valid_symbols[COMMAND_PERCENT_LITERAL_START]
                 || valid_symbols[STRING_ARRAY_PERCENT_LITERAL_START]
                 || valid_symbols[SYMBOL_ARRAY_PERCENT_LITERAL_START]
                 || valid_symbols[REGEX_PERCENT_LITERAL_START]) {
 
                 LiteralType type = STRING;
-                Token return_symbol = STRING_PERCENT_LITERAL_START;
+                Token return_symbol = continued_string ? CONTINUED_PERCENT_STRING_START : STRING_PERCENT_LITERAL_START;
 
                 switch (lexer->lookahead) {
                     case 'Q':
@@ -2850,6 +2855,10 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                     }
 
                     lexer->result_symbol = return_symbol;
+                    if (return_symbol == CONTINUED_PERCENT_STRING_START) {
+                        opening_char = previous_percent_opener;
+                        closing_char = percent_closing_char(opening_char);
+                    }
 
                     if (state->literals.size >= MAX_LITERAL_COUNT) {
                         // Instead of overflowing the state (and accessing out-of-bounds memory)
@@ -2947,6 +2956,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                     lex_advance(lexer);
                     lexer->result_symbol = LINE_CONTINUATION;
                     state->previous_line_continued = true;
+                    state->previous_percent_opener = previous_percent_opener;
                     return true;
                 }
             }
@@ -3335,6 +3345,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(COMMAND_LITERAL_START);
     LOG_SYMBOL(COMMAND_LITERAL_END);
     LOG_SYMBOL(STRING_PERCENT_LITERAL_START);
+    LOG_SYMBOL(CONTINUED_PERCENT_STRING_START);
     LOG_SYMBOL(COMMAND_PERCENT_LITERAL_START);
     LOG_SYMBOL(STRING_ARRAY_PERCENT_LITERAL_START);
     LOG_SYMBOL(SYMBOL_ARRAY_PERCENT_LITERAL_START);
@@ -3409,6 +3420,7 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
 
     buffer[offset++] = (char)state->has_leading_whitespace;
     buffer[offset++] = (char)state->previous_line_continued;
+    buffer[offset++] = (char)state->previous_percent_opener;
 
     buffer[offset++] = (char)state->macro_state.in_comment;
     buffer[offset++] = (char)state->macro_state.non_modifier_keyword_can_begin;
@@ -3451,7 +3463,7 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
 
 #if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
 static_assert(
-    2                                                    // boolean variables
+    3                                                    // whitespace and continuation state
             + sizeof(MacroState)                         // macro state
             + 1                                          // literals count
             + sizeof(PercentLiteral) * MAX_LITERAL_COUNT // each literal
@@ -3479,6 +3491,7 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
         // case we just finish resetting the state.
         state->has_leading_whitespace = false;
         state->previous_line_continued = false;
+        state->previous_percent_opener = 0;
 
         reset_macro_state(state);
         return;
@@ -3487,6 +3500,7 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
     size_t offset = 0;
     state->has_leading_whitespace = (bool)buffer[offset++];
     state->previous_line_continued = (bool)buffer[offset++];
+    state->previous_percent_opener = (uint8_t)buffer[offset++];
 
     state->macro_state.in_comment = (bool)buffer[offset++];
     state->macro_state.non_modifier_keyword_can_begin = (bool)buffer[offset++];
