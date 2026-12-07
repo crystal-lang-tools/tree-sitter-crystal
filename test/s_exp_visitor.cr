@@ -538,6 +538,7 @@ class SExpVisitor < Crystal::Visitor
 
   def visit(node : Def)
     def_type = node.abstract? ? "abstract_method_def" : "method_def"
+    shorthand, body = method_shorthand_params(node)
 
     with_visibility_modifier(node) do
       in_node(def_type) do
@@ -546,58 +547,115 @@ class SExpVisitor < Crystal::Visitor
         end
 
         field "name" do
-          if operator? node.name
+          if operator?(node.name) || node.name == "`"
             print_node("operator")
           else
             print_node("identifier")
           end
         end
 
-        field "params" do
-          if node.args.size > 0 || node.double_splat
-            in_node("param_list") do
-              splat_index = node.splat_index || -1
-
-              node.args.each_with_index do |arg, i|
-                if i == splat_index
-                  alias_next_node!("splat_param")
-                end
-                arg.accept self
-              end
-
-              if (double_splat = node.double_splat)
-                alias_next_node!("double_splat_param")
-                double_splat.accept(self)
-              end
-            end
-          end
-        end
+        definition_params(node, shorthand)
 
         field "type" do
           node.return_type.try &.accept self
         end
 
-        field "forall" do
-          # TODO
+        if (free_vars = node.free_vars)
+          field "forall" do
+            in_node("forall") do
+              free_vars.each { print_node("constant") }
+            end
+          end
         end
 
-        body_field(node.body)
+        body_field(body)
       end
     end
 
     false
   end
 
+  def definition_params(node : Def | Macro, shorthand : Hash(String, ASTNode)? = nil)
+    return if node.args.empty? && !node.double_splat && !node.block_arg
+
+    field "params" do
+      in_node("param_list") do
+        node.args.each_with_index do |arg, i|
+          alias_next_node!("splat_param") if i == node.splat_index
+          visit_arg(arg, shorthand.try &.[arg.name]?)
+        end
+
+        if (arg = node.double_splat)
+          alias_next_node!("double_splat_param")
+          visit_arg(arg, shorthand.try &.[arg.name]?)
+        end
+
+        if (arg = node.block_arg)
+          alias_next_node!("block_param")
+          visit_arg(arg, shorthand.try &.[arg.name]?)
+        end
+      end
+    end
+  end
+
+  # The compiler inserts assignments for parameters such as `@value`. They
+  # carry the parameter's location and precede the written method body.
+  def method_shorthand_params(node : Def)
+    args = node.args.dup
+    node.double_splat.try { |arg| args << arg }
+    node.block_arg.try { |arg| args << arg }
+    params = args.to_h { |arg| {arg.name, arg} }
+    shorthand = {} of String => ASTNode
+    handler = node.body.as?(ExceptionHandler)
+    body = handler.try(&.body) || node.body
+    expressions = body.is_a?(Expressions) ? body.expressions : [body]
+
+    expressions.each do |expression|
+      break unless expression.is_a?(Assign)
+      target, value = expression.target, expression.value
+      break unless target.is_a?(InstanceVar | ClassVar) && value.is_a?(Var)
+      arg = params[value.name]?
+      break unless arg && value.location && value.location == arg.location
+      shorthand[value.name] = target
+    end
+
+    if shorthand.empty?
+      return {shorthand, node.body}
+    end
+
+    body = Expressions.from(expressions.skip(shorthand.size))
+    if handler
+      handler = handler.dup
+      handler.body = body
+      body = handler
+    end
+    {shorthand, body}
+  end
+
   def visit(node : Arg)
+    visit_arg(node)
+  end
+
+  def visit_arg(node : Arg, shorthand : ASTNode? = nil)
     in_node("param") do
+      node.parsed_annotations.try &.each &.accept(self)
+
       field "extern_name" do
-        if node.external_name != node.name
+        implicit_name = case shorthand
+                        when InstanceVar, ClassVar then shorthand.name.lstrip('@')
+                        else                            node.name
+                        end
+        if node.external_name != node.name && node.external_name != implicit_name
           print_node("identifier")
         end
       end
 
       field "name" do
-        print_node("identifier")
+        if shorthand
+          shorthand.accept(self)
+        elsif !node.name.empty?
+          print_node("identifier")
+        end
       end
 
       field "type" do
@@ -1949,39 +2007,19 @@ class SExpVisitor < Crystal::Visitor
   ########
 
   def visit(node : Macro)
-    in_node("macro_def") do
-      field "visibility" do
-        case node.visibility
-        in .public?
-        in .protected? then print_node("protected")
-        in .private?   then print_node("private")
-        end
-      end
-
-      field "name" do
-        if operator? node.name
-          print_node("operator")
-        else
-          print_node("identifier")
-        end
-      end
-
-      field "params" do
-        if node.args.size > 0
-          in_node("param_list") do
-            splat_index = node.splat_index || -1
-
-            node.args.each_with_index do |arg, i|
-              if i == splat_index
-                alias_next_node!("splat_param")
-              end
-              arg.accept self
-            end
+    with_visibility_modifier(node) do
+      in_node("macro_def") do
+        field "name" do
+          if operator? node.name
+            print_node("operator")
+          else
+            print_node("identifier")
           end
         end
-      end
 
-      body_field(node.body)
+        definition_params(node)
+        body_field(node.body)
+      end
     end
 
     false

@@ -75,6 +75,9 @@ class TreeSitterParseCleaner
       content = strip_node(content, node_name)
     end
 
+    # A body containing only comments has no compiler expressions.
+    content = content.gsub(/\s*body: \(expressions\)/, "")
+
     RENAMED_NODES.each do |old_name, new_name|
       content = rename_node(content, old_name, new_name)
     end
