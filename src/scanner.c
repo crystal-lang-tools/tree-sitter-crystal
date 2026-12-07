@@ -3136,11 +3136,17 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 if (argument_name && lexer->lookahead == 'n') {
                     return scan_keyword_name(lexer, "n", false, true);
                 }
-                if (lexer->lookahead != 'f' || (!valid_symbols[REGULAR_IF_KEYWORD] && !valid_symbols[MODIFIER_IF_KEYWORD])) {
+                if (lexer->lookahead != 'f') {
                     return false;
                 }
 
                 lex_advance(lexer);
+                if (argument_name && lexer->lookahead == ':') {
+                    return scan_keyword_name(lexer, "", false, true);
+                }
+                if (!valid_symbols[REGULAR_IF_KEYWORD] && !valid_symbols[MODIFIER_IF_KEYWORD]) {
+                    return false;
+                }
                 if (next_char_is_identifier(lexer)) {
                     // This is some other identifier, not 'if'
                     return false;
@@ -3213,7 +3219,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 if (argument_name && lexer->lookahead == 't') {
                     return scan_keyword_name(lexer, "til", false, true);
                 }
-                if (lexer->lookahead != 'l' || (!valid_symbols[REGULAR_UNLESS_KEYWORD] && !valid_symbols[MODIFIER_UNLESS_KEYWORD])) {
+                if (lexer->lookahead != 'l') {
                     return false;
                 }
                 lex_advance(lexer);
@@ -3224,6 +3230,12 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 if (lexer->lookahead != 's') { return false; }
 
                 lex_advance(lexer);
+                if (argument_name && lexer->lookahead == ':') {
+                    return scan_keyword_name(lexer, "", false, true);
+                }
+                if (!valid_symbols[REGULAR_UNLESS_KEYWORD] && !valid_symbols[MODIFIER_UNLESS_KEYWORD]) {
+                    return false;
+                }
                 if (next_char_is_identifier(lexer)) {
                     // This is some other identifier, not 'unless'
                     return false;

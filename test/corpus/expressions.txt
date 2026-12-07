@@ -6194,3 +6194,38 @@ value = (start..)[1]
       method: (operator)
       arguments: (argument_list
         (integer)))))
+
+================================
+If and unless as named arguments
+:language(crystal)
+================================
+
+before_save(if: :enabled?, unless: :skip?) do
+  save
+end
+value if ready
+value unless waiting
+
+---
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (symbol
+          (literal_content)))
+      (named_expr
+        name: (identifier)
+        (symbol
+          (literal_content))))
+    block: (block
+      body: (expressions
+        (identifier))))
+  (modifier_if
+    then: (identifier)
+    cond: (identifier))
+  (modifier_unless
+    then: (identifier)
+    cond: (identifier)))
