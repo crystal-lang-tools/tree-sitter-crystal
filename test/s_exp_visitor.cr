@@ -1112,7 +1112,11 @@ class SExpVisitor < Crystal::Visitor
     in_node(node.class.to_s.split("::").last.underscore) do
       if (exp = node.exp)
         in_node("argument_list") do
-          exp.accept self
+          if exp.is_a?(TupleLiteral) && !source_at(exp.location).try(&.starts_with?('{'))
+            exp.elements.each &.accept(self)
+          else
+            exp.accept self
+          end
         end
       end
     end

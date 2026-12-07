@@ -5692,3 +5692,56 @@ end
           (identifier)))
       (expressions
         (identifier)))))
+
+===============================
+short-circuit control transfers
+:language(crystal)
+===============================
+
+def fallback(value)
+  value || return 1, 2
+  value && return {3, 4}
+  loop do
+    value || next
+    value && break 2
+  end
+end
+
+---
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (or
+        (identifier)
+        (operator)
+        (return
+          (argument_list
+            (integer)
+            (integer))))
+      (and
+        (identifier)
+        (operator)
+        (return
+          (argument_list
+            (tuple
+              (integer)
+              (integer)))))
+      (call
+        method: (identifier)
+        block: (block
+          body: (expressions
+            (or
+              (identifier)
+              (operator)
+              (next))
+            (and
+              (identifier)
+              (operator)
+              (break
+                (argument_list
+                  (integer))))))))))

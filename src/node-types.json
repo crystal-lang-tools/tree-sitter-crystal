@@ -333,6 +333,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -461,6 +465,10 @@
           "named": true
         },
         {
+          "type": "next",
+          "named": true
+        },
+        {
           "type": "nil",
           "named": true
         },
@@ -506,6 +514,10 @@
         },
         {
           "type": "regex",
+          "named": true
+        },
+        {
+          "type": "return",
           "named": true
         },
         {
@@ -14437,6 +14449,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -14565,6 +14581,10 @@
           "named": true
         },
         {
+          "type": "next",
+          "named": true
+        },
+        {
           "type": "nil",
           "named": true
         },
@@ -14610,6 +14630,10 @@
         },
         {
           "type": "regex",
+          "named": true
+        },
+        {
+          "type": "return",
           "named": true
         },
         {

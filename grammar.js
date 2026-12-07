@@ -475,7 +475,10 @@ module.exports = grammar({
       $.modifier_unless,
       $.modifier_rescue,
       $.modifier_ensure,
+      $._control_transfer,
+    ),
 
+    _control_transfer: $ => choice(
       $.return,
       $.next,
       $.break,
@@ -2401,12 +2404,12 @@ module.exports = grammar({
     and: $ => prec.left('logical_and_operator', seq(
       $._expression,
       alias('&&', $.operator),
-      $._expression,
+      choice($._expression, $._control_transfer),
     )),
     or: $ => prec.left('logical_or_operator', seq(
       $._expression,
       alias('||', $.operator),
-      $._expression,
+      choice($._expression, $._control_transfer),
     )),
 
     additive_operator: $ => {

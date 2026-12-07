@@ -371,6 +371,15 @@
         },
         {
           "type": "SYMBOL",
+          "name": "_control_transfer"
+        }
+      ]
+    },
+    "_control_transfer": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "return"
         },
         {
@@ -11056,8 +11065,17 @@
             "value": "operator"
           },
           {
-            "type": "SYMBOL",
-            "name": "_expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_control_transfer"
+              }
+            ]
           }
         ]
       }
@@ -11082,8 +11100,17 @@
             "value": "operator"
           },
           {
-            "type": "SYMBOL",
-            "name": "_expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_control_transfer"
+              }
+            ]
           }
         ]
       }

@@ -45,7 +45,6 @@ compiler/crystal/command/env.cr
 compiler/crystal/command/format.cr
 compiler/crystal/command/repl.cr
 compiler/crystal/compiler.cr
-compiler/crystal/config.cr
 compiler/crystal/crystal_path.cr
 compiler/crystal/exception.cr
 compiler/crystal/ffi/call_interface.cr
@@ -62,7 +61,6 @@ compiler/crystal/interpreter/local_vars_gatherer.cr
 compiler/crystal/interpreter/multidispatch.cr
 compiler/crystal/interpreter/primitives.cr
 compiler/crystal/interpreter/pry_reader.cr
-compiler/crystal/interpreter/repl_reader.cr
 compiler/crystal/loader/mingw.cr
 compiler/crystal/loader/msvc.cr
 compiler/crystal/loader/unix.cr
@@ -125,7 +123,6 @@ compiler/crystal/tools/doc/macro.cr
 compiler/crystal/tools/doc/markd_doc_renderer.cr
 compiler/crystal/tools/doc/method.cr
 compiler/crystal/tools/doc/project_info.cr
-compiler/crystal/tools/doc/relative_location.cr
 compiler/crystal/tools/doc/templates.cr
 compiler/crystal/tools/doc/type.cr
 compiler/crystal/tools/expand.cr
@@ -207,14 +204,12 @@ crystal/system/wasi/file_descriptor.cr
 crystal/system/win32/crypto.cr
 crystal/system/win32/env.cr
 crystal/system/win32/file.cr
-crystal/system/win32/group.cr
 crystal/system/win32/iocp.cr
 crystal/system/win32/library_archive.cr
 crystal/system/win32/pe.cr
 crystal/system/win32/process.cr
 crystal/system/win32/socket.cr
 crystal/system/win32/thread_mutex.cr
-crystal/system/win32/user.cr
 crystal/system/win32/visual_studio.cr
 crystal/system/win32/windows_registry.cr
 crystal/system/windows.cr
@@ -254,9 +249,7 @@ file/tempfile.cr
 file_utils.cr
 float/fast_float/digit_comparison.cr
 float/printer.cr
-float/printer/cached_powers.cr
 float/printer/dragonbox.cr
-float/printer/grisu3.cr
 float/printer/hexfloat.cr
 float/printer/ryu_printf_table.cr
 gc/boehm.cr
@@ -265,7 +258,6 @@ html.cr
 http/client.cr
 http/client/response.cr
 http/common.cr
-http/content.cr
 http/cookie.cr
 http/cookies.cr
 http/formdata.cr
@@ -359,7 +351,6 @@ range.cr
 range/bsearch.cr
 reference.cr
 regex.cr
-regex/match_data.cr
 regex/pcre.cr
 regex/pcre2.cr
 set.cr
