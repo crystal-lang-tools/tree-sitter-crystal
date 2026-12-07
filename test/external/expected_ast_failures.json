@@ -90,12 +90,6 @@
     "fingerprint": "47a61145ae1a593e4486694c066697950b251536c426957f50d7803bda9a610d"
   },
   {
-    "repo": "kemalcr/kemal",
-    "path": "src/kemal/websocket_handler.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "703eed1c5a960302b4f3835b38627462950f069a7d7113ed04c278cfc8ee9d34"
-  },
-  {
     "repo": "luckyframework/lucky",
     "path": "spec/lucky/base_http_client_spec.cr",
     "kind": "tree_mismatch",
@@ -133,33 +127,9 @@
   },
   {
     "repo": "owasp-noir/noir",
-    "path": "src/analyzer/analyzers/crystal/kemal.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "9a0253981c8981c367444befc0d360d093a3dac6fee3a1a4dd4327292d23f1c6"
-  },
-  {
-    "repo": "owasp-noir/noir",
     "path": "src/analyzer/analyzers/javascript/express/router_mount_scanner.cr",
     "kind": "tree_mismatch",
     "fingerprint": "c29c597718fb92e8420cc72842312024f8d5c19141b9dd77f8deb2ca363dac7a"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/analyzer/analyzers/javascript/nextjs.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "ca42893326aa9934392af839b6d6873bd91b391f9d15a8829ed4792e3bdbdf39"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/analyzer/analyzers/python/django.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "bc91a53ade967365679ca28bb141d05f8c1b7111300c3e0259de727c2dd95d92"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/analyzer/analyzers/python/django_view_registry.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "6afd7e1a2e294071681b0e6643c98dfaa490a493a542397bd68f1ab1d0f3b04d"
   },
   {
     "repo": "owasp-noir/noir",
@@ -178,12 +148,6 @@
     "path": "src/analyzer/analyzers/swift/kitura.cr",
     "kind": "tree_mismatch",
     "fingerprint": "99f0705294cc4bbee3e92e4b6192d7d0d376598c33acde5addfc0b7761f6d842"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/analyzer/engines/rust_engine.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "fdc33ac4c75152c79e80b53e3b850fd5bfaaf96a7e1cde230a6f92296e0401e2"
   },
   {
     "repo": "owasp-noir/noir",
@@ -214,18 +178,6 @@
     "path": "src/tagger/framework_taggers/perl/perl_auth.cr",
     "kind": "tree_mismatch",
     "fingerprint": "737b49b2240a010ecaa8613170fbeacd32a2615513fe3da4a570735827088dff"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/tagger/framework_taggers/python/django_middleware_guard.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "811ba32c940f5b569858e10d1bf32a08684cef4bd2c4f4aaa77fd6dd9652bf1d"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/tagger/framework_taggers/python/python_misc_auth.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "04178322392341b023fe0227d01c184e7cf455af992440e2c7ed4bab99ac9cca"
   },
   {
     "repo": "ffwff/lilith",
@@ -262,18 +214,6 @@
     "path": "userspace/libraries/libc/src/functions/stdio.cr",
     "kind": "tree_mismatch",
     "fingerprint": "81d77e7119fe3485cfee5c07af1536929d6851527e4935ad2a9d55f6f35b0824"
-  },
-  {
-    "repo": "cloudamqp/lavinmq",
-    "path": "extras/stress.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "cee59167873a55775958fafbb4bd8d9cf65cc33178c56ae3d7d38d8db3da386c"
-  },
-  {
-    "repo": "phil294/AHK_X11",
-    "path": "src/cmd/misc/pixel-get-color.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "9250d2170d3f1872fcccee1f0fcb2390989cb4d48ae643f0ba931ca19340a87a"
   },
   {
     "repo": "crystal-ameba/ameba",
@@ -444,12 +384,6 @@
     "fingerprint": "647c5d89e03942ab576aafdb20e0a041ea7dc1acb39cbebdd601131319ec413b"
   },
   {
-    "repo": "BrightSec/shainet",
-    "path": "examples/openai_speech.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "c099dcf466c8c3a64902fff38ac247262d2bb7ffd4ac5a453c34418a1f98ccf4"
-  },
-  {
     "repo": "crystallabs/bindgen",
     "path": "src/bindgen/call_builder/crystal_superclass_init.cr",
     "kind": "tree_mismatch",
@@ -552,24 +486,6 @@
     "fingerprint": "fd8cef012b184c3cb4d4a29f0f96aa10928eb81c516333552b24d18b9c7d992e"
   },
   {
-    "repo": "crystallabs/crysterm",
-    "path": "src/neovim/keys.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "e9a1a64801450312db75cda370a65ddf8b85f2c6a65634a0b72d76520996cf0c"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "eval/codex.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "c10b5422e32cda2393b43643706d8359e2695a29ad0b18144ccb0ce8f35242e9"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "eval/run.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "27e883993f73482e8e5c5c85c9a161d06d9f836c68bea120a373184eae9e25fc"
-  },
-  {
     "repo": "hahwul/gori",
     "path": "spec/fuzz/engine_stop_and_hops_spec.cr",
     "kind": "tree_mismatch",
@@ -655,63 +571,15 @@
   },
   {
     "repo": "hahwul/gori",
-    "path": "src/gori/browser.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "8e919a44297f01ff5d2e18048615c1be833abc8da854dcb2c62dc2a0b25fab32"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "src/gori/cli/run/project.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "f6671e0260c10a439ca30cf3484f71c9bbb8d1a849accd3939d25f21f3e17787"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "src/gori/discover/url.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "3292e9395109cd4f386c24e87702ffd35f1215003eaa20f131c02484d63fc58e"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "src/gori/form_data.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "8a73821af7444006cc5071cdead70f4f664039c21d7ea427eb3ea864331bb94d"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "src/gori/mcp/tools.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "c1c30782db979c2b4cf7b2572dd84534c9270320b1b5426aafa633bca7afeaec"
-  },
-  {
-    "repo": "hahwul/gori",
     "path": "src/gori/oast/providers/interactsh.cr",
     "kind": "tree_mismatch",
     "fingerprint": "ba25d6896d7b34014eb1e873d64341f3e2ad0821a4a61f5cada8e745ab89059b"
   },
   {
     "repo": "hahwul/gori",
-    "path": "src/gori/open_lock.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "525a59f1d8956575564f44692846b10b575a43b1b4b807f8c8b1bf8210c3ca8e"
-  },
-  {
-    "repo": "hahwul/gori",
     "path": "src/gori/proxy/ws/live.cr",
     "kind": "tree_mismatch",
     "fingerprint": "0c6b587acf52b55c7a970a7e20916ec5647ffd8dc0fd2dbd864cbab711d74065"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "src/gori/repeater/ws_frame_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "6b068cc2c11849deaa867308ca9eda71e84306182c83b7f3b99cbc8c1fcf6c5d"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "src/gori/rules.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "03ad1be7ac1ccc24d6af622ac6f4421d9e731db89781ce687345bc97cf3bdb00"
   },
   {
     "repo": "hahwul/gori",
@@ -772,18 +640,6 @@
     "path": "spec/std/yaml/serialization_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "855626dfeeceb8b9539649187847785babc86a800f0a5a9dae529a9442deb7db"
-  },
-  {
-    "repo": "iyilang/iyi",
-    "path": "src/compiler/iyi/command/mod_release.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "8ef6efafe13a26456028139246cb9d3e460be854a6aa783c1ce39efd87195bc8"
-  },
-  {
-    "repo": "iyilang/iyi",
-    "path": "src/compiler/iyi/stale/store.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "6a23887877bb154f9733a9ede5a52484f1f991fb0f0e07498409fae0e7b1d631"
   },
   {
     "repo": "hugopl/tijolo",

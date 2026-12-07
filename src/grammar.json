@@ -14324,8 +14324,17 @@
           "type": "FIELD",
           "name": "rescue",
           "content": {
-            "type": "SYMBOL",
-            "name": "_expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_control_transfer"
+              }
+            ]
           }
         }
       ]

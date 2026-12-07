@@ -2949,7 +2949,7 @@ module.exports = grammar({
     modifier_rescue: $ => seq(
       $._statement,
       alias($._modifier_rescue_keyword, 'rescue'),
-      field('rescue', $._expression),
+      field('rescue', choice($._expression, $._control_transfer)),
     ),
 
     modifier_ensure: $ => seq(

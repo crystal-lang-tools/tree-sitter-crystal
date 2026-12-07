@@ -5950,3 +5950,48 @@ check :symbol
     arguments: (argument_list
       (symbol
         (literal_content)))))
+
+========================================
+Control transfer after a rescue modifier
+:language(crystal)
+========================================
+
+def fetch
+  load_value rescue return 0
+  entries.each do |entry|
+    use(entry) rescue next
+    save(entry) rescue break
+  end
+end
+
+---
+
+(expressions
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (modifier_rescue
+        (identifier)
+        rescue: (return
+          (argument_list
+            (integer))))
+      (call
+        receiver: (identifier)
+        method: (identifier)
+        block: (block
+          params: (param_list
+            (param
+              name: (identifier)))
+          body: (expressions
+            (modifier_rescue
+              (call
+                method: (identifier)
+                arguments: (argument_list
+                  (identifier)))
+              rescue: (next))
+            (modifier_rescue
+              (call
+                method: (identifier)
+                arguments: (argument_list
+                  (identifier)))
+              rescue: (break))))))))
