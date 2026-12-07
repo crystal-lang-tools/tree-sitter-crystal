@@ -367,81 +367,9 @@
   },
   {
     "repo": "ffwff/lilith",
-    "path": "src/alloc/gc.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "40905ef261559953c7d8cc71952ca82c506e3498d91c3120dba87e5ca1258ab6"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/arch/cpuid.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "4d9f6bbb23267280e61c3662d933eac228a1dbcf6619cf1fd002d78caebc85c6"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/arch/fastmem.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "f25beeb9e5e2f3265a4b9283a1626538fd9d65c38ca492a442426157815676a7"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/arch/gdt.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "df309bef9db5bedb385b7187adcb3c698e07f73059912b53020c830591236256"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/arch/idt.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "ef82dbb5f550e6f439303f8ee5b11513382de4b95be2d7cba583f909091414e6"
-  },
-  {
-    "repo": "ffwff/lilith",
     "path": "src/arch/paging.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "c71576600995f18d38564065c4628aba652e6ba2071d30780f63126caf720349"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/core/mem.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "a2ac6665f115840d87f0db024d2c484a15c46722b0888d55c7581e8251637759"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/drivers/arch/cpuio.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "ab2dbbc19348faa450316815ee7744a89c6b3915b4389d7c51e59a93ffe352ad"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/drivers/arch/cpumsr.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "32480ccad1dad7a484737614f2b492693f744835dbb14af2a0c1507cfc3f88b4"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/drivers/arch/tsc.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "f5c40b0670065d245dffb486c013e600aa07faf5c6fe91bf657c1fad6f12e18c"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/drivers/hdd/ata.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "fed9f1685cb8b02d23670d70ea0b58ff3246044bde6364adb3081f38e09d2ba2"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/drivers/io/serial.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "bca3b88cf2f9c59d9af87740090394ec258a9844cbfaabad01ec73c243546509"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "src/drivers/sound/hda.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "37d3e3b82d64f10f9defb0851d88cb26b2b119071c65c32ef23f21c1cad8f18d"
+    "kind": "tree_mismatch",
+    "fingerprint": "1d0f3570a500e33673d334a51aa8ed11c03b4716d64eb13da92595869aa2ca27"
   },
   {
     "repo": "ffwff/lilith",
@@ -452,8 +380,8 @@
   {
     "repo": "ffwff/lilith",
     "path": "src/multiprocessing/process.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "64856c77636e182ddf1801020a397c21cc516558381ad9cae0aa1526cf77ca1f"
+    "kind": "tree_mismatch",
+    "fingerprint": "3e146ea7e734c3041b5cd2163152b4e4e44cd7693d2d20250249c0ff9a68b6e8"
   },
   {
     "repo": "ffwff/lilith",
@@ -464,20 +392,14 @@
   {
     "repo": "ffwff/lilith",
     "path": "userspace/applications/wm/painter/blit.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "80fac02619df7d4079ab927f543f8873b77f2b8162c40148589375a6c0dad4b1"
+    "kind": "tree_mismatch",
+    "fingerprint": "cd7a1fa279f62c5e98634b9def53b7265889957278359d7de114a74c7e782b0b"
   },
   {
     "repo": "ffwff/lilith",
     "path": "userspace/libraries/libc/src/functions/stdio.cr",
     "kind": "tree_mismatch",
     "fingerprint": "81d77e7119fe3485cfee5c07af1536929d6851527e4935ad2a9d55f6f35b0824"
-  },
-  {
-    "repo": "ffwff/lilith",
-    "path": "userspace/libraries/libc/src/functions/string.cr",
-    "kind": "unsupported_ast",
-    "fingerprint": "2429794b840467837d359cdcf857d2d348128c7be2f235502811081ea99522f0"
   },
   {
     "repo": "cloudamqp/lavinmq",

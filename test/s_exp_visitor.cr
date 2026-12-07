@@ -348,10 +348,49 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : StringLiteral)
-    in_node("string") do
-      print_node("literal_content") unless node.value.empty?
-    end
+    print_string(node.value)
+    false
+  end
 
+  private def print_string(value : String)
+    in_node("string") do
+      print_node("literal_content") unless value.empty?
+    end
+  end
+
+  def visit(node : Asm)
+    in_node("asm") do
+      field("text") { print_string(node.text) }
+      asm_operands("outputs", node.outputs)
+      asm_operands("inputs", node.inputs)
+      if clobbers = node.clobbers
+        field("clobbers") do
+          in_node("asm_clobbers") { clobbers.each { |name| print_string(name) } }
+        end
+      end
+      options = [node.volatile?, node.alignstack?, node.intel?, node.can_throw?].count(true)
+      if options > 0
+        field("options") do
+          in_node("asm_options") do
+            options.times { in_node("string") { print_node("literal_content") } }
+          end
+        end
+      end
+    end
+    false
+  end
+
+  private def asm_operands(name : String, operands : Array(AsmOperand)?)
+    return unless operands
+
+    field(name) { in_node("asm_operands") { operands.each &.accept(self) } }
+  end
+
+  def visit(node : AsmOperand)
+    in_node("asm_operand") do
+      field("constraint") { print_string(node.constraint) }
+      field("expression") { node.exp.accept(self) }
+    end
     false
   end
 
