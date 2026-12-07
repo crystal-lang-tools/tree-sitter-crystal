@@ -147,7 +147,10 @@ class CorpusTest
   end
 
   def as_expressions(node)
-    if node.is_a?(Crystal::Expressions)
+    case node
+    when Crystal::Nop
+      Crystal::Expressions.new
+    when Crystal::Expressions
       node
     else
       Crystal::Expressions.new([node])

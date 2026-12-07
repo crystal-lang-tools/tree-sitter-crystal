@@ -494,7 +494,6 @@ lib_c/i386-linux-musl/c/sys/types.cr
 lib_c/i386-linux-musl/c/unistd.cr
 lib_c/wasm32-wasi/c/netinet/in.cr
 lib_c/wasm32-wasi/c/string.cr
-lib_c/wasm32-wasi/c/sys/file.cr
 lib_c/wasm32-wasi/c/sys/types.cr
 lib_c/wasm32-wasi/c/unistd.cr
 lib_c/x86_64-darwin/c/dirent.cr
