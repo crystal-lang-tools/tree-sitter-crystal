@@ -166,14 +166,20 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def handle_exception_suffix(node : ExceptionHandler)
+    handle_exception_suffix(node) do |body|
+      if body.is_a?(Expressions)
+        body.expressions.each &.accept(self)
+      else
+        body.accept(self)
+      end
+    end
+  end
+
+  def handle_exception_suffix(node : ExceptionHandler, &)
     case
     when (rescue_ = node.rescues.try(&.first))
       in_node("modifier_rescue") do
-        if (body = node.body).is_a?(Expressions)
-          body.expressions.each &.accept(self)
-        else
-          body.accept(self)
-        end
+        yield node.body
 
         field "rescue" do
           rescue_.body.accept(self)
@@ -181,11 +187,7 @@ class SExpVisitor < Crystal::Visitor
       end
     when (ensure_ = node.ensure)
       in_node("modifier_ensure") do
-        if (body = node.body).is_a?(Expressions)
-          body.expressions.each &.accept(self)
-        else
-          body.accept(self)
-        end
+        yield node.body
 
         field "ensure" do
           if ensure_.is_a?(Expressions)
@@ -201,7 +203,7 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def body_field(body : ASTNode?)
-    if body.is_a?(ExceptionHandler)
+    if body.is_a?(ExceptionHandler) && (body.implicit || body.suffix)
       handle_exception_handler(body)
     else
       field "body" do
@@ -1677,6 +1679,15 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : Assign)
+    if (value = node.value).is_a?(ExceptionHandler) && value.suffix
+      handle_exception_suffix(value) { |body| visit_assignment(node, body) }
+    else
+      visit_assignment(node, node.value)
+    end
+    false
+  end
+
+  def visit_assignment(node : Assign, value : ASTNode)
     assign_type = if node.target.is_a?(Crystal::Path)
                     "const_assign"
                   else
@@ -1689,12 +1700,10 @@ class SExpVisitor < Crystal::Visitor
           node.target.accept(self)
         end
         field "rhs" do
-          node.value.accept(self)
+          value.accept(self)
         end
       end
     end
-
-    false
   end
 
   def visit(node : OpAssign)
