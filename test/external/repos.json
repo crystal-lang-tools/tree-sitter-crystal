@@ -98,5 +98,405 @@
     "name": "crystal-ameba/ameba",
     "url": "https://github.com/crystal-ameba/ameba.git",
     "revision": "ee0f625b4acf1b58466c12f624492d34dc4c29e4"
+  },
+  {
+    "name": "askn/crystal-by-example",
+    "url": "https://github.com/askn/crystal-by-example.git",
+    "revision": "d43a77e1bb506a58f9f358dc23075e48a28790af"
+  },
+  {
+    "name": "elbywan/crystalline",
+    "url": "https://github.com/elbywan/crystalline.git",
+    "revision": "a5f6f1bb9d55decf507138da7b2c47628ee15328"
+  },
+  {
+    "name": "crystal-community/icr",
+    "url": "https://github.com/crystal-community/icr.git",
+    "revision": "f62bfcdfbe65ee31c46c3d9951cee08ac2e0bee0"
+  },
+  {
+    "name": "martenframework/marten",
+    "url": "https://github.com/martenframework/marten.git",
+    "revision": "99c8e83dcdf5aed3ea42a8eb6d58b633e9f07eac"
+  },
+  {
+    "name": "will/crystal-pg",
+    "url": "https://github.com/will/crystal-pg.git",
+    "revision": "c306b5876760f373c73d472769bc3cf296ed91ef"
+  },
+  {
+    "name": "toddsundsted/ktistec",
+    "url": "https://github.com/toddsundsted/ktistec.git",
+    "revision": "56b7c0e1313317d81a70bfc7f5571a514ea03912"
+  },
+  {
+    "name": "imdrasil/jennifer.cr",
+    "url": "https://github.com/imdrasil/jennifer.cr.git",
+    "revision": "0f4e4bd58112dafc92ca0d76814001a66a50d745"
+  },
+  {
+    "name": "cooperhammond/irs",
+    "url": "https://github.com/cooperhammond/irs.git",
+    "revision": "c99e8257e928151904ba631776baa30049f30faf"
+  },
+  {
+    "name": "cloudamqp/amqproxy",
+    "url": "https://github.com/cloudamqp/amqproxy.git",
+    "revision": "d84d88a3b751f5fa46b9659b5ff5869420620d7e"
+  },
+  {
+    "name": "stefanwille/crystal-redis",
+    "url": "https://github.com/stefanwille/crystal-redis.git",
+    "revision": "5fc089cc4f73f08eb42170cb82e30205369a18ad"
+  },
+  {
+    "name": "oprypin/crsfml",
+    "url": "https://github.com/oprypin/crsfml.git",
+    "revision": "e6f5102f37a107ccadb55c1bae6ffe427ddfba95"
+  },
+  {
+    "name": "Crecto/crecto",
+    "url": "https://github.com/Crecto/crecto.git",
+    "revision": "0bc7f0419238b0a4ebf4683c6685254b8957bd0a"
+  },
+  {
+    "name": "robinsloan/spring-83",
+    "url": "https://github.com/robinsloan/spring-83.git",
+    "revision": "4cea222979d3ae63fcc52ed5d9d7b95fc04464c0"
+  },
+  {
+    "name": "crystal-lang-tools/scry",
+    "url": "https://github.com/crystal-lang-tools/scry.git",
+    "revision": "d84d39be7a9ad1d644e43c7ec13ff1e3ae18e39d"
+  },
+  {
+    "name": "crystal-lang/crystal-db",
+    "url": "https://github.com/crystal-lang/crystal-db.git",
+    "revision": "358bd4a58955bdaca2ece566fe11cf51ed33e792"
+  },
+  {
+    "name": "amberframework/granite",
+    "url": "https://github.com/amberframework/granite.git",
+    "revision": "a5be9bb316031b4040f9fa1b77821c820bf20404"
+  },
+  {
+    "name": "crystal-community/crystal-patterns",
+    "url": "https://github.com/crystal-community/crystal-patterns.git",
+    "revision": "2ecfe0b1a3b1523c9c616d02f3793bb27b8e6cdd"
+  },
+  {
+    "name": "grip-framework/grip",
+    "url": "https://github.com/grip-framework/grip.git",
+    "revision": "eb22618c2973e3b9063d981c6c6eef5144d83f47"
+  },
+  {
+    "name": "Hentioe/policr",
+    "url": "https://github.com/Hentioe/policr.git",
+    "revision": "ed2959f93ef087b9472349e240c00922d4e6ddec"
+  },
+  {
+    "name": "shijimasoft/cia-unix",
+    "url": "https://github.com/shijimasoft/cia-unix.git",
+    "revision": "f33b9b2fc71ea8d64273477e0bf22c5be1d4d715"
+  },
+  {
+    "name": "samueleaton/sentry",
+    "url": "https://github.com/samueleaton/sentry.git",
+    "revision": "e448ce83486f99ef016c311e10ec0cac805cded3"
+  },
+  {
+    "name": "anykeyh/clear",
+    "url": "https://github.com/anykeyh/clear.git",
+    "revision": "53c51df0056b0e1017a214eb4f5ad63b335d7edb"
+  },
+  {
+    "name": "f/guardian",
+    "url": "https://github.com/f/guardian.git",
+    "revision": "8c1f129b829c470391b1c32df9af9fc156982063"
+  },
+  {
+    "name": "tbrand/router.cr",
+    "url": "https://github.com/tbrand/router.cr.git",
+    "revision": "42b4bf04eaf18c277a675d7748823f656af57eca"
+  },
+  {
+    "name": "mamantoha/crest",
+    "url": "https://github.com/mamantoha/crest.git",
+    "revision": "16f09c13ae2eaef5f73a1277889c3580bb4e1d47"
+  },
+  {
+    "name": "mosquito-cr/mosquito",
+    "url": "https://github.com/mosquito-cr/mosquito.git",
+    "revision": "59f37c0ca008df2ca63f4b91f444e88a8767537e"
+  },
+  {
+    "name": "athena-framework/athena",
+    "url": "https://github.com/athena-framework/athena.git",
+    "revision": "1c9cf9903dd5633f18c1ee3f761c9a76cfa7d2f6"
+  },
+  {
+    "name": "jeromegn/slang",
+    "url": "https://github.com/jeromegn/slang.git",
+    "revision": "89ae00a2dab421989003c8ccb5c4f3e9394f2ca4"
+  },
+  {
+    "name": "GeopJr/BLAHAJ",
+    "url": "https://github.com/GeopJr/BLAHAJ.git",
+    "revision": "9651b5ee47e2d930f400cac31eabf39691c1150a"
+  },
+  {
+    "name": "sdogruyol/cryload",
+    "url": "https://github.com/sdogruyol/cryload.git",
+    "revision": "c175c7e54f773cc2a044f401ac8cf95042e6ea4a"
+  },
+  {
+    "name": "crystallabs/qt5.cr",
+    "url": "https://github.com/crystallabs/qt5.cr.git",
+    "revision": "6614b865f0449a39f8fe1fc04e069880a69badf9"
+  },
+  {
+    "name": "erdnaxeli/castblock",
+    "url": "https://github.com/erdnaxeli/castblock.git",
+    "revision": "9f9b57cc55d090eb56934664c7454881d778cbcb"
+  },
+  {
+    "name": "crystal-community/jwt",
+    "url": "https://github.com/crystal-community/jwt.git",
+    "revision": "bda1e938a8c4911755fe81c435fda26aa5ddaff2"
+  },
+  {
+    "name": "ziprandom/graphql-crystal",
+    "url": "https://github.com/ziprandom/graphql-crystal.git",
+    "revision": "107f8f145509e620690f856901ff139a5c7b2bff"
+  },
+  {
+    "name": "Blacksmoke16/oq",
+    "url": "https://github.com/Blacksmoke16/oq.git",
+    "revision": "33344fe226ec5c52607debcd3f076bfbadb1fdc1"
+  },
+  {
+    "name": "tbrand/neph",
+    "url": "https://github.com/tbrand/neph.git",
+    "revision": "8018736715f0b82d34fc72dec4de99e7a3745c1c"
+  },
+  {
+    "name": "lucaong/immutable",
+    "url": "https://github.com/lucaong/immutable.git",
+    "revision": "1f91a9257ef25044ca8bb0f7971d502cb70ba0b1"
+  },
+  {
+    "name": "charly-lang/charly",
+    "url": "https://github.com/charly-lang/charly.git",
+    "revision": "8ccd08f477e7e930be379d2bb9485c6a0ce5602b"
+  },
+  {
+    "name": "GeopJr/Collision",
+    "url": "https://github.com/GeopJr/Collision.git",
+    "revision": "9d35ba01750b24cdf70512b08914c0961f008c59"
+  },
+  {
+    "name": "wezm/read-rust",
+    "url": "https://github.com/wezm/read-rust.git",
+    "revision": "c18da22f34bd1250e4188b6efd06d5e2879e5b30"
+  },
+  {
+    "name": "BrightSec/shainet",
+    "url": "https://github.com/BrightSec/shainet.git",
+    "revision": "11c38f2fbf067980866cbc13f0371f3b671a070a"
+  },
+  {
+    "name": "segecey/hoop",
+    "url": "https://github.com/segecey/hoop.git",
+    "revision": "651bc76d99e61668cf9e7c0e61a5c7f30098bbd2"
+  },
+  {
+    "name": "spider-gazelle/spider-gazelle",
+    "url": "https://github.com/spider-gazelle/spider-gazelle.git",
+    "revision": "183dd6f90d4362dfb6715508bf042891983b0107"
+  },
+  {
+    "name": "crystallabs/bindgen",
+    "url": "https://github.com/crystallabs/bindgen.git",
+    "revision": "42f1d31163d1479c0af52d9b243875272638688d"
+  },
+  {
+    "name": "Axentro/Axentro",
+    "url": "https://github.com/Axentro/Axentro.git",
+    "revision": "ed4adac7ce368efc0a2bfcdbfbf54a5b1f0daa3b"
+  },
+  {
+    "name": "waterlink/active_record.cr",
+    "url": "https://github.com/waterlink/active_record.cr.git",
+    "revision": "961c904f1d8ae8380223896479102737da8eb3c7"
+  },
+  {
+    "name": "schovi/baked_file_system",
+    "url": "https://github.com/schovi/baked_file_system.git",
+    "revision": "559a49ab2a7242f60bfd0e939f6b0c70b96b575a"
+  },
+  {
+    "name": "lfn-cnti/testsuite",
+    "url": "https://github.com/lfn-cnti/testsuite.git",
+    "revision": "236579eb27110730557b84d27a40d94f43cb3e26"
+  },
+  {
+    "name": "hahwul/deadfinder",
+    "url": "https://github.com/hahwul/deadfinder.git",
+    "revision": "8175e18e2a25f95998b3ad55a6e48e4895554904"
+  },
+  {
+    "name": "watzon/marionette",
+    "url": "https://github.com/watzon/marionette.git",
+    "revision": "b1a36f761726d63ca07cc1ac33d851cc01b74973"
+  },
+  {
+    "name": "luckyframework/avram",
+    "url": "https://github.com/luckyframework/avram.git",
+    "revision": "fb9c7efe01bfb21f6d7d6702692022fddcd159fb"
+  },
+  {
+    "name": "Fusion/libui.cr",
+    "url": "https://github.com/Fusion/libui.cr.git",
+    "revision": "311d87cb788a69178fb58bdbd8fa139a9f0fe5fc"
+  },
+  {
+    "name": "Anyolite/anyolite",
+    "url": "https://github.com/Anyolite/anyolite.git",
+    "revision": "2bd0c41a07c5fedc9e66c0998b1e5d3bee0fe620"
+  },
+  {
+    "name": "kemalyst/kemalyst",
+    "url": "https://github.com/kemalyst/kemalyst.git",
+    "revision": "c53cb9724bae0bd5f427a7defe8e3c4cebb7f6e1"
+  },
+  {
+    "name": "icyleaf/fast-crystal",
+    "url": "https://github.com/icyleaf/fast-crystal.git",
+    "revision": "da672edb3b67f6d25bfd40670022b7f5b3f6108b"
+  },
+  {
+    "name": "samueleaton/raze",
+    "url": "https://github.com/samueleaton/raze.git",
+    "revision": "3b1af67ab47f4e649a0df0808dff4df77058d5fa"
+  },
+  {
+    "name": "f/kamber",
+    "url": "https://github.com/f/kamber.git",
+    "revision": "ca4309840ec4398c40697e10048b7e52d87938cf"
+  },
+  {
+    "name": "icyleaf/halite",
+    "url": "https://github.com/icyleaf/halite.git",
+    "revision": "07dc2f01f69b73735386996ed55a32194c00ff09"
+  },
+  {
+    "name": "sdogruyol/fast-http-server",
+    "url": "https://github.com/sdogruyol/fast-http-server.git",
+    "revision": "9fce0b6c2d137741745670129a5eef7f9b3207e6"
+  },
+  {
+    "name": "amberframework/micrate",
+    "url": "https://github.com/amberframework/micrate.git",
+    "revision": "23dac737b603ada9bf85447dff6a0ff75e63949f"
+  },
+  {
+    "name": "protoncr/tourmaline",
+    "url": "https://github.com/protoncr/tourmaline.git",
+    "revision": "33278f96dd7c2bf0f142a31b5e454c197c092c2d"
+  },
+  {
+    "name": "crystal-data/num.cr",
+    "url": "https://github.com/crystal-data/num.cr.git",
+    "revision": "07fc7e321dec101c2b613b4cc5b7b997c0599f8f"
+  },
+  {
+    "name": "crystal-lang/crystal-sqlite3",
+    "url": "https://github.com/crystal-lang/crystal-sqlite3.git",
+    "revision": "91f6c13d8f1df08f2659dfce7261ec9c40666302"
+  },
+  {
+    "name": "savi-lang/savi",
+    "url": "https://github.com/savi-lang/savi.git",
+    "revision": "946dc4eab2e2a98e7b6c1d22f1013b04d5adf949"
+  },
+  {
+    "name": "kostya/myhtml",
+    "url": "https://github.com/kostya/myhtml.git",
+    "revision": "53b8e6ac62a6968457018107da168d4a27f749c3"
+  },
+  {
+    "name": "PercussiveElbow/docker-escape-tool",
+    "url": "https://github.com/PercussiveElbow/docker-escape-tool.git",
+    "revision": "312cb74ffad838e03d94ad802f8f5395d32ca1ff"
+  },
+  {
+    "name": "askn/faker",
+    "url": "https://github.com/askn/faker.git",
+    "revision": "458aed064ea36cd98024a8922dfc85a6b40151cd"
+  },
+  {
+    "name": "crystallabs/crysterm",
+    "url": "https://github.com/crystallabs/crysterm.git",
+    "revision": "62ea84cd1b3c40b719cb560be7e7da10a5d54c28"
+  },
+  {
+    "name": "ysbaddaden/minitest.cr",
+    "url": "https://github.com/ysbaddaden/minitest.cr.git",
+    "revision": "5d5cbdded34c2fa13745df2ebec26345b8cc045e"
+  },
+  {
+    "name": "hahwul/gori",
+    "url": "https://github.com/hahwul/gori.git",
+    "revision": "ed91fc8a5ad8f95436eae8247fbc0d202f21db16"
+  },
+  {
+    "name": "ysbaddaden/prax.cr",
+    "url": "https://github.com/ysbaddaden/prax.cr.git",
+    "revision": "40f015e5fa8b9f32a76bc6b81ea487ea60a657ac"
+  },
+  {
+    "name": "jeromegn/kilt",
+    "url": "https://github.com/jeromegn/kilt.git",
+    "revision": "b7289f80ad0670fb98df8006958219176b5a382e"
+  },
+  {
+    "name": "codacy/git-version",
+    "url": "https://github.com/codacy/git-version.git",
+    "revision": "5cabe6920ad6a182ba6d653ee8cb5ec65b8b4cfd"
+  },
+  {
+    "name": "straight-shoota/crinja",
+    "url": "https://github.com/straight-shoota/crinja.git",
+    "revision": "118af0dea81da1c60669d879d5ee24200420e890"
+  },
+  {
+    "name": "soveran/toro",
+    "url": "https://github.com/soveran/toro.git",
+    "revision": "5d1f817af6636664f2d4df2a95b6c86d877cf4eb"
+  },
+  {
+    "name": "iyilang/iyi",
+    "url": "https://github.com/iyilang/iyi.git",
+    "revision": "e23194344a9724b958b39235f2be0539e57562fc"
+  },
+  {
+    "name": "hugopl/tijolo",
+    "url": "https://github.com/hugopl/tijolo.git",
+    "revision": "73729c3c64695ca6e3172e0a4127584a202f5b9b"
+  },
+  {
+    "name": "crystal-community/msgpack-crystal",
+    "url": "https://github.com/crystal-community/msgpack-crystal.git",
+    "revision": "4acaec3312683aea90ee8d0fe10f1e8fdf8f5fb7"
+  },
+  {
+    "name": "jwaldrip/admiral.cr",
+    "url": "https://github.com/jwaldrip/admiral.cr.git",
+    "revision": "211937b64b753b86ccbe86a72122be30e294e31a"
+  },
+  {
+    "name": "crystal-lang/crystal_lib",
+    "url": "https://github.com/crystal-lang/crystal_lib.git",
+    "revision": "ea766e0a37a9caba1b77fe733d1b86b2dd90a0b7"
   }
 ]

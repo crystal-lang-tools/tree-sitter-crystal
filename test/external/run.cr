@@ -20,7 +20,7 @@ record ExternalDiagnostic, repo : String, path : String, kind : String,
 end
 
 record ExternalResult, repo : String, revision : String, files : Int32,
-  excluded : Array(String), elapsed_seconds : Float64, diagnostics : Array(ExternalDiagnostic),
+  excluded : Array(String), rejected_by_both : Array(String), elapsed_seconds : Float64, diagnostics : Array(ExternalDiagnostic),
   ast_compared : Int32, ast_mismatches : Array(ExternalAstMismatch) do
   include JSON::Serializable
 end
@@ -62,6 +62,7 @@ class ExternalAudit
     added = difference(diagnostics, expected)
     resolved = difference(expected, diagnostics)
     ast_mismatches = results.flat_map(&.ast_mismatches)
+    accepted_invalid = ast_mismatches.select { |item| item.kind == "compiler_syntax_error" }
     expected_ast = Array(ExternalAstMismatch).from_json(File.read(AST_BASELINE)).select { |item| names.includes?(item.repo) }
     added_ast = difference(ast_mismatches, expected_ast)
     resolved_ast = difference(expected_ast, ast_mismatches)
@@ -77,11 +78,18 @@ class ExternalAudit
     write_summary(results, repositories, {added.size, resolved.size}, {added_ast.size, resolved_ast.size})
 
     files = results.sum(&.files)
-    failed = diagnostics.uniq { |item| {item.repo, item.path} }.size
     compared = results.sum(&.ast_compared)
-    puts "#{files - failed}/#{files} files parsed cleanly (#{failed} files with diagnostics)"
-    puts "#{compared - ast_mismatches.size}/#{compared} normalized ASTs match (#{failed} files skipped after Tree-sitter errors)"
+    rejected_by_both = results.sum(&.rejected_by_both.size)
+    failed = files - compared - rejected_by_both
+    puts "#{compared}/#{files} files parsed cleanly by Tree-sitter"
+    puts "#{failed} files rejected only by Tree-sitter, #{rejected_by_both} rejected by both parsers"
+    puts "#{compared - ast_mismatches.size}/#{compared} normalized ASTs match (#{files - compared} files skipped after Tree-sitter errors)"
     puts "Report: #{File.join(@report_dir, "report.md")}"
+
+    unless accepted_invalid.empty?
+      accepted_invalid.each { |item| puts "Tree-sitter accepted Crystal syntax rejected by the compiler: #{item.repo}/#{item.path}" }
+      return false
+    end
 
     if update
       update_baseline(BASELINE, diagnostics)
@@ -116,10 +124,12 @@ class ExternalAudit
       report.puts "\n[Normalized trees and compiler errors](ast-differences.jsonl)"
       results.zip(repositories).each do |result, repo|
         web_url = repo.url.rchop(".git")
-        failed = result.diagnostics.uniq(&.path).size
         report.puts "\n## #{repo.name}\n"
-        report.puts "#{result.files - failed}/#{result.files} clean at [#{repo.revision[0, 12]}](#{web_url}/tree/#{repo.revision}).\n"
+        report.puts "#{result.ast_compared}/#{result.files} clean at [#{repo.revision[0, 12]}](#{web_url}/tree/#{repo.revision}).\n"
         report.puts "#{result.ast_compared - result.ast_mismatches.size}/#{result.ast_compared} normalized ASTs match.\n"
+        result.rejected_by_both.each do |path|
+          report.puts "- Rejected by both parsers: [#{path}](#{web_url}/blob/#{repo.revision}/#{URI.encode_path(path)})"
+        end
         result.diagnostics.each do |item|
           line, column = item.start
           url = "#{web_url}/blob/#{repo.revision}/#{URI.encode_path(item.path)}#L#{line + 1}"
@@ -214,7 +224,8 @@ class ExternalAudit
     for_batches(absolute_paths) do |args, batch|
       failed.concat(parse_batch(repo, args, batch))
     end
-    diagnostics = failed.to_a.sort.flat_map { |file| parse_diagnostics(repo, path, file) }
+    rejected_by_both, parser_failures = failed.to_a.sort.partition { |file| compiler_rejects?(file) }
+    diagnostics = parser_failures.flat_map { |file| parse_diagnostics(repo, path, file) }
     clean = absolute_paths.reject { |file| failed.includes?(file) }
     ast_mismatches = [] of ExternalAstMismatch
     for_batches(clean) do |args, batch|
@@ -226,10 +237,18 @@ class ExternalAudit
       end
     end
     elapsed = (Time.instant - start).total_seconds
-    puts "#{repo.name}: #{files.size - failed.size}/#{files.size} clean, #{diagnostics.size} diagnostics"
+    puts "#{repo.name}: #{clean.size}/#{files.size} clean, #{diagnostics.size} diagnostics"
     puts "  #{clean.size - ast_mismatches.size}/#{clean.size} normalized ASTs match"
+    puts "  #{rejected_by_both.size} rejected by both parsers" unless rejected_by_both.empty?
     excluded.each { |file| puts "  Skipped non-regular source: #{file}" }
-    ExternalResult.new(repo.name, repo.revision, files.size, excluded, elapsed, diagnostics, clean.size, ast_mismatches)
+    ExternalResult.new(repo.name, repo.revision, files.size, excluded, rejected_by_both.map(&.lchop("#{path}/")), elapsed, diagnostics, clean.size, ast_mismatches)
+  end
+
+  private def compiler_rejects?(file)
+    Crystal::Parser.parse(File.read(file))
+    false
+  rescue Crystal::SyntaxException
+    true
   end
 
   private def for_batches(paths, &)
