@@ -1,5 +1,4 @@
 array.cr
-atomic.cr
 base64.cr
 benchmark.cr
 benchmark/bm.cr
@@ -92,7 +91,6 @@ compiler/crystal/semantic/math_interpreter.cr
 compiler/crystal/semantic/method_lookup.cr
 compiler/crystal/semantic/method_missing.cr
 compiler/crystal/semantic/new.cr
-compiler/crystal/semantic/normalizer.cr
 compiler/crystal/semantic/path_lookup.cr
 compiler/crystal/semantic/recursive_struct_checker.cr
 compiler/crystal/semantic/restrictions.cr
@@ -180,7 +178,6 @@ crystal/once.cr
 crystal/pointer_linked_list.cr
 crystal/print_buffered.cr
 crystal/scheduler.cr
-crystal/syntax_highlighter.cr
 crystal/syntax_highlighter/html.cr
 crystal/system/addrinfo.cr
 crystal/system/dir.cr
@@ -216,8 +213,6 @@ crystal/system/windows.cr
 crystal/tracing.cr
 csv.cr
 csv/builder.cr
-csv/lexer.cr
-csv/lexer/io_based.cr
 csv/parser.cr
 deque.cr
 digest/digest.cr
@@ -249,12 +244,10 @@ file/tempfile.cr
 file_utils.cr
 float/fast_float/digit_comparison.cr
 float/printer.cr
-float/printer/dragonbox.cr
 float/printer/hexfloat.cr
 float/printer/ryu_printf_table.cr
 gc/boehm.cr
 hash.cr
-html.cr
 http/client.cr
 http/client/response.cr
 http/common.cr
@@ -268,7 +261,6 @@ http/log.cr
 http/request.cr
 http/server.cr
 http/server/handlers/static_file_handler.cr
-http/server/request_processor.cr
 http/server/response.cr
 http/web_socket.cr
 http/web_socket/protocol.cr
@@ -290,7 +282,6 @@ iterator.cr
 json/any.cr
 json/builder.cr
 json/from_json.cr
-json/lexer.cr
 json/pull_parser.cr
 json/serialization.cr
 json/to_json.cr
@@ -385,16 +376,13 @@ string/utf16.cr
 string_pool.cr
 string_scanner.cr
 struct.cr
-symbol.cr
 sync/cv.cr
 sync/exclusive.cr
 sync/shared.cr
 system_error.cr
 time/format/parser.cr
-time/format/pattern.cr
 time/location.cr
 time/location/loader.cr
-time/tz.cr
 tuple.cr
 unicode/unicode.cr
 uri.cr

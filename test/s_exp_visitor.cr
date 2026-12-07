@@ -1161,15 +1161,7 @@ class SExpVisitor < Crystal::Visitor
       end
 
       if (else_ = node.else)
-        in_node("else") do
-          next if else_.is_a?(Nop)
-
-          field "body" do
-            in_node("expressions") do
-              else_.accept self
-            end
-          end
-        end
+        in_node("else") { body_field(else_) }
       end
     end
 
@@ -1183,15 +1175,7 @@ class SExpVisitor < Crystal::Visitor
       end
 
       if (else_ = node.else)
-        in_node("else") do
-          next if else_.is_a?(Nop)
-
-          field "body" do
-            in_node("expressions") do
-              else_.accept self
-            end
-          end
-        end
+        in_node("else") { body_field(else_) }
       end
     end
 
