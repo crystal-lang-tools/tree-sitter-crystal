@@ -178,7 +178,6 @@ crystal/event_loop/polling/arena.cr
 crystal/event_loop/polling/poll_descriptor.cr
 crystal/event_loop/polling/waiters.cr
 crystal/event_loop/timers.cr
-crystal/event_loop/wasi.cr
 crystal/fd_lock.cr
 crystal/hasher.cr
 crystal/iconv.cr

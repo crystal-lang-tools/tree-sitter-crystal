@@ -1234,7 +1234,8 @@ class SExpVisitor < Crystal::Visitor
     end
 
     # The type `Foo?` is expanded to `Union(Foo, ::Nil)`
-    if node.types.size == 2 && node.types.last.to_s == "::Nil"
+    if node.types.size == 2 && node.types.last.to_s == "::Nil" &&
+       node.types.first.location == node.types.last.location
       in_node("nilable_type") do
         node.types.first.accept self
       end
