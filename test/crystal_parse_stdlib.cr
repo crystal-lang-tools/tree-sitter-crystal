@@ -9,10 +9,7 @@ EXPECTED_TO_FAIL_FILEPATH = "#{__DIR__}/crystal_parse_stdlib_fail.txt"
 
 stdlib_path, stdlib_files = find_stdlib_files
 
-if stdlib_files.empty?
-  puts "No stdlib files found"
-  exit
-end
+abort "No stdlib files found" if stdlib_files.empty?
 
 expected_fail = begin
   File.read(EXPECTED_TO_FAIL_FILEPATH).split
@@ -24,10 +21,10 @@ passed = 0
 failed = [] of String
 
 stdlib_files.each do |file|
-  expected_output = `tree-sitter parse "#{file}" --no-ranges`.strip
-
-  # Only want to compare files that successfully parse
-  next unless $?.success?
+  output = IO::Memory.new
+  status = Process.run("tree-sitter", ["parse", "--no-ranges", file], output: output, error: STDERR)
+  abort "Tree-sitter failed to parse #{file} (exit status #{status.exit_code})" unless status.success?
+  expected_output = output.to_s.strip
 
   test_name = file[(stdlib_path.size + 1)..]
 
@@ -55,7 +52,9 @@ if failed != expected_fail
   should_update_failed_list = ARGV.includes?("-u")
 
   if should_update_failed_list
-    File.write(EXPECTED_TO_FAIL_FILEPATH, failed.join("\n") + "\n")
+    File.open(EXPECTED_TO_FAIL_FILEPATH, "w") do |output|
+      failed.each { |file| output.puts file }
+    end
   else
     if !new_fails.empty?
       puts "Following files failed to parse, Use -u to update the list of files expected to fail:"
