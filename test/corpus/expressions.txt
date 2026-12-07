@@ -5745,3 +5745,75 @@ end
               (break
                 (argument_list
                   (integer))))))))))
+
+=======================================
+block arguments and scoped yield syntax
+:language(crystal)
+=======================================
+
+map(&.value)
+map &.pos[name]?
+map(&.[0])
+map(&.as(String))
+map(&.nil?)
+map(&.@value)
+map(&callback)
+with target yield __FILE__
+
+---
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier))
+          method: (operator)
+          arguments: (argument_list
+            (identifier))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          (index_call
+            method: (operator)
+            arguments: (argument_list
+              (integer)))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier)
+          arguments: (argument_list
+            (constant))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          (instance_var)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (identifier))))
+  (yield
+    with: (identifier)
+    (argument_list
+      (pseudo_constant))))

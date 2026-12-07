@@ -1875,7 +1875,22 @@ class SExpVisitor < Crystal::Visitor
   visit_basic(Include)
   visit_basic(Extend)
 
-  visit_basic(Yield)
+  def visit(node : Yield)
+    in_node("yield") do
+      field("with") { node.scope.try &.accept(self) }
+      if node.has_parentheses? || !node.exps.empty?
+        in_node("argument_list") do
+          node.exps.each do |arg|
+            alias_next_node!("splat") if arg.is_a?(Splat)
+            arg.accept(self)
+          end
+        end
+      end
+    end
+
+    false
+  end
+
   visit_basic(Out)
 
   def visit(node : Not)
