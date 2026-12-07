@@ -102,6 +102,7 @@ compiler/crystal/semantic/cleanup_transformer.cr
 compiler/crystal/semantic/conversions.cr
 compiler/crystal/semantic/cover.cr
 compiler/crystal/semantic/default_arguments.cr
+compiler/crystal/semantic/exception.cr
 compiler/crystal/semantic/exhaustiveness_checker.cr
 compiler/crystal/semantic/fix_missing_types.cr
 compiler/crystal/semantic/flags.cr
@@ -130,9 +131,11 @@ compiler/crystal/semantic/type_lookup.cr
 compiler/crystal/semantic/type_merge.cr
 compiler/crystal/semantic/type_to_restriction.cr
 compiler/crystal/semantic/warnings.cr
+compiler/crystal/syntax/ast.cr
 compiler/crystal/syntax/exception.cr
 compiler/crystal/syntax/lexer.cr
 compiler/crystal/syntax/location.cr
+compiler/crystal/syntax/parser.cr
 compiler/crystal/syntax/to_s.cr
 compiler/crystal/syntax/token.cr
 compiler/crystal/syntax/transformer.cr
@@ -200,6 +203,7 @@ crystal/event_loop/iocp.cr
 crystal/event_loop/iocp/timer.cr
 crystal/event_loop/kqueue.cr
 crystal/event_loop/libevent.cr
+crystal/event_loop/libevent/event.cr
 crystal/event_loop/libevent/evented.cr
 crystal/event_loop/libevent/lib_event2.cr
 crystal/event_loop/lock.cr
@@ -238,6 +242,7 @@ crystal/system/unix/elf.cr
 crystal/system/unix/env.cr
 crystal/system/unix/epoll.cr
 crystal/system/unix/file.cr
+crystal/system/unix/file_descriptor.cr
 crystal/system/unix/file_info.cr
 crystal/system/unix/group.cr
 crystal/system/unix/io_uring.cr
@@ -254,6 +259,7 @@ crystal/system/unix/time.cr
 crystal/system/unix/user.cr
 crystal/system/wasi/dir.cr
 crystal/system/wasi/file.cr
+crystal/system/wasi/file_descriptor.cr
 crystal/system/wasi/lib_wasi.cr
 crystal/system/wasi/process.cr
 crystal/system/wasi/socket.cr

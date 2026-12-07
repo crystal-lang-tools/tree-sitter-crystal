@@ -5618,3 +5618,21 @@ end
             var: (identifier)
             type: (nilable_type
               (constant))))))))
+
+================================================================================
+implicit object assignment call
+================================================================================
+inner.try &.color=(color)
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    (identifier)
+    (identifier)
+    (argument_list
+      (block_argument
+        (assign
+          (implicit_object_call
+            (identifier))
+          (expressions
+            (identifier)))))))

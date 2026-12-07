@@ -2332,6 +2332,12 @@ module.exports = grammar({
       )
     },
 
+    implicit_object_assign: $ => prec('assignment_operator', seq(
+      field('lhs', alias($.implicit_object_call_chainable, $.implicit_object_call)),
+      '=',
+      field('rhs', $._expression),
+    )),
+
     implicit_object_tuple: $ => seq(
       alias($._start_of_hash_or_tuple, '{'),
       optional(seq(
@@ -2870,6 +2876,7 @@ module.exports = grammar({
         choice(
           $._expression,
           $._implicit_object_call,
+          alias($.implicit_object_assign, $.assign),
         ),
       ))
     },
