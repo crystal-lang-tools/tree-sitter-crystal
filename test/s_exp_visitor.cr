@@ -280,6 +280,11 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : Var)
+    if node.name.in?("$?", "$~")
+      print_node("special_variable")
+      return false
+    end
+
     if node.name == "self"
       print_node("self")
       return false
@@ -1382,8 +1387,9 @@ class SExpVisitor < Crystal::Visitor
       return false
     end
 
-    if (obj = node.obj).is_a?(Global)
-      visit(obj)
+    if (obj = node.obj).is_a?(Global) && obj.name == "$~" &&
+       source_at(node.location).try(&.matches?(/\A\$\d/))
+      print_node("special_variable")
       return false
     end
 
