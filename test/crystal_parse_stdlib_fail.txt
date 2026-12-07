@@ -187,6 +187,7 @@ crypto/blowfish.cr
 crystal/at_exit_handlers.cr
 crystal/atomic_semaphore.cr
 crystal/datum.cr
+crystal/dwarf/abbrev.cr
 crystal/dwarf/addr.cr
 crystal/dwarf/backtraces.cr
 crystal/dwarf/info.cr

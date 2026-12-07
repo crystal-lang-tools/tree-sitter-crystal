@@ -5669,3 +5669,26 @@ filters1.try(&.pos[name]?)
           method: (operator)
           arguments: (argument_list
             (identifier)))))))
+
+================================
+underscore argument with a block
+================================
+
+lookup(bytes, _) do |byte|
+  byte
+end
+
+---
+
+(expressions
+  (call
+    (identifier)
+    (argument_list
+      (identifier)
+      (underscore))
+    (block
+      (param_list
+        (param
+          (identifier)))
+      (expressions
+        (identifier)))))

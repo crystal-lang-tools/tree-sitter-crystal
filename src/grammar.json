@@ -12234,6 +12234,10 @@
                       },
                       {
                         "type": "SYMBOL",
+                        "name": "underscore"
+                      },
+                      {
+                        "type": "SYMBOL",
                         "name": "splat"
                       },
                       {
@@ -12265,6 +12269,10 @@
                             {
                               "type": "SYMBOL",
                               "name": "_expression"
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "underscore"
                             },
                             {
                               "type": "SYMBOL",
@@ -12341,6 +12349,10 @@
                       },
                       {
                         "type": "SYMBOL",
+                        "name": "underscore"
+                      },
+                      {
+                        "type": "SYMBOL",
                         "name": "splat"
                       },
                       {
@@ -12372,6 +12384,10 @@
                             {
                               "type": "SYMBOL",
                               "name": "_expression"
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "underscore"
                             },
                             {
                               "type": "SYMBOL",

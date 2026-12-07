@@ -2621,7 +2621,7 @@ module.exports = grammar({
     },
 
     argument_list_with_parens: $ => {
-      const args = choice($._expression, $.splat, $.double_splat, $.named_expr, $.out)
+      const args = choice($._expression, $.underscore, $.splat, $.double_splat, $.named_expr, $.out)
 
       return prec.right(seq(
         token.immediate('('),
@@ -2635,7 +2635,7 @@ module.exports = grammar({
     },
 
     argument_list_with_parens_and_block: $ => {
-      const args = choice($._expression, $.splat, $.double_splat, $.named_expr, $.out)
+      const args = choice($._expression, $.underscore, $.splat, $.double_splat, $.named_expr, $.out)
 
       return prec.right(seq(
         token.immediate('('),
