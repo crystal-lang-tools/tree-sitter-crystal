@@ -74,6 +74,7 @@ enum Token {
 
     TYPE_FIELD_COLON,
     KEYWORD_TYPE_NAME,
+    KEYWORD_ARGUMENT_NAME,
 
     STRING_LITERAL_START,
     DELIMITED_STRING_CONTENTS,
@@ -1528,6 +1529,28 @@ static bool scan_keyword_type_name(TSLexer *lexer) {
     return true;
 }
 
+// Reserved words can name arguments when followed by a single, adjacent colon.
+// Leave the colon for the grammar so it is excluded from the identifier range.
+static bool scan_keyword_name(TSLexer *lexer, const char *keyword, bool type_name, bool argument_name) {
+    for (; *keyword; ++keyword) {
+        if (lexer->lookahead != *keyword) {
+            return false;
+        }
+        lex_advance(lexer);
+    }
+
+    if (argument_name && lexer->lookahead == ':') {
+        lexer->mark_end(lexer);
+        lex_advance(lexer);
+        if (lexer->lookahead != ':') {
+            lexer->result_symbol = KEYWORD_ARGUMENT_NAME;
+            return true;
+        }
+        return false;
+    }
+    return type_name && scan_keyword_type_name(lexer);
+}
+
 // Advance while the next character is a space, tab, or newline
 static void advance_space_and_newline(TSLexer *lexer) {
     while (lexer->lookahead == ' '
@@ -2000,6 +2023,8 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
     if (valid_symbols[REGEX_MODIFIER] && scan_regex_modifier(state, lexer)) {
         return true;
     }
+
+    bool argument_name = valid_symbols[KEYWORD_ARGUMENT_NAME] && !valid_symbols[ERROR_RECOVERY];
 
     switch (lexer->lookahead) {
         case '{':
@@ -2900,25 +2925,29 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 return true;
             }
             break;
+        case 'a':
+            return argument_name && scan_keyword_name(lexer, "as", false, true);
+        case 'w':
+            return argument_name && scan_keyword_name(lexer, "with", false, true);
         case 'b':
         case 't':
-            if (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY]) {
+            if (argument_name || (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY])) {
                 const char *keyword = lexer->lookahead == 'b' ? "begin" : "then";
-                return match_macro_keyword(lexer, keyword) && scan_keyword_type_name(lexer);
+                return scan_keyword_name(lexer, keyword, valid_symbols[KEYWORD_TYPE_NAME], argument_name);
             }
             break;
         case 'e':
             {
                 bool type_name = valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY];
-                if (type_name || valid_symbols[REGULAR_ENSURE_KEYWORD] || valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
+                if (type_name || argument_name || valid_symbols[REGULAR_ENSURE_KEYWORD] || valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
                     lex_advance(lexer);
-                    if (lexer->lookahead == 'l' && type_name) {
-                        return match_macro_keyword(lexer, "lse") && scan_keyword_type_name(lexer);
+                    if (lexer->lookahead == 'l' && (type_name || argument_name)) {
+                        return scan_keyword_name(lexer, "lse", type_name, argument_name);
                     }
                     if (lexer->lookahead != 'n') { return false; }
                     lex_advance(lexer);
-                    if (lexer->lookahead == 'd' && type_name) {
-                        return match_macro_keyword(lexer, "d") && scan_keyword_type_name(lexer);
+                    if (lexer->lookahead == 'd' && (type_name || argument_name)) {
+                        return scan_keyword_name(lexer, "d", type_name, argument_name);
                     }
                     if (lexer->lookahead != 's') { return false; }
                     lex_advance(lexer);
@@ -3158,6 +3187,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(UNQUOTED_SYMBOL_CONTENT);
     LOG_SYMBOL(TYPE_FIELD_COLON);
     LOG_SYMBOL(KEYWORD_TYPE_NAME);
+    LOG_SYMBOL(KEYWORD_ARGUMENT_NAME);
     LOG_SYMBOL(STRING_LITERAL_START);
     LOG_SYMBOL(DELIMITED_STRING_CONTENTS);
     LOG_SYMBOL(MACRO_STRING_CONTENTS);

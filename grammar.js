@@ -109,6 +109,7 @@ module.exports = grammar({
     // other leading whitespace.
     $._type_field_colon,
     $._keyword_type_name,
+    $._keyword_argument_name,
 
     $._string_literal_start,
     $._delimited_string_contents,
@@ -2608,6 +2609,7 @@ module.exports = grammar({
     named_expr: $ => {
       const name = field('name', choice(
         $.identifier,
+        alias($._keyword_argument_name, $.identifier),
         alias($._constant_segment, $.identifier),
         alias($.identifier_method_call, $.identifier),
         $.string,

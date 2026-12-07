@@ -5817,3 +5817,50 @@ with target yield __FILE__
     with: (identifier)
     (argument_list
       (pseudo_constant))))
+
+===========================
+keywords as named arguments
+:language(crystal)
+===========================
+
+query("select", as: String)
+query "select", as: String
+pages.series(begin: 2, end: 2)
+SpecHelper.history(with: ENTRIES)
+
+---
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (string
+        (literal_content))
+      (named_expr
+        name: (identifier)
+        (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (string
+        (literal_content))
+      (named_expr
+        name: (identifier)
+        (constant))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))))
+  (call
+    receiver: (constant)
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (constant)))))

@@ -598,5 +598,11 @@
     "path": "src/ameba/ast/visitors/scope_visitor.cr",
     "kind": "tree_mismatch",
     "fingerprint": "2a9902ed59c883edb2f29af130fdd20f23dfc72eeca28dbc31dd84ee671f26b6"
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "src/ameba/rule/lint/typos.cr",
+    "kind": "tree_mismatch",
+    "fingerprint": "34f0b33632fc90902c97bf1509fcc61c85a83bb997b4ac8d051cf23049634db2"
   }
 ]

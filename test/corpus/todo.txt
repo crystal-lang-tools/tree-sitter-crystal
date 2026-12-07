@@ -113,15 +113,6 @@ end
 
 (expressions)
 
-=========================
-keyword as named argument
-:error
-=========================
-pages.series(begin: 2, end: 2)
----
-
-(expressions)
-
 ==============
 splat in tuple
 :error

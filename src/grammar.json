@@ -12174,6 +12174,15 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
+                  "name": "_keyword_argument_name"
+                },
+                "named": true,
+                "value": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
                   "name": "_constant_segment"
                 },
                 "named": true,
@@ -16064,6 +16073,10 @@
     {
       "type": "SYMBOL",
       "name": "_keyword_type_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_keyword_argument_name"
     },
     {
       "type": "SYMBOL",
