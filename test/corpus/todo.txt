@@ -64,38 +64,6 @@ MyConst2 = {
               (symbol)
               (symbol))))))))
 
-=======================
-nillable implicit index
-=======================
-
-filters1.try(&.pos[name])
-filters1.try(&.pos[name]?)
-
----
-
-(expressions
-  (call
-    receiver: (identifier)
-    method: (identifier)
-    arguments: (argument_list
-      (block_argument
-        (implicit_object_call
-          method: (identifier)
-          arguments: (argument_list
-            (array
-              (identifier)))))))
-  (call
-    receiver: (identifier)
-    method: (identifier)
-    arguments: (argument_list
-      (block_argument
-        (implicit_object_call
-          method: (identifier)
-          arguments: (argument_list
-            (array
-              (identifier)))))
-      (ERROR))))
-
 =================================
 percent literals in macro content
 =================================

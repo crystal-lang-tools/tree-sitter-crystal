@@ -5636,3 +5636,36 @@ inner.try &.color=(color)
             (identifier))
           (expressions
             (identifier)))))))
+
+=======================
+nillable implicit index
+=======================
+
+filters1.try(&.pos[name])
+filters1.try(&.pos[name]?)
+
+---
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier))
+          method: (operator)
+          arguments: (argument_list
+            (identifier))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier))
+          method: (operator)
+          arguments: (argument_list
+            (identifier)))))))

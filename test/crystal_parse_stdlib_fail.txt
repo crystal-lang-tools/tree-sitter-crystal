@@ -104,6 +104,7 @@ compiler/crystal/semantic/cover.cr
 compiler/crystal/semantic/default_arguments.cr
 compiler/crystal/semantic/exception.cr
 compiler/crystal/semantic/exhaustiveness_checker.cr
+compiler/crystal/semantic/filters.cr
 compiler/crystal/semantic/fix_missing_types.cr
 compiler/crystal/semantic/flags.cr
 compiler/crystal/semantic/lib.cr

@@ -2317,18 +2317,26 @@ module.exports = grammar({
 
       const do_end_block = field('block', alias($.do_end_block, $.block))
 
-      return seq(
-        optional(chained_receiver),
-        choice(
-          prec.right(seq(method_name, optional(
-            field('arguments', alias($.argument_list_with_parens, $.argument_list)),
-          ))),
-          seq(method_name, optional(argument_list), brace_block),
-          seq(method_name, optional(argument_list), do_end_block),
-          seq(method_name, argument_list_with_block),
-          alias($.implicit_object_ivar, $.instance_var),
-          alias($.implicit_object_index_operator, $.index_call),
+      return choice(
+        seq(
+          optional(chained_receiver),
+          choice(
+            prec.right(seq(method_name, optional(
+              field('arguments', alias($.argument_list_with_parens, $.argument_list)),
+            ))),
+            seq(method_name, optional(argument_list), brace_block),
+            seq(method_name, optional(argument_list), do_end_block),
+            seq(method_name, argument_list_with_block),
+            alias($.implicit_object_ivar, $.instance_var),
+            alias($.implicit_object_index_operator, $.index_call),
+          ),
         ),
+        prec('index_operator', seq(
+          chained_receiver,
+          field('method', alias($._start_of_index_operator, $.operator)),
+          optional(field('arguments', alias($.bracket_argument_list, $.argument_list))),
+          choice(']', ']?'),
+        )),
       )
     },
 
