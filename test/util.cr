@@ -49,17 +49,12 @@ class TreeSitterParseCleaner
   STRIPPED_NODES = [
     "regex_modifier", # TODO think about keeping this in the tree
 
-    # heredoc bodies are collapsed by the parser
-    "heredoc_end",
-    "heredoc_body",
-
     # comments aren't included in the crystal parser's syntax tree
     "comment",
   ]
 
   # These nodes will be renamed in the expected output
   RENAMED_NODES = {
-    "heredoc_start"                          => "string",
     "assign_call"                            => "call",
     "escape_sequence"                        => "literal_content",
     "macro_content\\s*\\(literal_content\\)" => "macro_content",
@@ -71,6 +66,7 @@ class TreeSitterParseCleaner
   ]
 
   def self.clean(content)
+    content = move_heredoc_bodies(content)
     content = collapse_chained_strings(content)
 
     STRIPPED_NODES.each do |node_name|
@@ -98,6 +94,29 @@ class TreeSitterParseCleaner
       pieces = match[3].scan(/^(#{indent}  )\(string((?:[^()]++|(?<node>\((?:[^()]++|(?&node))*\)))*)\)/m)
       children = pieces.join(&.[2].gsub(/\n  /, "\n"))
       "#{indent}#{match[2]?}(string#{children})"
+    end
+  end
+
+  # Tree-sitter emits the bodies at the end of the line, while the compiler
+  # attaches each body (including its interpolations) to its opener.
+  def self.move_heredoc_bodies(content)
+    return content unless content.includes?("(heredoc_start)")
+
+    bodies = [] of {Int32, Array(String)}
+    without_bodies = content.gsub(/\n([ ]*)\(heredoc_body\b((?:[^()]++|(?<node>\((?:[^()]++|(?&node))*\)))*)\)/) do |_, match|
+      children = strip_node(match[2], "heredoc_end").lines.reject(&.blank?)
+      bodies << {match[1].size, children}
+      ""
+    end
+
+    start = /^([ ]*)(\w+: )?\(heredoc_start\)/m
+    return content unless without_bodies.scan(start).size == bodies.size
+
+    without_bodies.gsub(start) do |_, match|
+      old_indent, children = bodies.shift
+      indent = match[1]
+      adjusted = children.map { |line| indent + line[old_indent..] }
+      "#{indent}#{match[2]?}(string#{adjusted.empty? ? "" : "\n" + adjusted.join("\n")})"
     end
   end
 

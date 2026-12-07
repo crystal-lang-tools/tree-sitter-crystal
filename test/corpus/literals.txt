@@ -2339,3 +2339,35 @@ MyHash(String, String | Int32){"foo" => "bar"}
           (literal_content))
         (string
           (literal_content))))))
+
+===========================================
+compiler syntax for multiple heredoc bodies
+:language(crystal)
+===========================================
+
+left, right = <<-LEFT, <<-'RIGHT'
+  #{1 + 2} items
+  LEFT
+  \n#{untouched}
+  RIGHT
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    lhs: (identifier)
+    rhs: (heredoc_start)
+    rhs: (heredoc_start))
+  (heredoc_body
+    (interpolation
+      (call
+        receiver: (integer)
+        method: (operator)
+        arguments: (argument_list
+          (integer))))
+    (literal_content)
+    (heredoc_end))
+  (heredoc_body
+    (literal_content)
+    (heredoc_end)))

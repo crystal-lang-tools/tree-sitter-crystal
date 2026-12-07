@@ -356,20 +356,33 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : StringInterpolation)
+    heredoc = source_at(node.location).try(&.starts_with?("<<-"))
+    literal = ->(piece : ASTNode) do
+      piece.is_a?(StringLiteral) && (!heredoc || piece.location.nil? || piece.location == node.location)
+    end
+
     in_node "string" do
       # We want to collapse adjacent StringLiteral pieces into a single node
       chunked_expressions = node.expressions.chunk_while do |piece1, piece2|
-        piece1.is_a?(StringLiteral) && piece2.is_a?(StringLiteral)
+        literal.call(piece1) && literal.call(piece2)
       end
 
       chunked_expressions.each do |pieces|
-        if pieces.first.is_a?(StringLiteral)
-          print_node("literal_content")
+        if literal.call(pieces.first)
+          if node.expressions.size > 1 || !pieces.all?(&.as(StringLiteral).value.empty?)
+            print_node("literal_content")
+          end
           next
         end
 
         interp = pieces.first
         in_node("interpolation") { interp.accept self }
+      end
+
+      # The compiler drops the final newline of a heredoc. Tree-sitter still
+      # emits it as a text fragment when it follows the final interpolation.
+      if heredoc && (last = node.expressions.last?) && !literal.call(last)
+        print_node("literal_content")
       end
     end
 
