@@ -948,12 +948,13 @@ module.exports = grammar({
 
     array: $ => {
       const of_type = field('of', seq('of', $._bare_type))
+      const element = choice($._expression, $.splat)
 
       return choice(
         seq(
           '[',
-          $._expression,
-          repeat(seq(',', $._expression)),
+          element,
+          repeat(seq(',', element)),
           optional(','),
           ']',
           optional(of_type),

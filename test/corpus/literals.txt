@@ -2371,3 +2371,31 @@ left, right = <<-LEFT, <<-'RIGHT'
   (heredoc_body
     (literal_content)
     (heredoc_end)))
+
+=========================
+splat arguments in arrays
+:language(crystal)
+=========================
+
+args = ["a", "b"]
+[first, *args, last]
+[*args]
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (array
+      (string
+        (literal_content))
+      (string
+        (literal_content))))
+  (array
+    (identifier)
+    (splat
+      (identifier))
+    (identifier))
+  (array
+    (splat
+      (identifier))))

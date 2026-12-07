@@ -1,19 +1,6 @@
 [
   {
     "repo": "crystal-lang/crystal",
-    "path": "spec/compiler/crystal/tools/doc/project_info_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      6,
-      66
-    ],
-    "stop": [
-      6,
-      67
-    ]
-  },
-  {
-    "repo": "crystal-lang/crystal",
     "path": "spec/std/mime/media_type_spec.cr",
     "kind": "ERROR",
     "start": [
@@ -283,32 +270,6 @@
     "stop": [
       700,
       0
-    ]
-  },
-  {
-    "repo": "Morantron/tmux-fingers",
-    "path": "src/fingers/options.cr",
-    "kind": "ERROR",
-    "start": [
-      15,
-      60
-    ],
-    "stop": [
-      15,
-      61
-    ]
-  },
-  {
-    "repo": "Morantron/tmux-fingers",
-    "path": "src/huffman.cr",
-    "kind": "ERROR",
-    "start": [
-      128,
-      28
-    ],
-    "stop": [
-      128,
-      29
     ]
   },
   {

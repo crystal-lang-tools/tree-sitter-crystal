@@ -539,7 +539,10 @@ class SExpVisitor < Crystal::Visitor
     end
 
     in_node("array") do
-      node.elements.each(&.accept(self))
+      node.elements.each do |element|
+        alias_next_node!("splat") if element.is_a?(Splat)
+        element.accept(self)
+      end
 
       field "of" do
         if ["::Symbol", "::String"].includes? node.of.to_s
