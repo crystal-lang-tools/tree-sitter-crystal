@@ -51,6 +51,7 @@ module.exports = grammar({
     $._start_of_named_tuple,
     $._start_of_tuple_type,
     $._start_of_named_tuple_type,
+    $._trailing_hash_comma,
 
     $._start_of_index_operator,
 
@@ -968,7 +969,7 @@ module.exports = grammar({
           alias($._start_of_hash_or_tuple, '{'),
           $.hash_entry,
           repeat(seq(',', $.hash_entry)),
-          optional(','),
+          optional(choice(',', alias($._trailing_hash_comma, ','))),
           '}',
           optional(of_type),
         ),

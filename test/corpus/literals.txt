@@ -2478,3 +2478,46 @@ splat expressions in tuples
       (identifier))
     (string
       (literal_content))))
+
+============================================
+parenless calls before a trailing hash comma
+:language(crystal)
+============================================
+
+{"name" => self.display user,}
+{"name" => display user, # The call ends before this comma.
+}
+{"name" => display user, option: true}
+
+---
+
+(expressions
+  (hash
+    (hash_entry
+      (string
+        (literal_content))
+      (call
+        receiver: (self)
+        method: (identifier)
+        arguments: (argument_list
+          (identifier)))))
+  (hash
+    (hash_entry
+      (string
+        (literal_content))
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (identifier))))
+    (comment))
+  (hash
+    (hash_entry
+      (string
+        (literal_content))
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (identifier)
+          (named_expr
+            name: (identifier)
+            (true)))))))

@@ -13,19 +13,6 @@
     ]
   },
   {
-    "repo": "getmango/Mango",
-    "path": "src/routes/api.cr",
-    "kind": "ERROR",
-    "start": [
-      104,
-      68
-    ],
-    "stop": [
-      104,
-      69
-    ]
-  },
-  {
     "repo": "owasp-noir/noir",
     "path": "src/analyzer/analyzers/specification/grpc.cr",
     "kind": "ERROR",
