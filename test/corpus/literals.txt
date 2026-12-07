@@ -2708,3 +2708,42 @@ options = {"@quoted": 1, %[key_with_"quotes"]: 2, %q(other): 3, bare: 4}
       (named_expr
         name: (identifier)
         (integer)))))
+
+======================================================
+Heredocs starting with interpolation after indentation
+:language(crystal)
+======================================================
+
+text = <<-TEXT
+  #{first}
+  #{second}
+  TEXT
+text = <<-TEXT
+
+  #{first}
+  trailing
+  TEXT
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (heredoc_start))
+  (heredoc_body
+    (interpolation
+      (identifier))
+    (literal_content)
+    (interpolation
+      (identifier))
+    (literal_content)
+    (heredoc_end))
+  (assign
+    lhs: (identifier)
+    rhs: (heredoc_start))
+  (heredoc_body
+    (literal_content)
+    (interpolation
+      (identifier))
+    (literal_content)
+    (heredoc_end)))

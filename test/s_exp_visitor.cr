@@ -408,7 +408,7 @@ class SExpVisitor < Crystal::Visitor
 
       chunked_expressions.each do |pieces|
         if literal.call(pieces.first)
-          if node.expressions.size > 1 || !pieces.all?(&.as(StringLiteral).value.empty?)
+          if (!heredoc && node.expressions.size > 1) || !pieces.all?(&.as(StringLiteral).value.empty?)
             print_node("literal_content")
           end
           next

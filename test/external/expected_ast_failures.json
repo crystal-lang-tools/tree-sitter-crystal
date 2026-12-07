@@ -403,12 +403,6 @@
   },
   {
     "repo": "hahwul/gori",
-    "path": "spec/install_sh_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "6e0d012c0f10bbadeba78ee920dc13e88bfc3bc284e7f6bccf8d1391c3655baf"
-  },
-  {
-    "repo": "hahwul/gori",
     "path": "spec/mcp/server_transport_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "6187dc0acf980f5c148d4fb17aeec302ed7917973c3612f895fe5747d19f39ab"
