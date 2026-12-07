@@ -1,18 +1,5 @@
 [
   {
-    "repo": "kemalcr/kemal",
-    "path": "spec/static_file_handler_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      42,
-      34
-    ],
-    "stop": [
-      549,
-      0
-    ]
-  },
-  {
     "repo": "owasp-noir/noir",
     "path": "src/analyzer/analyzers/specification/grpc.cr",
     "kind": "ERROR",

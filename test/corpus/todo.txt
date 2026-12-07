@@ -64,24 +64,6 @@ MyConst2 = {
               (symbol)
               (symbol))))))))
 
-=================================
-percent literals in macro content
-=================================
-macro foo
-  %q( begin )
-end
----
-
-(expressions
-  (macro_def
-    name: (identifier)
-    body: (expressions
-      (macro_content)
-      (macro_content)
-      (macro_content)
-      (macro_content))
-    (MISSING "end")))
-
 =========================
 heredocs in macro content
 =========================

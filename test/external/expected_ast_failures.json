@@ -67,12 +67,6 @@
   },
   {
     "repo": "crystal-lang/crystal",
-    "path": "spec/std/mime/media_type_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "a6df281eb7ca04cca26fe67b3d40f9754137b1fe8b4a5c5cac4fae5382acec58"
-  },
-  {
-    "repo": "crystal-lang/crystal",
     "path": "spec/std/named_tuple_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "674228ff0cce141d8ccdbfb26dd67109502e6f0fb05c6b42aeefb9ac03656fb2"

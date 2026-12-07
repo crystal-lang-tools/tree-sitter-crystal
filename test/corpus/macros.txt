@@ -1414,3 +1414,42 @@ parse(%(x)).should eq({"x", {"z" => "This is ***fun***"}})
       (macro_content
         (literal_content))
       (macro_content))))
+
+========================================
+percent literals in generated macro code
+:language(crystal)
+========================================
+
+{% if true %}
+  value = %("quote-only)
+  pattern = %q{quote " with (balanced) text {{name}} and {nested}}
+  literal = %(hello #{{{name}}})
+{% end %}
+puts "normal"
+
+macro quoted
+  %q( begin )
+end
+
+---
+
+(expressions
+  (macro_if
+    cond: (true)
+    then: (expressions
+      (macro_content)
+      (macro_expression
+        (identifier))
+      (macro_content)
+      (macro_expression
+        (identifier))
+      (macro_content)))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (string
+        (literal_content))))
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_content))))

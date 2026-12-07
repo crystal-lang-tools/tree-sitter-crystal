@@ -172,6 +172,9 @@ struct MacroState {
     bool non_modifier_keyword_can_begin;
     // First byte of an escaped macro tag's closing delimiter, or zero.
     char escaped_macro_close;
+    // A percent literal in generated Crystal text. Macro tags can split the
+    // text across tokens, so the delimiter has to survive those boundaries.
+    PercentLiteral literal;
 
     // TODO: heredocs?
 };
@@ -308,6 +311,7 @@ static void reset_macro_state(State *state) {
     state->macro_state.in_comment = false;
     state->macro_state.non_modifier_keyword_can_begin = true;
     state->macro_state.escaped_macro_close = '\0';
+    state->macro_state.literal = (PercentLiteral){0};
 }
 
 // Skip one character, which will not be included in the token emitted by the scanner.
@@ -817,6 +821,23 @@ static bool match_macro_keyword(TSLexer *lexer, const char keyword[]) {
 // keyword is matched again, and this function returns SR_STOP_NO_CONTENT. The overall scan will
 // not return a token on the second scan, so the grammar rule for the `begin`
 // keyword matches instead.
+static uint8_t percent_closing_char(int32_t opening_char) {
+    switch (opening_char) {
+        case '{':
+            return '}';
+        case '(':
+            return ')';
+        case '[':
+            return ']';
+        case '<':
+            return '>';
+        case '|':
+            return '|';
+        default:
+            return 0;
+    }
+}
+
 static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *valid_symbols) {
     // Set to true if any content has been scanned with advance. This signals
     // the overall scan will return MACRO_CONTENT or MACRO_CONTENT_NESTING.
@@ -825,6 +846,7 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
     bool nesting = false;
     // Set to true if a nesting keyword may begin at this point in the scan.
     bool keyword_can_begin = true;
+    PercentLiteral *literal = &state->macro_state.literal;
 
     // NOTE: See also the comments for MacroState.in_comment and
     // MacroState.non_modifier_keyword_can_begin
@@ -883,6 +905,31 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
             continue;
         }
 
+        if (literal->closing_char && lexer->lookahead != '{' && lexer->lookahead != '\\') {
+            int32_t ch = lexer->lookahead;
+            lex_advance(lexer);
+            if (ch == literal->closing_char) {
+                if (literal->nesting_level == 0) {
+                    *literal = (PercentLiteral){0};
+                } else {
+                    literal->nesting_level--;
+                }
+            } else if (ch == literal->opening_char) {
+                literal->nesting_level++;
+            } else if (ch == '#' && lexer->lookahead == '{') {
+                // Consume the interpolation opener so that `#{{{name}}}`
+                // leaves the two braces of the actual macro expression.
+                if (literal->opening_char == '{') {
+                    literal->nesting_level++;
+                }
+                lex_advance(lexer);
+            }
+            found_content = true;
+            keyword_can_begin = false;
+            lexer->mark_end(lexer);
+            continue;
+        }
+
         // keywords that decrease nesting:
         // end
 
@@ -937,6 +984,8 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                         lex_advance(lexer);
                     }
                 } else if (lexer->lookahead == '%') {
+                    lex_advance(lexer);
+                } else if (literal->closing_char && (lexer->lookahead == literal->opening_char || lexer->lookahead == literal->closing_char || lexer->lookahead == '\\')) {
                     lex_advance(lexer);
                 }
                 found_content = true;
@@ -1005,6 +1054,15 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                     return SR_STOP_NO_CONTENT;
                 }
 
+                if (literal->closing_char) {
+                    if (literal->opening_char == '{') {
+                        literal->nesting_level++;
+                    }
+                    found_content = true;
+                    lexer->mark_end(lexer);
+                    continue;
+                }
+
                 // This is the start of a tuple, brace block, etc.
                 found_content = true;
                 keyword_can_begin = true;
@@ -1026,44 +1084,43 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                 continue;
 
             case '%':
-                lexer->mark_end(lexer);
-                lex_advance(lexer);
-
-                // This might be the end of a macro expression, or a macro variable, or a modulo
-                // operator. In any case, if/unless is a modifier after this point.
-                state->macro_state.non_modifier_keyword_can_begin = false;
-
-                if (lexer->lookahead == '}') {
-                    RETURN_CONTENT;
-                } else if (lexer->lookahead == 'i'
-                    || lexer->lookahead == 'q'
-                    || lexer->lookahead == 'Q'
-                    || lexer->lookahead == 'r'
-                    || lexer->lookahead == 'w'
-                    || lexer->lookahead == 'x') {
+                {
+                    lexer->mark_end(lexer);
                     lex_advance(lexer);
 
-                    if (lexer->lookahead == '('
-                        || lexer->lookahead == '<'
-                        || lexer->lookahead == '['
-                        || lexer->lookahead == '{'
-                        || lexer->lookahead == '|') {
-                        // TODO eventually we'll return here to mark this as a delimiter
-                        // For now, just continue
-                        lex_advance(lexer);
-                    } else {
+                    // This might be the end of a macro expression, or a macro variable, or a modulo
+                    // operator. In any case, if/unless is a modifier after this point.
+                    state->macro_state.non_modifier_keyword_can_begin = false;
+
+                    if (lexer->lookahead == '}') {
                         RETURN_CONTENT;
                     }
-                } else if (is_ident_part(lexer->lookahead)) {
-                    // This is a macro var
-                    RETURN_CONTENT;
-                }
 
-                // Keywords are not valid here: `%begin` is a macro variable
-                found_content = true;
-                keyword_can_begin = false;
-                lexer->mark_end(lexer);
-                continue;
+                    bool has_prefix = lexer->lookahead == 'i'
+                        || lexer->lookahead == 'q'
+                        || lexer->lookahead == 'Q'
+                        || lexer->lookahead == 'r'
+                        || lexer->lookahead == 'w'
+                        || lexer->lookahead == 'x';
+                    if (has_prefix) {
+                        lex_advance(lexer);
+                    }
+
+                    uint8_t closing_char = percent_closing_char(lexer->lookahead);
+                    if (closing_char) {
+                        *literal = (PercentLiteral){.opening_char = lexer->lookahead, .closing_char = closing_char};
+                        lex_advance(lexer);
+                    } else if (has_prefix || is_ident_part(lexer->lookahead)) {
+                        // This is a macro var
+                        RETURN_CONTENT;
+                    }
+
+                    // Keywords are not valid here: `%begin` is a macro variable
+                    found_content = true;
+                    keyword_can_begin = false;
+                    lexer->mark_end(lexer);
+                    continue;
+                }
 
             case '"':
                 // Whether we are delegating to string rules or not, if/unless is a
@@ -3309,6 +3366,8 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
     buffer[offset++] = (char)state->macro_state.in_comment;
     buffer[offset++] = (char)state->macro_state.non_modifier_keyword_can_begin;
     buffer[offset++] = state->macro_state.escaped_macro_close;
+    memcpy(buffer + offset, &state->macro_state.literal, sizeof(PercentLiteral));
+    offset += sizeof(PercentLiteral);
 
     // It's safe to cast the literal count into a char since it will always be
     // less than MAX_LITERAL_COUNT.
@@ -3385,6 +3444,8 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
     state->macro_state.in_comment = (bool)buffer[offset++];
     state->macro_state.non_modifier_keyword_can_begin = (bool)buffer[offset++];
     state->macro_state.escaped_macro_close = buffer[offset++];
+    memcpy(&state->macro_state.literal, buffer + offset, sizeof(PercentLiteral));
+    offset += sizeof(PercentLiteral);
 
     // The literals array can be deserialized in one chunk.
     uint8_t literals_size = (uint8_t)buffer[offset++];
