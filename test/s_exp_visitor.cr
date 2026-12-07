@@ -1958,17 +1958,10 @@ class SExpVisitor < Crystal::Visitor
       node.path.accept self
 
       field "arguments" do
-        if node.args.size == 1
+        if !node.args.empty? || node.named_args
           in_node("argument_list") do
             node.args.each &.accept(self)
-            if (named_args = node.named_args)
-              named_args.each &.accept(self)
-            end
-          end
-        else
-          node.args.each &.accept(self)
-          if (named_args = node.named_args)
-            named_args.each &.accept(self)
+            node.named_args.try &.each &.accept(self)
           end
         end
       end

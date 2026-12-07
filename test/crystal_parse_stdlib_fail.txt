@@ -26,7 +26,6 @@ compiler/crystal/semantic/type_declaration_processor.cr
 compiler/crystal/syntax/ast.cr
 compiler/crystal/syntax/lexer.cr
 compiler/crystal/syntax/parser.cr
-compiler/crystal/tools/context.cr
 compiler/crystal/tools/doc/method.cr
 compiler/crystal/tools/doc/templates.cr
 compiler/crystal/tools/doc/type.cr
@@ -36,7 +35,6 @@ crystal/datum.cr
 crystal/iconv.cr
 crystal/scheduler.cr
 crystal/system/unix/pthread.cr
-crystal/system/win32/visual_studio.cr
 crystal/tracing.cr
 ecr/macros.cr
 enum.cr
@@ -54,7 +52,6 @@ io/byte_format.cr
 json/from_json.cr
 json/serialization.cr
 kernel.cr
-lib_c/aarch64-linux-android/c/dlfcn.cr
 llvm.cr
 llvm/lib_llvm_ext.cr
 log/format.cr
