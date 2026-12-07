@@ -2679,3 +2679,32 @@ MyConst2 = {
                 (literal_content))
               (symbol
                 (literal_content)))))))))
+
+=================================================
+Percent-delimited keys in named tuple expressions
+:language(crystal)
+=================================================
+
+options = {"@quoted": 1, %[key_with_"quotes"]: 2, %q(other): 3, bare: 4}
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (named_tuple
+      (named_expr
+        name: (string
+          (literal_content))
+        (integer))
+      (named_expr
+        name: (string
+          (literal_content))
+        (integer))
+      (named_expr
+        name: (string
+          (literal_content))
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer)))))

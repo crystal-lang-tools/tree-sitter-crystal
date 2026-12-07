@@ -503,8 +503,8 @@ class SExpVisitor < Crystal::Visitor
       node.entries.each do |entry|
         in_node("named_expr") do
           field "name" do
-            if source_before(entry.value.location).try(&.matches?(/"\s*:\s*\z/))
-              in_node("string") { print_node("literal_content") }
+            if source_before(entry.value.location).try(&.matches?(/["\)\]}>|]\s*:\s*\z/))
+              print_string(entry.key)
             else
               print_node("identifier")
             end
