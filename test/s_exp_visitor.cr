@@ -449,12 +449,14 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : TupleLiteral)
-    enter_node("tuple")
-    true
-  end
+    in_node("tuple") do
+      node.elements.each do |element|
+        alias_next_node!("splat") if element.is_a?(Splat)
+        element.accept(self)
+      end
+    end
 
-  def end_visit(node : TupleLiteral)
-    exit_node
+    false
   end
 
   def visit(node : NamedTupleLiteral)

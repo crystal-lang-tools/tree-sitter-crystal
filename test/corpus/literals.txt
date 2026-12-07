@@ -2451,3 +2451,30 @@ obj.foo match(/\A#<X>\Z/)
         arguments: (argument_list
           (regex
             (literal_content)))))))
+
+===========================
+splat expressions in tuples
+:language(crystal)
+===========================
+
+{*sensor, distance(sensor, beacon)}
+{"first", *values, "last"}
+
+---
+
+(expressions
+  (tuple
+    (splat
+      (identifier))
+    (call
+      method: (identifier)
+      arguments: (argument_list
+        (identifier)
+        (identifier))))
+  (tuple
+    (string
+      (literal_content))
+    (splat
+      (identifier))
+    (string
+      (literal_content))))

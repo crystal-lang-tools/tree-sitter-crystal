@@ -65,19 +65,6 @@
     ]
   },
   {
-    "repo": "cloudamqp/lavinmq",
-    "path": "spec/support/etcd_helper.cr",
-    "kind": "ERROR",
-    "start": [
-      19,
-      4
-    ],
-    "stop": [
-      19,
-      5
-    ]
-  },
-  {
     "repo": "oprypin/nightly.link",
     "path": "src/github_api.cr",
     "kind": "ERROR",

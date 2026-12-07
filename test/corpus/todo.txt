@@ -112,12 +112,3 @@ end
 -----
 
 (expressions)
-
-==============
-splat in tuple
-:error
-==============
-{*sensor, distance(sensor, beacon)}
----
-
-(expressions)

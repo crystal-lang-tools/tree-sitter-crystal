@@ -309,6 +309,7 @@ module.exports = grammar({
   ],
 
   conflicts: $ => [
+    [$.tuple, $.implicit_object_tuple],
     // When the parser is in this state:
     //   { {} of A => B,
     //                 ^
@@ -981,13 +982,17 @@ module.exports = grammar({
 
     hash_entry: $ => seq($._expression, '=>', $._expression),
 
-    tuple: $ => seq(
-      alias($._start_of_hash_or_tuple, '{'),
-      $._expression,
-      repeat(seq(',', $._expression)),
-      optional(','),
-      '}',
-    ),
+    tuple: $ => {
+      const element = choice($._expression, $.splat)
+
+      return seq(
+        alias($._start_of_hash_or_tuple, '{'),
+        element,
+        repeat(seq(',', element)),
+        optional(','),
+        '}',
+      )
+    },
 
     named_tuple: $ => seq(
       alias($._start_of_named_tuple, '{'),
