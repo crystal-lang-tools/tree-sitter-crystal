@@ -8,6 +8,7 @@ class SExpVisitor < Crystal::Visitor
   @indent = 0
   @fields = [] of String?
   @pending_alias : String? = nil
+  @implicit_arg : String? = nil
 
   def initialize(source : String)
     @source_lines = source.lines
@@ -282,6 +283,8 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : Var)
+    return false if implicit_arg?(node)
+
     if node.name.in?("$?", "$~")
       print_node("special_variable")
       return false
@@ -1426,6 +1429,38 @@ class SExpVisitor < Crystal::Visitor
     OPERATOR_TOKENS.includes? name
   end
 
+  def implicit_arg?(node : ASTNode?)
+    node.is_a?(Var) && node.location.nil? && node.name == @implicit_arg
+  end
+
+  def implicit_receiver?(node : ASTNode?)
+    return true if implicit_arg?(node) || node.is_a?(ImplicitObj)
+
+    case node
+    when Call, IsA, Cast, NilableCast, RespondsTo, ReadInstanceVar
+      implicit_receiver?(node.obj)
+    when Not
+      implicit_receiver?(node.exp)
+    else
+      false
+    end
+  end
+
+  def implicit_block?(block : Block?)
+    return false unless block && block.args.size == 1
+
+    arg = block.args.first
+    arg.location.nil? && arg.name.starts_with?("__arg")
+  end
+
+  def visit_implicit_block(block : Block)
+    previous = @implicit_arg
+    @implicit_arg = block.args.first.name
+    block.body.accept(self)
+  ensure
+    @implicit_arg = previous
+  end
+
   def visit(node : Call)
     named_args = node.named_args
 
@@ -1519,7 +1554,7 @@ class SExpVisitor < Crystal::Visitor
     if node.name.ends_with?("=") && !is_operator && node.args.size == 1
       in_node("assign") do
         field "lhs" do
-          in_node("call") do
+          in_node(implicit_receiver?(node.obj) ? "implicit_object_call" : "call") do
             field "receiver" do
               node.obj.try &.accept(self)
             end
@@ -1531,7 +1566,12 @@ class SExpVisitor < Crystal::Visitor
         end
 
         field "rhs" do
-          node.args[0].accept self
+          value = node.args.first
+          if implicit_receiver?(node.obj) && source_before(value.location).try(&.rstrip.ends_with?("=("))
+            in_node("expressions") { value.accept(self) }
+          else
+            value.accept self
+          end
         end
       end
 
@@ -1581,13 +1621,25 @@ class SExpVisitor < Crystal::Visitor
       return false
     end
 
-    call_name = if (obj = node.obj) && obj.is_a?(ImplicitObj)
-                  "implicit_object_call"
-                elsif (node.name == "[]" || node.name == "[]?") && (node.args_in_brackets? || node.name_size == 0)
-                  "index_call"
-                else
-                  "call"
-                end
+    index = (node.name == "[]" || node.name == "[]?") && (node.args_in_brackets? || node.name_size == 0)
+    if index && implicit_arg?(node.obj)
+      in_node("implicit_object_call") { visit_call(node, "index_call", is_operator, has_args) }
+    else
+      call_name = if implicit_receiver?(node.obj)
+                    "implicit_object_call"
+                  elsif index
+                    "index_call"
+                  else
+                    "call"
+                  end
+      visit_call(node, call_name, is_operator, has_args)
+    end
+
+    false
+  end
+
+  def visit_call(node : Call, call_name : String, is_operator : Bool, has_args : Bool)
+    implicit_block = node.block if implicit_block?(node.block)
 
     in_node(call_name) do
       field "receiver" do
@@ -1605,7 +1657,7 @@ class SExpVisitor < Crystal::Visitor
       end
 
       field "arguments" do
-        if !has_args
+        if !has_args && !node.block_arg && !implicit_block
           print_node("argument_list") if node.has_parentheses?
           break
         end
@@ -1622,21 +1674,20 @@ class SExpVisitor < Crystal::Visitor
             arg.accept(self)
           end
 
-          if named_args && named_args.size > 0
-            named_args.each do |named_arg|
-              named_arg.accept(self)
-            end
+          node.named_args.try &.each &.accept(self)
+
+          if (block_arg = node.block_arg)
+            in_node("block_argument") { block_arg.accept(self) }
+          elsif implicit_block
+            in_node("block_argument") { visit_implicit_block(implicit_block) }
           end
         end
       end
 
       field "block" do
-        node.block_arg.try &.accept(self)
-        node.block.try &.accept(self)
+        node.block.try &.accept(self) unless implicit_block
       end
     end
-
-    false
   end
 
   def visit(node : NamedArgument)
@@ -1741,9 +1792,9 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : IsA)
-    in_node("call") do
+    in_node(implicit_receiver?(node.obj) ? "implicit_object_call" : "call") do
       field "receiver" do
-        node.obj.accept(self)
+        node.obj.accept(self) unless implicit_self?(node.obj)
       end
 
       field "method" do
@@ -1752,7 +1803,7 @@ class SExpVisitor < Crystal::Visitor
 
       # `a.nil?` is transformed to `a.is_a?(::Nil)`
       # skip the argument list in this form
-      next if node.const.to_s == "::Nil"
+      next if node.nil_check?
 
       field "arguments" do
         in_node("argument_list") do
@@ -1775,9 +1826,9 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : Cast | NilableCast)
-    in_node("call") do
+    in_node(implicit_receiver?(node.obj) ? "implicit_object_call" : "call") do
       field "receiver" do
-        node.obj.accept(self)
+        node.obj.accept(self) unless implicit_self?(node.obj)
       end
 
       field "method" do
@@ -1795,11 +1846,9 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : RespondsTo)
-    in_node("call") do
+    in_node(implicit_receiver?(node.obj) ? "implicit_object_call" : "call") do
       field "receiver" do
-        next if node.obj.is_a?(Self) ||
-                ((var = node.obj).is_a?(Var) && var.name == "self")
-        node.obj.accept(self)
+        node.obj.accept(self) unless implicit_self?(node.obj)
       end
 
       field "method" do
@@ -1818,15 +1867,22 @@ class SExpVisitor < Crystal::Visitor
     false
   end
 
+  def implicit_self?(node : ASTNode)
+    (node.is_a?(Self) || (node.is_a?(Var) && node.name == "self")) &&
+      !source_at(node.location).try(&.starts_with?("self"))
+  end
+
   visit_basic(Include)
   visit_basic(Extend)
+
   visit_basic(Yield)
   visit_basic(Out)
 
   def visit(node : Not)
-    if node.location == node.exp.location
+    implicit = implicit_receiver?(node.exp)
+    if implicit_arg?(node.exp) || node.location == node.exp.location
       # Not expression in call form, like `foo.!`
-      in_node("call") do
+      in_node(implicit ? "implicit_object_call" : "call") do
         field "receiver" do
           node.exp.accept(self)
         end
@@ -1856,6 +1912,11 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : ReadInstanceVar)
+    if implicit_arg?(node.obj)
+      in_node("implicit_object_call") { print_node("instance_var") }
+      return false
+    end
+
     in_node("call") do
       field "receiver" do
         node.obj.try &.accept(self)
