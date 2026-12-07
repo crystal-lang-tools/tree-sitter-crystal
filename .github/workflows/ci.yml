@@ -22,10 +22,14 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: latest
+          # Compiler comparison fixtures and stdlib baselines use Crystal 1.17.
+          crystal: "1.17.1"
 
       - name: Run tree-sitter tests
         run: tree-sitter test
+
+      - name: Test Helix queries
+        run: make test_helix_queries
 
       - name: Run stdlib coverage
         run: crystal run test/stdlib_coverage.cr

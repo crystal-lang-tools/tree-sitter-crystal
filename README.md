@@ -8,6 +8,10 @@ This grammar is mostly complete, and can parse the majority of Crystal's own sou
 
 Hopefully support for this parser will be upstreamed by editors soon. At the moment, it must be integrated manually.
 
+### Helix
+
+The [Helix queries](queries/helix) require Helix **25.07.1 or later**. Copy them to `queries/crystal` under your Helix runtime directory and use the Crystal grammar from the same checkout.
+
 ### Neovim
 
 0. Set up the [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter/tree/main) plugin.
