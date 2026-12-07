@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        ameba-version: [v1.6.4]
+        ameba-version: [v1.7.0]
 
     steps:
       - name: Checkout code
