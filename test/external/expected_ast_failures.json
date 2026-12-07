@@ -108,18 +108,6 @@
     "fingerprint": "76a528d71dd54c381c6bc398d44b2a316e049b32b96f869f7f4af25627024e80"
   },
   {
-    "repo": "luckyframework/lucky",
-    "path": "src/lucky/param_helpers.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "fe2d6910b6d44767644b72df308acdc67d38c49bdc8434a461c770b8696eeeb4"
-  },
-  {
-    "repo": "luckyframework/lucky",
-    "path": "src/lucky/params.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "672ef357a0da66d6de6907a202228e4098f47a4d1505ba7d3a7df076c9a041b2"
-  },
-  {
     "repo": "amberframework/amber",
     "path": "spec/amber/http2/dual_protocol_server_spec.cr",
     "kind": "tree_mismatch",
@@ -136,12 +124,6 @@
     "path": "spec/amber/pipes/static_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "90825122ad34226ee9d52e15d2017a0fca885127ec419a54b0a17e1da2aee327"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "spec/functional_test/fixtures/crystal/lucky/src/actions/mixins/api/auth/helpers.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "f8cd9e9965fe0507005f9f5950f11bca0279a9fee10e5be977062f0663ae9b4b"
   },
   {
     "repo": "owasp-noir/noir",

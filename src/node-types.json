@@ -794,6 +794,10 @@
           "named": true
         },
         {
+          "type": "method_def",
+          "named": true
+        },
+        {
           "type": "method_proc",
           "named": true
         },

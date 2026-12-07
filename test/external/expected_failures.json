@@ -13,32 +13,6 @@
     ]
   },
   {
-    "repo": "luckyframework/lucky",
-    "path": "spec/lucky/memoize_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      23,
-      73
-    ],
-    "stop": [
-      23,
-      81
-    ]
-  },
-  {
-    "repo": "luckyframework/lucky",
-    "path": "spec/lucky/memoize_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      38,
-      44
-    ],
-    "stop": [
-      38,
-      52
-    ]
-  },
-  {
     "repo": "getmango/Mango",
     "path": "src/routes/api.cr",
     "kind": "ERROR",
@@ -62,58 +36,6 @@
     "stop": [
       700,
       0
-    ]
-  },
-  {
-    "repo": "oprypin/nightly.link",
-    "path": "src/github_api.cr",
-    "kind": "ERROR",
-    "start": [
-      197,
-      109
-    ],
-    "stop": [
-      197,
-      111
-    ]
-  },
-  {
-    "repo": "oprypin/nightly.link",
-    "path": "src/github_api.cr",
-    "kind": "ERROR",
-    "start": [
-      205,
-      83
-    ],
-    "stop": [
-      205,
-      85
-    ]
-  },
-  {
-    "repo": "oprypin/nightly.link",
-    "path": "src/github_api.cr",
-    "kind": "ERROR",
-    "start": [
-      239,
-      78
-    ],
-    "stop": [
-      239,
-      80
-    ]
-  },
-  {
-    "repo": "oprypin/nightly.link",
-    "path": "src/github_api.cr",
-    "kind": "ERROR",
-    "start": [
-      271,
-      56
-    ],
-    "stop": [
-      271,
-      58
     ]
   }
 ]

@@ -2932,6 +2932,12 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             break;
         case 'a':
             return argument_name && scan_keyword_name(lexer, "as", false, true);
+        case 'd':
+            // Keep `getter def : Def` distinct from `memoize def method`.
+            if (argument_name || (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY])) {
+                return scan_keyword_name(lexer, "def", valid_symbols[KEYWORD_TYPE_NAME], argument_name);
+            }
+            break;
         case 'w':
             return argument_name && scan_keyword_name(lexer, "with", false, true);
         case 'b':

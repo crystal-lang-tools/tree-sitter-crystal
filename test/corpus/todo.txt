@@ -101,14 +101,3 @@ end
       (macro_content)
       (macro_content))
     (MISSING "end")))
-
-======================================
-macro that accepts a method definition
-:error
-======================================
-memoize def method_3(arg_a : String, arg_b : String = "default-arg-b") : String
-  arg_a + ", " + arg_b
-end
------
-
-(expressions)

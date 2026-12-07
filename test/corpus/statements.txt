@@ -2059,3 +2059,82 @@ end
         (macro_expression
           (identifier))
         (macro_content)))))
+
+=====================================
+method definitions as macro arguments
+:language(crystal)
+=====================================
+
+memoize def get(arg : String = "value") : String
+  arg
+end
+
+memoize def self.all(& : Int32 ->)
+  yield 1
+end
+
+memoize def method_6(for string : String) : String
+  string
+end
+
+---
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (identifier)
+            type: (constant)
+            default: (string
+              (literal_content))))
+        type: (constant)
+        body: (expressions
+          (identifier)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (method_def
+        class: (self)
+        name: (identifier)
+        params: (param_list
+          (block_param
+            type: (proc_type
+              (constant))))
+        body: (expressions
+          (yield
+            (argument_list
+              (integer)))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            extern_name: (identifier)
+            name: (identifier)
+            type: (constant)))
+        type: (constant)
+        body: (expressions
+          (identifier))))))
+
+=============================
+def as a typed macro argument
+:language(crystal)
+=============================
+
+getter def : Def
+
+---
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant)))))

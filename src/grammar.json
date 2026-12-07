@@ -9660,6 +9660,67 @@
         },
         {
           "type": "PREC",
+          "value": "no_block_call",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_dot_call"
+                      },
+                      {
+                        "type": "FIELD",
+                        "name": "method",
+                        "content": {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "identifier_method_call"
+                          },
+                          "named": true,
+                          "value": "identifier"
+                        }
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_global_method"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "method",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "FIELD",
+                "name": "arguments",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "method_argument_list"
+                  },
+                  "named": true,
+                  "value": "argument_list"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC",
           "value": "brace_block_call",
           "content": {
             "type": "SEQ",
@@ -10061,6 +10122,10 @@
           }
         }
       ]
+    },
+    "method_argument_list": {
+      "type": "SYMBOL",
+      "name": "method_def"
     },
     "_global_method": {
       "type": "SEQ",

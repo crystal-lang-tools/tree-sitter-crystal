@@ -2202,10 +2202,12 @@ module.exports = grammar({
 
       const brace_block = field('block', alias($.brace_block, $.block))
       const do_end_block = field('block', alias($.do_end_block, $.block))
+      const method_argument = field('arguments', alias($.method_argument_list, $.argument_list))
 
       return choice(
         prec('no_block_call', seq(receiver_call, optional(argument_list))),
         prec('no_block_call', seq(ambiguous_call, argument_list)),
+        prec('no_block_call', seq(choice(receiver_call, ambiguous_call), method_argument)),
 
         prec('brace_block_call',
           seq(receiver_call, optional(argument_list), brace_block),
@@ -2229,6 +2231,8 @@ module.exports = grammar({
         ),
       )
     },
+
+    method_argument_list: $ => $.method_def,
 
     _global_method: $ => {
       const method = field('method', choice(
