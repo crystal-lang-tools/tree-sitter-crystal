@@ -916,32 +916,19 @@ module.exports = grammar({
 
     regex: $ => seq(
       alias($._regex_start, '/'),
-      optional($._regex_literal_content),
-      token.immediate('/'),
-      optional($.regex_modifier),
-    ),
-
-    _regex_literal_content: $ => repeat1(choice(
-      $.interpolation,
-      alias($.regex_literal_content, $.literal_content),
-    )),
-
-    regex_literal_content: $ => prec.right(repeat1(
-      choice(
-        token.immediate(prec(1, /[^\\/]/)),
-        token.immediate(/\\./),
-        $._line_continuation,
-      ),
-    )),
-
-    regex_percent_literal: $ => seq(
-      alias($._regex_percent_literal_start, '/'),
-      optional($._regex_percent_literal_content),
+      optional($._regex_content),
       alias($._percent_literal_end, '/'),
       optional($.regex_modifier),
     ),
 
-    _regex_percent_literal_content: $ => repeat1(choice(
+    regex_percent_literal: $ => seq(
+      alias($._regex_percent_literal_start, '/'),
+      optional($._regex_content),
+      alias($._percent_literal_end, '/'),
+      optional($.regex_modifier),
+    ),
+
+    _regex_content: $ => repeat1(choice(
       $.interpolation,
       alias($._delimited_string_contents, $.literal_content),
     )),

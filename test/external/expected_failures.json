@@ -1,31 +1,5 @@
 [
   {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/std/reference_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      80,
-      21
-    ],
-    "stop": [
-      201,
-      0
-    ]
-  },
-  {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/std/reference_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      191,
-      64
-    ],
-    "stop": [
-      192,
-      75
-    ]
-  },
-  {
     "repo": "kemalcr/kemal",
     "path": "spec/static_file_handler_spec.cr",
     "kind": "ERROR",
@@ -62,19 +36,6 @@
     "stop": [
       38,
       52
-    ]
-  },
-  {
-    "repo": "amberframework/amber",
-    "path": "spec/amber/support/backtracer/backtrace_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      19,
-      37
-    ],
-    "stop": [
-      19,
-      54
     ]
   },
   {

@@ -2399,3 +2399,55 @@ args = ["a", "b"]
   (array
     (splat
       (identifier))))
+
+=================================================
+hash characters in slash-delimited regex literals
+:language(crystal)
+=================================================
+
+a = /\A#<X>\Z/
+b = /#plain/
+c = /text#plain/
+d = /text#{obj}#plain/
+foo match(/\A#<X>\Z/)
+obj.foo match(/\A#<X>\Z/)
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (regex
+      (literal_content)))
+  (assign
+    lhs: (identifier)
+    rhs: (regex
+      (literal_content)))
+  (assign
+    lhs: (identifier)
+    rhs: (regex
+      (literal_content)))
+  (assign
+    lhs: (identifier)
+    rhs: (regex
+      (literal_content)
+      (interpolation
+        (identifier))
+      (literal_content)))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (regex
+            (literal_content))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (regex
+            (literal_content)))))))

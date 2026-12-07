@@ -8588,11 +8588,6 @@
     }
   },
   {
-    "type": "literal_content",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "macro_begin",
     "named": true,
     "fields": {
@@ -20826,6 +20821,10 @@
   {
     "type": "lib",
     "named": false
+  },
+  {
+    "type": "literal_content",
+    "named": true
   },
   {
     "type": "loc_pragma_location",

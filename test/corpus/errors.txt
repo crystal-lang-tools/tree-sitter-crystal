@@ -29,7 +29,9 @@ unterminated regex
 --------------------------------------------------------------------------------
 
 (expressions
-  (ERROR))
+  (regex
+    (literal_content)
+    (MISSING "/")))
 
 ================================================================================
 regex with incorrect modifiers

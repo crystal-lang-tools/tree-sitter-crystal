@@ -540,6 +540,7 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
                     }
                 }
                 break;
+            case '/':
             case '"':
             case '|':
             case '`':
@@ -1920,6 +1921,15 @@ static LookaheadResult lookahead_start_of_type(State *state, TSLexer *lexer) {
     return LOOKAHEAD_UNKNOWN;
 }
 
+static bool start_regex(State *state, TSLexer *lexer) {
+    if (state->literals.size >= MAX_LITERAL_COUNT) {
+        return false;
+    }
+    PUSH_LITERAL(state, ((PercentLiteral){.opening_char = '/', .closing_char = '/', .nesting_level = 0, .type = REGEX}));
+    lexer->result_symbol = REGEX_START;
+    return true;
+}
+
 static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     State *state = (State *)payload;
     state->has_leading_whitespace = false;
@@ -2574,8 +2584,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                         if (valid_symbols[REGEX_START] && !valid_symbols[BINARY_SLASH]) {
                             // This is a case like `foo = /=` or `foo(/=`.
                             // We can unambiguously prefer a regex here.
-                            lexer->result_symbol = REGEX_START;
-                            return true;
+                            return start_regex(state, lexer);
                         } else if (valid_symbols[BINARY_SLASH] && !valid_symbols[REGEX_START]) {
                             // This might be a case like `@foo /=`. We assume that `@a /= b` is valid
                             // everywhere `@a / b` is valid, but `/=` is not an external symbol so return false.
@@ -2610,8 +2619,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                     lexer->result_symbol = BINARY_SLASH;
                     return true;
                 } else if (valid_symbols[REGEX_START] && !valid_symbols[BINARY_SLASH]) {
-                    lexer->result_symbol = REGEX_START;
-                    return true;
+                    return start_regex(state, lexer);
                 } else {
                     // Both are valid
                     assert(valid_symbols[REGEX_START] && valid_symbols[BINARY_SLASH]);
@@ -2636,8 +2644,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                             //   foo   /a
                             //         ^
                             // then we assume this is the start of a regex.
-                            lexer->result_symbol = REGEX_START;
-                            return true;
+                            return start_regex(state, lexer);
                         } else {
                             // We must be in one of these states:
                             //   foo/a
@@ -2658,8 +2665,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                         // <range_start> .. /
                         //                  ^
                         // Assume this is the start of a regex.
-                        lexer->result_symbol = REGEX_START;
-                        return true;
+                        return start_regex(state, lexer);
                     } else {
                         // This sort of ambiguity should only happen after an identifier without
                         // parentheses, or after a range operator.
