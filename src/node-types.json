@@ -3072,6 +3072,10 @@
             "named": true
           },
           {
+            "type": "macro_expression",
+            "named": true
+          },
+          {
             "type": "operator",
             "named": true
           }
@@ -4968,7 +4972,17 @@
   {
     "type": "constant",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "macro_expression",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "double_splat",

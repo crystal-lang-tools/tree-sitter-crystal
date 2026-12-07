@@ -7325,6 +7325,10 @@
                     {
                       "type": "SYMBOL",
                       "name": "_constant_segment"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "macro_expression"
                     }
                   ]
                 }
@@ -8647,6 +8651,10 @@
                   },
                   "named": true,
                   "value": "operator"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "macro_expression"
                 },
                 {
                   "type": "SYMBOL",

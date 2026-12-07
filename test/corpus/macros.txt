@@ -1487,3 +1487,52 @@ puts "done"
     arguments: (argument_list
       (string
         (literal_content)))))
+
+==========================================================
+Macro substitutions in interpolated method names and paths
+:language(crystal)
+==========================================================
+
+macro example(name)
+  "name #{self.{{name.id}}}"
+  "name #{{{name.id}}}"
+  "name #{Type::{{name.id}}}"
+end
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (interpolation
+          (call
+            receiver: (self)
+            method: (macro_expression
+              (call
+                receiver: (identifier)
+                method: (identifier))))))
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (interpolation
+          (macro_expression
+            (call
+              receiver: (identifier)
+              method: (identifier)))))
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (interpolation
+          (constant
+            (macro_expression
+              (call
+                receiver: (identifier)
+                method: (identifier))))))
+      (macro_content))))

@@ -1660,7 +1660,7 @@ module.exports = grammar({
         optional('::'),
         $._constant_segment,
         repeat(
-          seq('::', choice($._constant_segment)),
+          seq('::', choice($._constant_segment, $.macro_expression)),
         ),
       ))
     },
@@ -1981,6 +1981,7 @@ module.exports = grammar({
         $.constant,
         alias($.identifier_method_call, $.identifier),
         alias($._operator_token, $.operator),
+        $.macro_expression,
         $.instance_var,
       ))
 
