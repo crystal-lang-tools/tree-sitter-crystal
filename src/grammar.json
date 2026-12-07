@@ -3534,6 +3534,24 @@
         ]
       }
     },
+    "_trailing_comma": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": ","
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_trailing_delimited_comma"
+          },
+          "named": false,
+          "value": ","
+        }
+      ]
+    },
     "array": {
       "type": "CHOICE",
       "members": [
@@ -3586,8 +3604,8 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "STRING",
-                  "value": ","
+                  "type": "SYMBOL",
+                  "name": "_trailing_comma"
                 },
                 {
                   "type": "BLANK"
@@ -3696,22 +3714,8 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "STRING",
-                      "value": ","
-                    },
-                    {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_trailing_hash_comma"
-                      },
-                      "named": false,
-                      "value": ","
-                    }
-                  ]
+                  "type": "SYMBOL",
+                  "name": "_trailing_comma"
                 },
                 {
                   "type": "BLANK"
@@ -3881,8 +3885,8 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": ","
+              "type": "SYMBOL",
+              "name": "_trailing_comma"
             },
             {
               "type": "BLANK"
@@ -3931,8 +3935,8 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": ","
+              "type": "SYMBOL",
+              "name": "_trailing_comma"
             },
             {
               "type": "BLANK"
@@ -12667,8 +12671,8 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "STRING",
-                        "value": ","
+                        "type": "SYMBOL",
+                        "name": "_trailing_comma"
                       },
                       {
                         "type": "BLANK"
@@ -16087,7 +16091,7 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_trailing_hash_comma"
+      "name": "_trailing_delimited_comma"
     },
     {
       "type": "SYMBOL",

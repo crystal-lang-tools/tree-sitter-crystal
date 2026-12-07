@@ -24,7 +24,7 @@ enum Token {
     START_OF_NAMED_TUPLE,
     START_OF_TUPLE_TYPE,
     START_OF_NAMED_TUPLE_TYPE,
-    TRAILING_HASH_COMMA,
+    TRAILING_DELIMITED_COMMA,
 
     START_OF_INDEX_OPERATOR,
 
@@ -3023,11 +3023,11 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             }
             break;
         case ',':
-            if (valid_symbols[TRAILING_HASH_COMMA] && !valid_symbols[ERROR_RECOVERY]) {
+            if (valid_symbols[TRAILING_DELIMITED_COMMA] && !valid_symbols[ERROR_RECOVERY]) {
                 lex_advance(lexer);
                 lexer->mark_end(lexer);
-                // A trailing hash comma ends even a parenthesis-free call
-                // used as the final value of the hash.
+                // A trailing comma ends a parenthesis-free call used as
+                // the last element of a delimited list.
                 for (;;) {
                     if (iswspace(lexer->lookahead)) {
                         lex_advance(lexer);
@@ -3039,8 +3039,8 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                         break;
                     }
                 }
-                if (lexer->lookahead == '}') {
-                    lexer->result_symbol = TRAILING_HASH_COMMA;
+                if (lexer->lookahead == '}' || lexer->lookahead == ']' || lexer->lookahead == ')') {
+                    lexer->result_symbol = TRAILING_DELIMITED_COMMA;
                     return true;
                 }
             }
@@ -3308,7 +3308,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(START_OF_NAMED_TUPLE);
     LOG_SYMBOL(START_OF_TUPLE_TYPE);
     LOG_SYMBOL(START_OF_NAMED_TUPLE_TYPE);
-    LOG_SYMBOL(TRAILING_HASH_COMMA);
+    LOG_SYMBOL(TRAILING_DELIMITED_COMMA);
     LOG_SYMBOL(START_OF_INDEX_OPERATOR);
     LOG_SYMBOL(END_OF_WITH_EXPRESSSION);
     LOG_SYMBOL(UNARY_PLUS);

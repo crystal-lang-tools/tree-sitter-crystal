@@ -1,18 +1,5 @@
 [
   {
-    "repo": "elbywan/crystalline",
-    "path": "src/crystalline/workspace.cr",
-    "kind": "ERROR",
-    "start": [
-      522,
-      35
-    ],
-    "stop": [
-      522,
-      36
-    ]
-  },
-  {
     "repo": "toddsundsted/ktistec",
     "path": "spec/controllers/settings_spec.cr",
     "kind": "ERROR",
@@ -803,19 +790,6 @@
     "stop": [
       135,
       38
-    ]
-  },
-  {
-    "repo": "luckyframework/avram",
-    "path": "src/avram/queryable.cr",
-    "kind": "ERROR",
-    "start": [
-      261,
-      29
-    ],
-    "stop": [
-      261,
-      30
     ]
   },
   {

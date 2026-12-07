@@ -51,7 +51,7 @@ module.exports = grammar({
     $._start_of_named_tuple,
     $._start_of_tuple_type,
     $._start_of_named_tuple_type,
-    $._trailing_hash_comma,
+    $._trailing_delimited_comma,
 
     $._start_of_index_operator,
 
@@ -945,6 +945,8 @@ module.exports = grammar({
       alias($._delimited_string_contents, $.literal_content),
     )),
 
+    _trailing_comma: $ => choice(',', alias($._trailing_delimited_comma, ',')),
+
     array: $ => {
       const of_type = field('of', seq('of', $._bare_type))
       const element = choice($._expression, $.splat)
@@ -954,7 +956,7 @@ module.exports = grammar({
           '[',
           element,
           repeat(seq(',', element)),
-          optional(','),
+          optional($._trailing_comma),
           ']',
           optional(of_type),
         ),
@@ -979,7 +981,7 @@ module.exports = grammar({
           alias($._start_of_hash_or_tuple, '{'),
           $.hash_entry,
           repeat(seq(',', $.hash_entry)),
-          optional(choice(',', alias($._trailing_hash_comma, ','))),
+          optional($._trailing_comma),
           '}',
           optional(of_type),
         ),
@@ -1000,7 +1002,7 @@ module.exports = grammar({
         alias($._start_of_hash_or_tuple, '{'),
         element,
         repeat(seq(',', element)),
-        optional(','),
+        optional($._trailing_comma),
         '}',
       )
     },
@@ -1009,7 +1011,7 @@ module.exports = grammar({
       alias($._start_of_named_tuple, '{'),
       $.named_expr,
       repeat(seq(',', $.named_expr)),
-      optional(','),
+      optional($._trailing_comma),
       '}',
     ),
 
@@ -2664,7 +2666,7 @@ module.exports = grammar({
         optional(seq(
           args,
           repeat(seq(',', args)),
-          optional(','),
+          optional($._trailing_comma),
         )),
         ')',
       ))

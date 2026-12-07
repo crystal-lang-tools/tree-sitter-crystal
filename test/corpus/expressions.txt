@@ -6098,3 +6098,58 @@ x unless done
   (modifier_unless
     then: (identifier)
     cond: (identifier)))
+
+========================================================
+Trailing commas after parenless calls in delimited lists
+:language(crystal)
+========================================================
+
+notify(message: parts.join "\n",)
+{groups.map { read String }, read Int64, # final element
+}
+[read String,]
+{message: parts.join "\n",}
+
+---
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (call
+          receiver: (identifier)
+          method: (identifier)
+          arguments: (argument_list
+            (string
+              (escape_sequence)))))))
+  (tuple
+    (call
+      receiver: (identifier)
+      method: (identifier)
+      block: (block
+        body: (expressions
+          (call
+            method: (identifier)
+            arguments: (argument_list
+              (constant))))))
+    (call
+      method: (identifier)
+      arguments: (argument_list
+        (constant)))
+    (comment))
+  (array
+    (call
+      method: (identifier)
+      arguments: (argument_list
+        (constant))))
+  (named_tuple
+    (named_expr
+      name: (identifier)
+      (call
+        receiver: (identifier)
+        method: (identifier)
+        arguments: (argument_list
+          (string
+            (escape_sequence)))))))
