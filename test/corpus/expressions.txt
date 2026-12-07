@@ -5907,3 +5907,46 @@ value
     arguments: (argument_list
       (string
         (literal_content)))))
+
+==================================================
+Named arguments without whitespace after the colon
+:language(crystal)
+==================================================
+
+check "example", tags:["pkg"] do
+  puts
+end
+check(Example::Value, enabled:true, limit:-1)
+check :symbol
+
+---
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (string
+        (literal_content))
+      (named_expr
+        name: (identifier)
+        (array
+          (string
+            (literal_content)))))
+    block: (block
+      body: (expressions
+        (identifier))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (constant)
+      (named_expr
+        name: (identifier)
+        (true))
+      (named_expr
+        name: (identifier)
+        (integer))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (symbol
+        (literal_content)))))

@@ -76,6 +76,7 @@ enum Token {
     TYPE_FIELD_COLON,
     KEYWORD_TYPE_NAME,
     KEYWORD_ARGUMENT_NAME,
+    NAMED_ARGUMENT_COLON,
 
     STRING_LITERAL_START,
     DELIMITED_STRING_CONTENTS,
@@ -2943,10 +2944,16 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             break;
 
         case ':':
-            if (valid_symbols[START_OF_SYMBOL] || valid_symbols[TYPE_FIELD_COLON]) {
+            if (valid_symbols[START_OF_SYMBOL] || valid_symbols[TYPE_FIELD_COLON] || valid_symbols[NAMED_ARGUMENT_COLON]) {
                 lex_advance(lexer);
 
                 int32_t lookahead = lexer->lookahead;
+
+                if (valid_symbols[NAMED_ARGUMENT_COLON] && !valid_symbols[ERROR_RECOVERY]
+                    && !state->has_leading_whitespace && lookahead != ':') {
+                    lexer->result_symbol = NAMED_ARGUMENT_COLON;
+                    return true;
+                }
 
                 if (state->has_leading_whitespace && iswspace(lookahead) && valid_symbols[TYPE_FIELD_COLON]) {
                     lex_advance(lexer);
@@ -3297,6 +3304,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(TYPE_FIELD_COLON);
     LOG_SYMBOL(KEYWORD_TYPE_NAME);
     LOG_SYMBOL(KEYWORD_ARGUMENT_NAME);
+    LOG_SYMBOL(NAMED_ARGUMENT_COLON);
     LOG_SYMBOL(STRING_LITERAL_START);
     LOG_SYMBOL(DELIMITED_STRING_CONTENTS);
     LOG_SYMBOL(MACRO_STRING_CONTENTS);

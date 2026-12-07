@@ -703,12 +703,6 @@
   },
   {
     "repo": "lfn-cnti/testsuite",
-    "path": "spec/workload/configuration_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "f2f419fff613a4b3b8eadae160f90a154d82ff00cadc6b373f65531580a16449"
-  },
-  {
-    "repo": "lfn-cnti/testsuite",
     "path": "src/tasks/utils/cnf_manager/points.cr",
     "kind": "tree_mismatch",
     "fingerprint": "b380691e783bd62eb812ba72e3e730105caca9100f08271d7465797a3b9bbeeb"
@@ -718,12 +712,6 @@
     "path": "src/tasks/utils/utils.cr",
     "kind": "tree_mismatch",
     "fingerprint": "c319c6347481658a987a97c513bf46abe4f448cbf343c040ffc040fe59b1e15e"
-  },
-  {
-    "repo": "lfn-cnti/testsuite",
-    "path": "src/tasks/workload/microservice.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "07e3491d860fb1e7626d37abde6cc2ece5f9ba136df99185746aad06dee649fe"
   },
   {
     "repo": "Anyolite/anyolite",

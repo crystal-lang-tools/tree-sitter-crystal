@@ -111,6 +111,7 @@ module.exports = grammar({
     $._type_field_colon,
     $._keyword_type_name,
     $._keyword_argument_name,
+    $._named_argument_colon,
 
     $._string_literal_start,
     $._delimited_string_contents,
@@ -2617,7 +2618,7 @@ module.exports = grammar({
 
       return seq(
         name,
-        token.immediate(':'),
+        alias($._named_argument_colon, ':'),
         choice($._expression, $.out),
       )
     },

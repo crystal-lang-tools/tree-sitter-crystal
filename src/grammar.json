@@ -12285,11 +12285,13 @@
           }
         },
         {
-          "type": "IMMEDIATE_TOKEN",
+          "type": "ALIAS",
           "content": {
-            "type": "STRING",
-            "value": ":"
-          }
+            "type": "SYMBOL",
+            "name": "_named_argument_colon"
+          },
+          "named": false,
+          "value": ":"
         },
         {
           "type": "CHOICE",
@@ -16156,6 +16158,10 @@
     {
       "type": "SYMBOL",
       "name": "_keyword_argument_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_named_argument_colon"
     },
     {
       "type": "SYMBOL",
