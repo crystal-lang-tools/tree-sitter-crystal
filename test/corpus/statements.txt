@@ -2170,3 +2170,37 @@ end
             type: (pointer_type
               (pointer_type
                 (constant)))))))))
+
+===================================
+Explicit begin blocks inside bodies
+:language(crystal)
+===================================
+
+def compute
+  begin
+    value
+  end
+end
+
+work do
+  begin
+    step
+  end
+end
+
+---
+
+(expressions
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (begin
+        body: (expressions
+          (identifier)))))
+  (call
+    method: (identifier)
+    block: (block
+      body: (expressions
+        (begin
+          body: (expressions
+            (identifier)))))))

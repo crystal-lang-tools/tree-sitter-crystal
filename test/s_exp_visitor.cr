@@ -212,9 +212,9 @@ class SExpVisitor < Crystal::Visitor
         when Nop, nil
           break
         when Expressions
-          if body.keyword.paren?
-            # Make sure we output 2 levels of `expressions` with syntax like
-            #   def foo; (1); end
+          if body.keyword.paren? || body.keyword.begin?
+            # A standalone parenthesized expression or begin block is a
+            # statement inside the enclosing body.
             body = Expressions.new([body] of ASTNode)
           end
         when ASTNode

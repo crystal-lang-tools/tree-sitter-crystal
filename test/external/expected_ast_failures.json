@@ -1,17 +1,5 @@
 [
   {
-    "repo": "iv-org/invidious",
-    "path": "src/invidious/helpers/helpers.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "ff59c92656ad35fa8afa302bff438ef70eb61ca6033f5c3a3c859bbdd5f9ff13"
-  },
-  {
-    "repo": "iv-org/invidious",
-    "path": "src/invidious/jobs/notification_job.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "3e9a511e09418f9e133263905657d8286ced8f04378d0564fec5bae6b79bf581"
-  },
-  {
     "repo": "crystal-lang/crystal",
     "path": "lib/reply/spec/expression_editor_spec.cr",
     "kind": "tree_mismatch",
@@ -76,12 +64,6 @@
     "path": "spec/lucky/base_http_client_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "76a528d71dd54c381c6bc398d44b2a316e049b32b96f869f7f4af25627024e80"
-  },
-  {
-    "repo": "amberframework/amber",
-    "path": "spec/amber/http2/dual_protocol_server_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "7615058878d77c3cf18a4467162b50c59c5a1b44c16fe559419c06f694816fbd"
   },
   {
     "repo": "amberframework/amber",
@@ -234,12 +216,6 @@
     "fingerprint": "64003bc3fb26a3954601d0f6ae8d7df95d0a027469650f04eb3213e11b948394"
   },
   {
-    "repo": "will/crystal-pg",
-    "path": "src/pq/conninfo.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "a208321797d2b4ed8ad633c4997e709cd3c1186d82e7265adfa8b7cafed6d76c"
-  },
-  {
     "repo": "toddsundsted/ktistec",
     "path": "spec/controllers/searches_spec.cr",
     "kind": "tree_mismatch",
@@ -280,12 +256,6 @@
     "path": "src/workers/task_worker.cr",
     "kind": "tree_mismatch",
     "fingerprint": "da86cb8a3331a18e26b709f17057cd5a281fece18b0c7472f6c84e2f26993895"
-  },
-  {
-    "repo": "imdrasil/jennifer.cr",
-    "path": "spec/adapter/base_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "5b3d7e379b4ae7e1884cb43327bbf449487a3bede72f25c210525bb440869a10"
   },
   {
     "repo": "Hentioe/policr",
@@ -379,18 +349,6 @@
   },
   {
     "repo": "lfn-cnti/testsuite",
-    "path": "spec/cnti_testsuite_all/cnti_testsuite_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "abec5cd5ef98e2364883f46cc47edd275be55fdb4c138eb559a5fb6a0b202699"
-  },
-  {
-    "repo": "lfn-cnti/testsuite",
-    "path": "spec/setup_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "f4e12322b86f0e27340c9070be3befddff119da69e7027d567e9a40b58bb6269"
-  },
-  {
-    "repo": "lfn-cnti/testsuite",
     "path": "src/tasks/utils/cnf_manager/points.cr",
     "kind": "tree_mismatch",
     "fingerprint": "b380691e783bd62eb812ba72e3e730105caca9100f08271d7465797a3b9bbeeb"
@@ -406,12 +364,6 @@
     "path": "src/implementations/mri/Implementation.cr",
     "kind": "tree_mismatch",
     "fingerprint": "d4ca6c091644d0a61bec7b7734399920ad81073abd6cd41ccf3bc85e5326a436"
-  },
-  {
-    "repo": "kemalyst/kemalyst",
-    "path": "src/kemalyst/handler/cors.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "e6e24e22c071596102ef0cdf4e6b2c7671b824c3c34b2f4956c9436b4c9791a0"
   },
   {
     "repo": "savi-lang/savi",
