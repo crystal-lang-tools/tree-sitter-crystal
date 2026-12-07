@@ -2521,3 +2521,29 @@ parenless calls before a trailing hash comma
           (named_expr
             name: (identifier)
             (true)))))))
+
+===========================================
+Explicit root-qualified array element types
+:language(crystal)
+===========================================
+
+[] of ::String
+[:item] of ::Symbol
+%w(item)
+%i(item)
+
+---
+
+(expressions
+  (array
+    of: (constant))
+  (array
+    (symbol
+      (literal_content))
+    of: (constant))
+  (array
+    (string
+      (literal_content)))
+  (array
+    (symbol
+      (literal_content))))

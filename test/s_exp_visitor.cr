@@ -586,12 +586,10 @@ class SExpVisitor < Crystal::Visitor
       end
 
       field "of" do
-        if ["::Symbol", "::String"].includes? node.of.to_s
-          # %i and %w arrays inject a "of" node automatically, so ignore it
-          next
+        # Percent arrays have a compiler-supplied type without a source location.
+        if (type = node.of) && type.location
+          type.accept(self)
         end
-
-        node.of.try(&.accept(self))
       end
     end
 
