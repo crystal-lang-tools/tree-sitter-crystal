@@ -449,7 +449,11 @@ class SExpVisitor < Crystal::Visitor
       node.entries.each do |entry|
         in_node("named_expr") do
           field "name" do
-            print_node("identifier")
+            if source_before(entry.value.location).try(&.matches?(/"\s*:\s*\z/))
+              in_node("string") { print_node("literal_content") }
+            else
+              print_node("identifier")
+            end
           end
 
           entry.value.accept self
@@ -1693,7 +1697,11 @@ class SExpVisitor < Crystal::Visitor
   def visit(node : NamedArgument)
     in_node("named_expr") do
       field "name" do
-        print_node("identifier")
+        if source_at(node.location).try(&.starts_with?(/["%]/))
+          in_node("string") { print_node("literal_content") }
+        else
+          print_node("identifier")
+        end
       end
       node.value.accept(self)
     end
