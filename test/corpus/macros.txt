@@ -1536,3 +1536,41 @@ end
                 receiver: (identifier)
                 method: (identifier))))))
       (macro_content))))
+
+================================
+Heredocs in generated macro code
+:language(crystal)
+================================
+
+macro foo(name)
+  <<-TEXT
+  class begin
+  #{{{name}}}
+  TEXT
+end
+
+macro two
+  pair(<<-FIRST, <<-'SECOND')
+  begin class
+  FIRST
+  do end
+  SECOND
+end
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_expression
+        (identifier))
+      (macro_content)))
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_content))))

@@ -179,7 +179,11 @@ struct MacroState {
     // text across tokens, so the delimiter has to survive those boundaries.
     PercentLiteral literal;
 
-    // TODO: heredocs?
+    // Each pending heredoc is stored as its byte length followed by its name.
+    // The first one begins on the next line and ends at its delimiter line.
+    uint8_t heredocs[256];
+    uint16_t heredoc_size;
+    bool in_heredoc;
 };
 typedef struct MacroState MacroState;
 
@@ -316,6 +320,8 @@ static void reset_macro_state(State *state) {
     state->macro_state.non_modifier_keyword_can_begin = true;
     state->macro_state.escaped_macro_close = '\0';
     state->macro_state.literal = (PercentLiteral){0};
+    state->macro_state.heredoc_size = 0;
+    state->macro_state.in_heredoc = false;
 }
 
 // Skip one character, which will not be included in the token emitted by the scanner.
@@ -349,6 +355,36 @@ static bool is_ident_part(int32_t codepoint) {
         || ('a' <= codepoint && codepoint <= 'z')
         || (codepoint == '_')
         || (0x00a0 <= codepoint && codepoint <= 0x10ffffff);
+}
+
+static size_t scan_heredoc_identifier(TSLexer *lexer, uint8_t *word, size_t capacity, bool *allow_escapes) {
+    bool quoted = lexer->lookahead == '\'';
+    *allow_escapes = !quoted;
+    if (quoted) {
+        lex_advance(lexer);
+    }
+    if (!is_ident_part(lexer->lookahead)) {
+        return 0;
+    }
+    size_t length = 0;
+    for (;;) {
+        if (quoted && lexer->lookahead == '\'') {
+            lex_advance(lexer);
+            return length;
+        }
+        if (lexer->lookahead == '\r' || lexer->lookahead == '\n' || lexer->eof(lexer) ||
+            (!quoted && !is_ident_part(lexer->lookahead))) {
+            return quoted ? 0 : length;
+        }
+        uint8_t bytes[4];
+        size_t size = codepoint_to_utf8(lexer->lookahead, bytes);
+        if (!size || length + size > capacity) {
+            return 0;
+        }
+        memcpy(word + length, bytes, size);
+        length += size;
+        lex_advance(lexer);
+    }
 }
 
 // Usually scan_whitespace will handle starting heredocs, but it won't be called if a heredoc is
@@ -842,6 +878,52 @@ static uint8_t percent_closing_char(int32_t opening_char) {
     }
 }
 
+static void scan_macro_heredoc_opener(MacroState *macro, TSLexer *lexer) {
+    lex_advance(lexer);
+    if (lexer->lookahead != '<') {
+        return;
+    }
+    lex_advance(lexer);
+    if (lexer->lookahead != '-') {
+        return;
+    }
+    lex_advance(lexer);
+    if (macro->heredoc_size >= sizeof(macro->heredocs) - 1) {
+        return;
+    }
+
+    uint8_t *entry = macro->heredocs + macro->heredoc_size;
+    size_t capacity = sizeof(macro->heredocs) - macro->heredoc_size - 1;
+    bool allow_escapes;
+    size_t length = scan_heredoc_identifier(lexer, entry + 1, capacity, &allow_escapes);
+    if (length) {
+        *entry = (uint8_t)length;
+        macro->heredoc_size += (uint16_t)(length + 1);
+    }
+}
+
+static bool scan_macro_heredoc_end(MacroState *macro, TSLexer *lexer) {
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+        lex_advance(lexer);
+    }
+    size_t length = macro->heredocs[0];
+    int32_t codepoints[255];
+    size_t count = utf8_to_codepoints(codepoints, macro->heredocs + 1, length);
+    for (size_t i = 0; i < count; i++) {
+        if (lexer->lookahead != codepoints[i]) {
+            return false;
+        }
+        lex_advance(lexer);
+    }
+    if (lexer->lookahead != '\r' && lexer->lookahead != '\n' && !lexer->eof(lexer)) {
+        return false;
+    }
+    macro->heredoc_size -= (uint16_t)(length + 1);
+    memmove(macro->heredocs, macro->heredocs + length + 1, macro->heredoc_size);
+    macro->in_heredoc = false;
+    return true;
+}
+
 static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *valid_symbols) {
     // Set to true if any content has been scanned with advance. This signals
     // the overall scan will return MACRO_CONTENT or MACRO_CONTENT_NESTING.
@@ -883,6 +965,36 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
         if (lexer->eof(lexer)) {
             DEBUG("reached EOF");
             RETURN_CONTENT;
+        }
+
+        if (state->macro_state.heredoc_size && !literal->closing_char && lexer->get_column(lexer) == 0) {
+            state->macro_state.in_heredoc = true;
+            if (scan_macro_heredoc_end(&state->macro_state, lexer)) {
+                found_content = true;
+                lexer->mark_end(lexer);
+                continue;
+            }
+            // The end probe may have consumed indentation or a name prefix.
+            if (lexer->eof(lexer) || lexer->get_column(lexer) != 0) {
+                found_content = true;
+                lexer->mark_end(lexer);
+            }
+            if (lexer->eof(lexer)) {
+                continue;
+            }
+        }
+
+        // Only macro tags have structure in generated heredoc text.
+        if (state->macro_state.in_heredoc && lexer->lookahead != '{' && lexer->lookahead != '\\') {
+            int32_t ch = lexer->lookahead;
+            lex_advance(lexer);
+            if (ch == '#' && lexer->lookahead == '{') {
+                // Preserve the interpolation opener ahead of a macro tag.
+                lex_advance(lexer);
+            }
+            found_content = true;
+            lexer->mark_end(lexer);
+            continue;
         }
 
         // Macro tags are expanded even in comments, while percent variables
@@ -1084,6 +1196,14 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                 // This is the end for a tuple, brace block, etc. Non-modifier keywords are valid.
                 found_content = true;
                 keyword_can_begin = true;
+                lexer->mark_end(lexer);
+                continue;
+
+            case '<':
+                scan_macro_heredoc_opener(&state->macro_state, lexer);
+                found_content = true;
+                keyword_can_begin = false;
+                state->macro_state.non_modifier_keyword_can_begin = false;
                 lexer->mark_end(lexer);
                 continue;
 
@@ -2356,101 +2476,27 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
 
                     if (lexer->lookahead == '-') {
                         lex_advance(lexer);
-                        bool quoted = false;
-                        bool got_end_quote = false;
-
-                        if (lexer->lookahead == '\'') {
-                            quoted = true;
-                            lex_advance(lexer);
-                        }
-
-                        // How much space is left for this heredoc identifier.
-                        size_t max_word_size = HEREDOC_BUFFER_SIZE - heredoc_current_buffer_size(state);
-                        if (max_word_size < 1) {
+                        size_t available = HEREDOC_BUFFER_SIZE - heredoc_current_buffer_size(state);
+                        size_t capacity = available < MAX_HEREDOC_WORD_SIZE ? available : MAX_HEREDOC_WORD_SIZE;
+                        uint8_t word[MAX_HEREDOC_WORD_SIZE];
+                        bool allow_escapes;
+                        size_t length = scan_heredoc_identifier(lexer, word, capacity, &allow_escapes);
+                        if (!length) {
                             return false;
                         }
 
-                        if (max_word_size > MAX_HEREDOC_WORD_SIZE) {
-                            max_word_size = MAX_HEREDOC_WORD_SIZE;
-                        }
-
-                        uint8_t word[HEREDOC_BUFFER_SIZE + 4];
-                        size_t word_length = 0;
-
-                        // First character must be valid in an identifier, even for a quoted heredoc
-                        if (is_ident_part(lexer->lookahead)) {
-                            size_t byte_size = codepoint_to_utf8(lexer->lookahead, word);
-                            if (byte_size == 0) {
-                                // We couldn't convert the codepoint
-                                return false;
-                            }
-
-                            word_length = byte_size;
-                            lex_advance(lexer);
-                        } else {
+                        Heredoc heredoc = {
+                            .allow_escapes = allow_escapes,
+                            .started = false,
+                            .identifier = array_new(),
+                        };
+                        if (!has_room_for_heredoc(state, heredoc)) {
                             return false;
                         }
-
-                        while (word_length <= max_word_size) {
-                            if (lexer->lookahead == '\r' || lexer->lookahead == '\n' || lexer->eof(lexer)) {
-                                // Reached the end of the line
-                                break;
-                            }
-
-                            if (lexer->lookahead == '\'' && quoted) {
-                                // This must be the end of the identifier
-                                got_end_quote = true;
-                                lex_advance(lexer);
-                                break;
-                            }
-
-                            if (quoted || is_ident_part(lexer->lookahead)) {
-                                // Add to the identifier buffer
-                                size_t byte_size = codepoint_to_utf8(lexer->lookahead, word + word_length);
-                                if (byte_size == 0) {
-                                    // We couldn't convert the codepoint
-                                    return false;
-                                }
-
-                                word_length += byte_size;
-                                lex_advance(lexer);
-                            } else {
-                                // Not a valid identifier character
-                                break;
-                            }
-                        }
-
-                        if (word_length == 0) {
-                            // There wasn't a valid heredoc identifier
-                            return false;
-                        } else if ((word_length > max_word_size) || (word_length == max_word_size && is_ident_part(lexer->lookahead))) {
-                            // The heredoc identifier is too big to store in state.
-                            return false;
-                        } else if (quoted && !got_end_quote) {
-                            // Unterminated quoted heredoc
-                            return false;
-                        } else {
-                            // word contains a heredoc identifier we can store.
-                            Heredoc heredoc = {
-                                .allow_escapes = !quoted,
-                                .started = false,
-                                .identifier = array_new(),
-                            };
-
-                            array_extend(&heredoc.identifier, word_length, &word);
-
-                            // double check we can safely store the new heredoc
-                            if (!has_room_for_heredoc(state, heredoc)) {
-                                array_delete(&heredoc.identifier);
-                                return false;
-                            }
-
-                            push_heredoc(state, heredoc);
-
-                            lexer->result_symbol = HEREDOC_START;
-                            DEBUG("heredoc size = %d", word_length);
-                            return true;
-                        }
+                        array_extend(&heredoc.identifier, length, word);
+                        push_heredoc(state, heredoc);
+                        lexer->result_symbol = HEREDOC_START;
+                        return true;
                     }
                 }
             }
@@ -3448,6 +3494,12 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
     buffer[offset++] = state->macro_state.escaped_macro_close;
     memcpy(buffer + offset, &state->macro_state.literal, sizeof(PercentLiteral));
     offset += sizeof(PercentLiteral);
+    buffer[offset++] = state->macro_state.in_heredoc;
+    memcpy(buffer + offset, &state->macro_state.heredoc_size, sizeof(uint16_t));
+    offset += sizeof(uint16_t);
+    memcpy(buffer + offset, state->macro_state.heredocs, state->macro_state.heredoc_size);
+    offset += state->macro_state.heredoc_size;
+
 
     // It's safe to cast the literal count into a char since it will always be
     // less than MAX_LITERAL_COUNT.
@@ -3528,6 +3580,12 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
     state->macro_state.escaped_macro_close = buffer[offset++];
     memcpy(&state->macro_state.literal, buffer + offset, sizeof(PercentLiteral));
     offset += sizeof(PercentLiteral);
+    state->macro_state.in_heredoc = (bool)buffer[offset++];
+    memcpy(&state->macro_state.heredoc_size, buffer + offset, sizeof(uint16_t));
+    offset += sizeof(uint16_t);
+    memcpy(state->macro_state.heredocs, buffer + offset, state->macro_state.heredoc_size);
+    offset += state->macro_state.heredoc_size;
+
 
     // The literals array can be deserialized in one chunk.
     uint8_t literals_size = (uint8_t)buffer[offset++];

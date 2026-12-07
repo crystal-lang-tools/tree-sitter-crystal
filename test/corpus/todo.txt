@@ -16,23 +16,3 @@ end
 ---
 
 (expressions)
-
-=========================
-heredocs in macro content
-=========================
-macro foo
-  <<-TEXT
-  begin
-  TEXT
-end
----
-
-(expressions
-  (macro_def
-    name: (identifier)
-    body: (expressions
-      (macro_content)
-      (macro_content)
-      (macro_content)
-      (macro_content))
-    (MISSING "end")))
