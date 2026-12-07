@@ -92,19 +92,6 @@
   },
   {
     "repo": "toddsundsted/ktistec",
-    "path": "spec/controllers/settings_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      99,
-      40
-    ],
-    "stop": [
-      99,
-      62
-    ]
-  },
-  {
-    "repo": "toddsundsted/ktistec",
     "path": "spec/controllers/streaming_spec.cr",
     "kind": "ERROR",
     "start": [
@@ -192,19 +179,6 @@
     "stop": [
       729,
       14
-    ]
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "spec/services/feed/judges_spec.cr",
-    "kind": "ERROR",
-    "start": [
-      94,
-      55
-    ],
-    "stop": [
-      94,
-      77
     ]
   },
   {
@@ -387,58 +361,6 @@
     "stop": [
       20,
       27
-    ]
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/services/feed/judging.cr",
-    "kind": "ERROR",
-    "start": [
-      144,
-      24
-    ],
-    "stop": [
-      146,
-      7
-    ]
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/services/feed/judging.cr",
-    "kind": "ERROR",
-    "start": [
-      144,
-      35
-    ],
-    "stop": [
-      144,
-      36
-    ]
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/services/feed/judging.cr",
-    "kind": "MISSING: \")\"",
-    "start": [
-      158,
-      7
-    ],
-    "stop": [
-      158,
-      7
-    ]
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/services/feed/judging.cr",
-    "kind": "MISSING: \"end\"",
-    "start": [
-      193,
-      0
-    ],
-    "stop": [
-      193,
-      0
     ]
   },
   {
@@ -767,45 +689,6 @@
     ]
   },
   {
-    "repo": "mosquito-cr/mosquito",
-    "path": "spec/helpers/mocks.cr",
-    "kind": "ERROR",
-    "start": [
-      202,
-      0
-    ],
-    "stop": [
-      309,
-      0
-    ]
-  },
-  {
-    "repo": "mosquito-cr/mosquito",
-    "path": "src/mosquito/runners/executor.cr",
-    "kind": "ERROR",
-    "start": [
-      162,
-      23
-    ],
-    "stop": [
-      163,
-      0
-    ]
-  },
-  {
-    "repo": "mosquito-cr/mosquito",
-    "path": "src/mosquito/runners/executor.cr",
-    "kind": "ERROR",
-    "start": [
-      171,
-      25
-    ],
-    "stop": [
-      172,
-      0
-    ]
-  },
-  {
     "repo": "athena-framework/athena",
     "path": "src/components/dependency_injection/src/service_container.cr",
     "kind": "ERROR",
@@ -933,19 +816,6 @@
     "stop": [
       516,
       17
-    ]
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/orm/src/query/result_set_mapping.cr",
-    "kind": "ERROR",
-    "start": [
-      64,
-      12
-    ],
-    "stop": [
-      64,
-      18
     ]
   },
   {

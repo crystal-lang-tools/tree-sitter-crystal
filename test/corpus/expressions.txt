@@ -6042,3 +6042,59 @@ value.as Int32
     method: (identifier)
     arguments: (argument_list
       (constant))))
+
+==========================================
+Keywords in named and typed call arguments
+:language(crystal)
+==========================================
+
+job.run(in: 1, until: 2)
+getter? select : Bool
+job.run(select: true)
+x = if ready
+  y
+end
+until done
+  run
+end
+x unless done
+
+---
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (true))))
+  (assign
+    lhs: (identifier)
+    rhs: (if
+      cond: (identifier)
+      then: (then
+        (identifier))))
+  (until
+    cond: (identifier)
+    body: (expressions
+      (identifier)))
+  (modifier_unless
+    then: (identifier)
+    cond: (identifier)))
