@@ -172,7 +172,7 @@ struct MacroState {
     bool non_modifier_keyword_can_begin;
     // First byte of an escaped macro tag's closing delimiter, or zero.
     char escaped_macro_close;
-    // A percent literal in generated Crystal text. Macro tags can split the
+    // A delimited literal in generated Crystal text. Macro tags can split the
     // text across tokens, so the delimiter has to survive those boundaries.
     PercentLiteral literal;
 
@@ -1082,6 +1082,22 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                 keyword_can_begin = true;
                 lexer->mark_end(lexer);
                 continue;
+
+            case '/':
+                {
+                    // A slash next to the previous expression is division.
+                    // After an opener or whitespace it may begin a regex.
+                    bool can_start_regex = keyword_can_begin && (found_content || state->macro_state.non_modifier_keyword_can_begin);
+                    lex_advance(lexer);
+                    if (can_start_regex && !iswspace(lexer->lookahead) && lexer->lookahead != '=') {
+                        *literal = (PercentLiteral){.opening_char = '/', .closing_char = '/', .type = REGEX};
+                    }
+                    found_content = true;
+                    keyword_can_begin = false;
+                    state->macro_state.non_modifier_keyword_can_begin = false;
+                    lexer->mark_end(lexer);
+                    continue;
+                }
 
             case '%':
                 {

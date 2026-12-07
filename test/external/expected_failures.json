@@ -1,15 +1,1 @@
-[
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/analyzer/analyzers/specification/grpc.cr",
-    "kind": "ERROR",
-    "start": [
-      3,
-      0
-    ],
-    "stop": [
-      700,
-      0
-    ]
-  }
-]
+[]

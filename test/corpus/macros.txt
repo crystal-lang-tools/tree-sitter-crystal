@@ -1453,3 +1453,37 @@ end
     name: (identifier)
     body: (expressions
       (macro_content))))
+
+===============================================
+slash-delimited regexes in generated macro code
+:language(crystal)
+===============================================
+
+{% for name in ["title", "name"] %}
+  result = scan(/\b{{ name.id }}\s*:\s*"([^"]*)"/)
+  ratio = numerator / denominator
+{% end %}
+puts "done"
+
+---
+
+(expressions
+  (macro_for
+    var: (identifier)
+    cond: (array
+      (string
+        (literal_content))
+      (string
+        (literal_content)))
+    body: (expressions
+      (macro_content)
+      (macro_expression
+        (call
+          receiver: (identifier)
+          method: (identifier)))
+      (macro_content)))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (string
+        (literal_content)))))
