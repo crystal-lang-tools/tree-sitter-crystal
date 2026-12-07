@@ -112,6 +112,7 @@ module.exports = grammar({
     $._keyword_type_name,
     $._keyword_argument_name,
     $._named_argument_colon,
+    $._start_of_pseudo_call_arguments,
 
     $._string_literal_start,
     $._delimited_string_contents,
@@ -303,11 +304,6 @@ module.exports = grammar({
       $._implicit_object_call,
     ],
 
-    // Ensure parens marking pseudo method args bind to them
-    [
-      $.pseudo_call_argument_list,
-      $._parenthesized_type,
-    ],
   ],
 
   conflicts: $ => [
@@ -2584,7 +2580,7 @@ module.exports = grammar({
     },
 
     pseudo_call_argument_list: $ => choice(
-      seq('(', $._bare_type, ')'),
+      seq(alias($._start_of_pseudo_call_arguments, '('), $._bare_type, ')'),
       $._bare_type,
     ),
 

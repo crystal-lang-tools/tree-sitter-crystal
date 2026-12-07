@@ -12103,7 +12103,12 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_start_of_pseudo_call_arguments"
+              },
+              "named": false,
               "value": "("
             },
             {
@@ -15983,16 +15988,6 @@
         "type": "SYMBOL",
         "name": "_implicit_object_call"
       }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "pseudo_call_argument_list"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "_parenthesized_type"
-      }
     ]
   ],
   "externals": [
@@ -16171,6 +16166,10 @@
     {
       "type": "SYMBOL",
       "name": "_named_argument_colon"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_start_of_pseudo_call_arguments"
     },
     {
       "type": "SYMBOL",

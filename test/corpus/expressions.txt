@@ -5995,3 +5995,50 @@ end
                 arguments: (argument_list
                   (identifier)))
               rescue: (break))))))))
+
+=========================================
+Parenthesized casts before multiplication
+:language(crystal)
+=========================================
+
+value.as(Int32) * factor
+value.as(Int32*) * factor
+value.as?(Int32) * factor
+value.as Int32
+
+---
+
+(expressions
+  (call
+    receiver: (call
+      receiver: (identifier)
+      method: (identifier)
+      arguments: (argument_list
+        (constant)))
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (call
+      receiver: (identifier)
+      method: (identifier)
+      arguments: (argument_list
+        (pointer_type
+          (constant))))
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (call
+      receiver: (identifier)
+      method: (identifier)
+      arguments: (argument_list
+        (constant)))
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (constant))))

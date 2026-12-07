@@ -77,6 +77,7 @@ enum Token {
     KEYWORD_TYPE_NAME,
     KEYWORD_ARGUMENT_NAME,
     NAMED_ARGUMENT_COLON,
+    START_OF_PSEUDO_CALL_ARGUMENTS,
 
     STRING_LITERAL_START,
     DELIMITED_STRING_CONTENTS,
@@ -2111,6 +2112,14 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
     bool argument_name = valid_symbols[KEYWORD_ARGUMENT_NAME] && !valid_symbols[ERROR_RECOVERY];
 
     switch (lexer->lookahead) {
+        case '(':
+            // After a pseudo method, the opening parenthesis starts its argument list.
+            if (valid_symbols[START_OF_PSEUDO_CALL_ARGUMENTS] && !valid_symbols[ERROR_RECOVERY]) {
+                lex_advance(lexer);
+                lexer->result_symbol = START_OF_PSEUDO_CALL_ARGUMENTS;
+                return true;
+            }
+            break;
         case '{':
             lex_advance(lexer);
 
@@ -3305,6 +3314,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(KEYWORD_TYPE_NAME);
     LOG_SYMBOL(KEYWORD_ARGUMENT_NAME);
     LOG_SYMBOL(NAMED_ARGUMENT_COLON);
+    LOG_SYMBOL(START_OF_PSEUDO_CALL_ARGUMENTS);
     LOG_SYMBOL(STRING_LITERAL_START);
     LOG_SYMBOL(DELIMITED_STRING_CONTENTS);
     LOG_SYMBOL(MACRO_STRING_CONTENTS);
