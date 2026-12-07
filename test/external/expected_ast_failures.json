@@ -61,18 +61,6 @@
   },
   {
     "repo": "crystal-lang/crystal",
-    "path": "spec/std/json/serialization_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "1e2125029a9ef21918d5b74a196ed705a3d34f07acc5d3e3c41ce10e21b4bcfa"
-  },
-  {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/std/named_tuple_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "674228ff0cce141d8ccdbfb26dd67109502e6f0fb05c6b42aeefb9ac03656fb2"
-  },
-  {
-    "repo": "crystal-lang/crystal",
     "path": "spec/std/object_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "95a294bd990f0a94df3c5193565c93d7491c757de3bb389bd7a282076b6788db"
@@ -82,12 +70,6 @@
     "path": "spec/std/range_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "2840f2bf619e02dca3a7b6a005ca1cdcd1e2c716f49338a88e1a7a4aa29656a3"
-  },
-  {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/std/yaml/serialization_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "47a61145ae1a593e4486694c066697950b251536c426957f50d7803bda9a610d"
   },
   {
     "repo": "luckyframework/lucky",

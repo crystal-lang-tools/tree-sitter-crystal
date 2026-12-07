@@ -1327,11 +1327,7 @@ class SExpVisitor < Crystal::Visitor
     if node.name.to_s == "::NamedTuple"
       in_node("named_tuple_type") do
         node.named_args.try &.each do |arg|
-          in_node("named_type") do
-            field "name" { print_node("identifier") }
-
-            arg.value.accept self
-          end
+          print_named_argument(arg, "named_type")
         end
       end
 
@@ -1373,11 +1369,7 @@ class SExpVisitor < Crystal::Visitor
           node.type_vars.each(&.accept self)
 
           node.named_args.try &.each do |arg|
-            in_node("named_type") do
-              field "name" { print_node("identifier") }
-
-              arg.value.accept self
-            end
+            print_named_argument(arg, "named_type")
           end
         end
       end
@@ -1750,18 +1742,21 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : NamedArgument)
-    in_node("named_expr") do
+    print_named_argument(node, "named_expr")
+    false
+  end
+
+  private def print_named_argument(node : NamedArgument, kind : String)
+    in_node(kind) do
       field "name" do
         if source_at(node.location).try(&.starts_with?(/["%]/))
-          in_node("string") { print_node("literal_content") }
+          print_string(node.name)
         else
           print_node("identifier")
         end
       end
       node.value.accept(self)
     end
-
-    false
   end
 
   def visit(node : BinaryOp)

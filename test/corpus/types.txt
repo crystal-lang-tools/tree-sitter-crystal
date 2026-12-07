@@ -803,18 +803,14 @@ alias NamedTuple1 = NamedTuple(x: Int32, y: String, Z: Char, w?: String)
 
 ================================================================================
 named tuple types with string keys
+:language(crystal)
 ================================================================================
-# Not tagged with :language(crystal) because the Crystal parser doesn't represent
-# these keys as strings
-
 alias NamedTupleWithStrings = {"x": Int32, %<.>: String, %q(hi): Int8}
 
 alias NamedTupleWithStrings = NamedTuple("x": Int32, %q(hi again): Int8)
 --------------------------------------------------------------------------------
 
 (expressions
-  (comment)
-  (comment)
   (alias
     name: (constant)
     type: (named_tuple_type
