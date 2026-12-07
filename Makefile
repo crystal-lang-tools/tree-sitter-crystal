@@ -98,11 +98,15 @@ test/crystal_parse_corpus: test/crystal_parse_corpus.cr test/s_exp_visitor.cr te
 test/crystal_parse_stdlib: test/crystal_parse_stdlib.cr test/s_exp_visitor.cr test/util.cr
 	crystal build -o test/crystal_parse_stdlib test/crystal_parse_stdlib.cr
 
-test: test/stdlib_coverage test/crystal_parse_corpus test/crystal_parse_stdlib
+test: test/stdlib_coverage test/crystal_parse_corpus test/crystal_parse_stdlib test_helix_queries
 	$(TS) test
 	test/crystal_parse_corpus
 	test/stdlib_coverage
 	test/crystal_parse_stdlib
+
+.PHONY: test_helix_queries
+test_helix_queries:
+	crystal run test/helix/run.cr -- $(TS)
 
 .PHONY: stdlib_coverage
 stdlib_coverage: test/stdlib_coverage

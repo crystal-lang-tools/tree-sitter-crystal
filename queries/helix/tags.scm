@@ -1,8 +1,8 @@
-(class_def name: (constant) @name) @definition.class
-(struct_def name: (constant) @name) @definition.struct
+(class_def name: [(constant) @name (generic_type . (constant) @name)]) @definition.class
+(struct_def name: [(constant) @name (generic_type . (constant) @name)]) @definition.struct
 (c_struct_def name: (constant) @name) @definition.struct
 (union_def name: (constant) @name) @definition.struct
-(module_def name: (constant) @name) @definition.module
+(module_def name: [(constant) @name (generic_type . (constant) @name)]) @definition.module
 (lib_def name: (constant) @name) @definition.module
 (enum_def name: (constant) @name) @definition.enum
 (annotation_def name: (constant) @name) @definition.interface

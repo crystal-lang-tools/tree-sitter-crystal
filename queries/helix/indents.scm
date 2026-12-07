@@ -14,6 +14,9 @@
   (select)
   (if)
   (unless)
+  (while)
+  (until)
+  (begin)
   (hash)
   (tuple)
 ] @indent
@@ -28,3 +31,9 @@
   "else"
   "elsif"
 ] @outdent
+
+(begin
+  [
+    (rescue "rescue" @outdent)
+    (ensure "ensure" @outdent)
+  ])

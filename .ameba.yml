@@ -2,6 +2,7 @@ Version: "1.7.0"
 
 Excluded:
   - test/highlight
+  - test/helix/*/*.cr
 
 Metrics/CyclomaticComplexity:
   Enabled: False

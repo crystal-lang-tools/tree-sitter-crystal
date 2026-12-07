@@ -27,6 +27,9 @@ jobs:
       - name: Run tree-sitter tests
         run: tree-sitter test
 
+      - name: Test Helix queries
+        run: make test_helix_queries
+
       - name: Run stdlib coverage
         run: crystal run test/stdlib_coverage.cr
 

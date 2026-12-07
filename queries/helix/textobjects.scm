@@ -1,22 +1,11 @@
-(class_def
-  name: (_)
-  (_) @class.inside) @class.around
-
-(struct_def
-  name: (_)
-  (_) @class.inside) @class.around
-
-(module_def
-  name: (_)
-  (_) @class.inside) @class.around
-
-(lib_def
-  name: (_)
-  (_) @class.inside) @class.around
-
-(enum_def
-  name: (_)
-  (_) @class.inside) @class.around
+; Leading comments can be direct children alongside the expressions body.
+[
+  (class_def [(comment) (expressions)]* @class.inside)
+  (struct_def [(comment) (expressions)]* @class.inside)
+  (module_def [(comment) (expressions)]* @class.inside)
+  (lib_def [(comment) (expressions)]* @class.inside)
+  (enum_def [(comment) (expressions)]* @class.inside)
+] @class.around
 
 (param_list
   ([
