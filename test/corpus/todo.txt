@@ -121,15 +121,3 @@ splat in tuple
 ---
 
 (expressions)
-
-======================================
-}} that doesn't end a macro expression
-:error
-======================================
-{% if flag?(:win32) %}
-  with_foo({bar: {baz: "*"}}) do
-  end
-{% end %}
----
-
-(expressions)

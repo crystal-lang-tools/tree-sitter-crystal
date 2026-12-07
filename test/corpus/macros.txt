@@ -1342,3 +1342,75 @@ end
             then: (expressions
               (macro_expression
                 (identifier)))))))))
+
+=======================================
+adjacent closing braces in macro bodies
+:language(crystal)
+=======================================
+
+parse(%(x)).should eq({"x", {"z" => "This is ***fun***"}})
+{"a", {"b", command}}
+{% if flag?(:win32) %}
+  {"cmd.exe", {"/c", command}}
+{% end %}
+
+{% if flag?(:win32) %}
+  with_foo({bar: {baz: "*"}}) do
+  end
+{% end %}
+
+---
+
+(expressions
+  (call
+    receiver: (call
+      method: (identifier)
+      arguments: (argument_list
+        (string
+          (literal_content))))
+    method: (identifier)
+    arguments: (argument_list
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (tuple
+            (string
+              (literal_content))
+            (hash
+              (hash_entry
+                (string
+                  (literal_content))
+                (string
+                  (literal_content)))))))))
+  (tuple
+    (string
+      (literal_content))
+    (tuple
+      (string
+        (literal_content))
+      (identifier)))
+  (macro_if
+    cond: (call
+      method: (identifier)
+      arguments: (argument_list
+        (symbol
+          (literal_content))))
+    then: (expressions
+      (macro_content)
+      (macro_content
+        (literal_content))
+      (macro_content)
+      (macro_content
+        (literal_content))
+      (macro_content)))
+  (macro_if
+    cond: (call
+      method: (identifier)
+      arguments: (argument_list
+        (symbol
+          (literal_content))))
+    then: (expressions
+      (macro_content)
+      (macro_content
+        (literal_content))
+      (macro_content))))

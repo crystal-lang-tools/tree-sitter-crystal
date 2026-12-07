@@ -1011,16 +1011,11 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                 continue;
 
             case '}':
-                lexer->mark_end(lexer);
                 lex_advance(lexer);
 
-                // This might be the end of a block, hash/tuple, or macro expression. In any case,
-                // if/unless is a modifier after this point.
+                // Raw macro text can contain adjacent closing braces, such
+                // as a tuple nested inside another tuple.
                 state->macro_state.non_modifier_keyword_can_begin = false;
-
-                if (lexer->lookahead == '}') {
-                    RETURN_CONTENT;
-                }
 
                 // This is the end for a tuple, brace block, etc. Non-modifier keywords are valid.
                 found_content = true;
