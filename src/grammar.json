@@ -5182,6 +5182,15 @@
             {
               "type": "SYMBOL",
               "name": "_type"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_fun_proc_type"
+              },
+              "named": true,
+              "value": "proc_type"
             }
           ]
         },
@@ -5204,6 +5213,15 @@
                   {
                     "type": "SYMBOL",
                     "name": "_type"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_fun_proc_type"
+                    },
+                    "named": true,
+                    "value": "proc_type"
                   }
                 ]
               }
@@ -5240,6 +5258,43 @@
           ]
         }
       ]
+    },
+    "_fun_proc_type": {
+      "type": "PREC",
+      "value": "proc_type",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_parenthesized_type"
+          },
+          {
+            "type": "STRING",
+            "value": "->"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PREC_DYNAMIC",
+                "value": 10,
+                "content": {
+                  "type": "FIELD",
+                  "name": "return",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_type"
+                  }
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "fun_param": {
       "type": "SEQ",

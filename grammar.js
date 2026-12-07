@@ -1230,14 +1230,21 @@ module.exports = grammar({
     },
 
     fun_type_param_list: $ => {
+      const param = choice($.fun_param, $._type, alias($._fun_proc_type, $.proc_type))
       return seq(
-        choice($.fun_param, $._type),
-        repeat(seq(',', choice($.fun_param, $._type))),
+        param,
+        repeat(seq(',', param)),
         optional(seq(
           ',', optional('...'),
         )),
       )
     },
+
+    _fun_proc_type: $ => prec('proc_type', seq(
+      $._parenthesized_type,
+      '->',
+      optional(prec.dynamic(10, field('return', $._type))),
+    )),
 
     fun_param: $ => {
       const name = field('name', choice(

@@ -1907,3 +1907,51 @@ end
         name: (identifier)))
     body: (expressions
       (macro_content))))
+
+=====================================
+fun declarations with proc parameters
+=====================================
+lib Foo
+  fun pthread_key_create(PthreadKeyT*, (Void*) ->) : Int
+  fun set_memory_functions = __gmp_set_memory_functions(malloc : SizeT -> Void*, realloc : Void*, SizeT, SizeT -> Void*, free : Void*, SizeT ->)
+end
+---
+
+(expressions
+  (lib_def
+    (constant)
+    (expressions
+      (fun_def
+        (identifier)
+        (param_list
+          (pointer_type
+            (constant))
+          (proc_type
+            (pointer_type
+              (constant))))
+        (constant))
+      (fun_def
+        (identifier)
+        (identifier)
+        (param_list
+          (fun_param
+            (identifier)
+            (proc_type
+              (constant)
+              (pointer_type
+                (constant))))
+          (fun_param
+            (identifier)
+            (proc_type
+              (pointer_type
+                (constant))
+              (constant)
+              (constant)
+              (pointer_type
+                (constant))))
+          (fun_param
+            (identifier)
+            (proc_type
+              (pointer_type
+                (constant))
+              (constant))))))))

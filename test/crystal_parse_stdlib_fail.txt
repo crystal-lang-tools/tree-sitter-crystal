@@ -677,6 +677,7 @@ object/properties.cr
 openssl/bio.cr
 openssl/digest.cr
 openssl/ktls.cr
+openssl/lib_crypto.cr
 openssl/ssl/context.cr
 openssl/ssl/server.cr
 openssl/ssl/socket.cr
