@@ -1812,6 +1812,13 @@ static LookaheadResult lookahead_delimiter_or_type_suffix(State *state, TSLexer 
 
 // Check if there is an identifier followed by `:` indicating the start of a named tuple item
 static LookaheadResult lookahead_start_of_named_tuple_entry(TSLexer *lexer, bool started) {
+    while (!started && lexer->lookahead == '#') {
+        do {
+            lex_advance(lexer);
+        } while (lexer->lookahead != '\n' && !lexer->eof(lexer));
+        advance_space_and_newline(lexer);
+    }
+
     if (started
         || ('a' <= lexer->lookahead && lexer->lookahead <= 'z')
         || ('A' <= lexer->lookahead && lexer->lookahead <= 'Z')

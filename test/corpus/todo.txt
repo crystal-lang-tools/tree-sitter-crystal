@@ -17,53 +17,6 @@ end
 
 (expressions)
 
-===================================
-comments inside nested named tuples
-:error
-===================================
-
-MyConst1 = {
-  # This is a comment
-  name1: {
-    sub1: [:foo, :bar]
-  },
-}
-
-MyConst2 = {
-  name1: {
-    sub1: [:foo, :bar]
-  },
-}
-
----
-
-(expressions
-  (ERROR
-    (const_assign
-      (constant)
-      (tuple
-        (comment)
-        (call
-          (identifier)
-          (ERROR
-            (identifier))
-          (argument_list
-            (array
-              (symbol)
-              (symbol))))))
-    (ERROR))
-  (const_assign
-    (constant)
-    (named_tuple
-      (named_expr
-        (identifier)
-        (named_tuple
-          (named_expr
-            (identifier)
-            (array
-              (symbol)
-              (symbol))))))))
-
 =========================
 heredocs in macro content
 =========================

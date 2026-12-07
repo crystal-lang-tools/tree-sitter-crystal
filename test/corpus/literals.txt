@@ -2588,3 +2588,94 @@ result = %(left) % variable
       method: (operator)
       arguments: (argument_list
         (identifier)))))
+
+===========================================
+Comments before the first named tuple entry
+:language(crystal)
+===========================================
+
+options = { # Flags
+  # Enabled by default
+  enabled: true,
+}
+alias Options = { # Types
+  enabled: Bool,
+}
+other = { # Still a hash
+  1 => true,
+}
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (named_tuple
+      (comment)
+      (comment)
+      (named_expr
+        name: (identifier)
+        (true))))
+  (alias
+    name: (constant)
+    type: (named_tuple_type
+      (comment)
+      (named_type
+        name: (identifier)
+        (constant))))
+  (assign
+    lhs: (identifier)
+    rhs: (hash
+      (comment)
+      (hash_entry
+        (integer)
+        (true)))))
+
+===================================
+Comments inside nested named tuples
+:language(crystal)
+===================================
+
+MyConst1 = {
+  # This is a comment
+  name1: {
+    sub1: [:foo, :bar]
+  },
+}
+
+MyConst2 = {
+  name1: {
+    sub1: [:foo, :bar]
+  },
+}
+
+---
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    rhs: (named_tuple
+      (comment)
+      (named_expr
+        name: (identifier)
+        (named_tuple
+          (named_expr
+            name: (identifier)
+            (array
+              (symbol
+                (literal_content))
+              (symbol
+                (literal_content))))))))
+  (const_assign
+    lhs: (constant)
+    rhs: (named_tuple
+      (named_expr
+        name: (identifier)
+        (named_tuple
+          (named_expr
+            name: (identifier)
+            (array
+              (symbol
+                (literal_content))
+              (symbol
+                (literal_content)))))))))
