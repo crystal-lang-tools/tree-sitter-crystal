@@ -7497,9 +7497,19 @@
             "value": "@"
           },
           {
-            "type": "PATTERN",
-            "value": "[a-z_\\u{00a0}-\\u{10ffff}]",
-            "flags": "u"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[a-z_\\u{00a0}-\\u{10ffff}]",
+                "flags": "u"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[\\p{Uppercase_Letter}\\p{Titlecase_Letter}]",
+                "flags": "u"
+              }
+            ]
           },
           {
             "type": "REPEAT",
@@ -7522,9 +7532,19 @@
             "value": "@@"
           },
           {
-            "type": "PATTERN",
-            "value": "[a-z_\\u{00a0}-\\u{10ffff}]",
-            "flags": "u"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[a-z_\\u{00a0}-\\u{10ffff}]",
+                "flags": "u"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[\\p{Uppercase_Letter}\\p{Titlecase_Letter}]",
+                "flags": "u"
+              }
+            ]
           },
           {
             "type": "REPEAT",
@@ -10473,9 +10493,19 @@
             "value": "@"
           },
           {
-            "type": "PATTERN",
-            "value": "[a-z_\\u{00a0}-\\u{10ffff}]",
-            "flags": "u"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[a-z_\\u{00a0}-\\u{10ffff}]",
+                "flags": "u"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[\\p{Uppercase_Letter}\\p{Titlecase_Letter}]",
+                "flags": "u"
+              }
+            ]
           },
           {
             "type": "REPEAT",

@@ -2204,3 +2204,46 @@ end
         (begin
           body: (expressions
             (identifier)))))))
+
+===========================================
+Uppercase instance and class variable names
+:language(crystal)
+===========================================
+
+class Options
+  @@DEFAULT = "value"
+  @NAME : String
+
+  def initialize(@NAME)
+  end
+
+  def name
+    @NAME || @@DEFAULT
+  end
+end
+
+---
+
+(expressions
+  (class_def
+    name: (constant)
+    body: (expressions
+      (assign
+        lhs: (class_var)
+        rhs: (string
+          (literal_content)))
+      (type_declaration
+        var: (instance_var)
+        type: (constant))
+      (method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (instance_var))))
+      (method_def
+        name: (identifier)
+        body: (expressions
+          (or
+            (instance_var)
+            (operator)
+            (class_var)))))))

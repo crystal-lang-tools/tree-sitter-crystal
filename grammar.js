@@ -1699,8 +1699,8 @@ module.exports = grammar({
     identifier_method_call: $ => token(seq(ident_start, repeat(ident_part), /[?!]/)),
     identifier_assign: $ => token(seq(ident_start, repeat(ident_part), /[=]/)),
 
-    instance_var: $ => token(seq('@', ident_start, repeat(ident_part))),
-    class_var: $ => token(seq('@@', ident_start, repeat(ident_part))),
+    instance_var: $ => token(seq('@', choice(ident_start, const_start), repeat(ident_part))),
+    class_var: $ => token(seq('@@', choice(ident_start, const_start), repeat(ident_part))),
 
     macro_var: $ => {
       const name = token(seq('%', ident_part, repeat(ident_part)))
@@ -2276,7 +2276,7 @@ module.exports = grammar({
       '.',
       repeat(/\s/),
       '@',
-      ident_start,
+      choice(ident_start, const_start),
       repeat(ident_part),
     )),
 
