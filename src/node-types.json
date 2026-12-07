@@ -8623,6 +8623,34 @@
         {
           "type": "literal_content",
           "named": true
+        },
+        {
+          "type": "macro_begin",
+          "named": true
+        },
+        {
+          "type": "macro_expression",
+          "named": true
+        },
+        {
+          "type": "macro_for",
+          "named": true
+        },
+        {
+          "type": "macro_if",
+          "named": true
+        },
+        {
+          "type": "macro_statement",
+          "named": true
+        },
+        {
+          "type": "macro_unless",
+          "named": true
+        },
+        {
+          "type": "macro_verbatim",
+          "named": true
         }
       ]
     }

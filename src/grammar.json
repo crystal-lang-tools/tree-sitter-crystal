@@ -27,7 +27,7 @@
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "string"
+            "name": "macro_string"
           },
           "named": true,
           "value": "macro_content"
@@ -161,7 +161,7 @@
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "string"
+            "name": "macro_string"
           },
           "named": true,
           "value": "macro_content"
@@ -2516,6 +2516,76 @@
           }
         ]
       }
+    },
+    "macro_string": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_string_literal_start"
+          },
+          "named": false,
+          "value": "\""
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_line_continuation"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_macro_string_contents"
+                },
+                "named": true,
+                "value": "literal_content"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "string_escape_sequence"
+                },
+                "named": true,
+                "value": "escape_sequence"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "ignored_backslash"
+                },
+                "named": true,
+                "value": "escape_sequence"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "interpolation"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_macro_node"
+              }
+            ]
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_string_literal_end"
+          },
+          "named": false,
+          "value": "\""
+        }
+      ]
     },
     "chained_string": {
       "type": "SEQ",
@@ -15884,6 +15954,10 @@
     {
       "type": "SYMBOL",
       "name": "_delimited_string_contents"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_macro_string_contents"
     },
     {
       "type": "SYMBOL",

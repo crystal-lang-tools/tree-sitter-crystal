@@ -77,6 +77,7 @@ enum Token {
 
     STRING_LITERAL_START,
     DELIMITED_STRING_CONTENTS,
+    MACRO_STRING_CONTENTS,
     STRING_LITERAL_END,
 
     COMMAND_LITERAL_START,
@@ -440,9 +441,10 @@ static bool scan_whitespace(State *state, TSLexer *lexer, const bool *valid_symb
 static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool *valid_symbols) {
     bool found_content = false;
     LiteralType active_type;
+    bool macro_string = valid_symbols[MACRO_STRING_CONTENTS] && !valid_symbols[DELIMITED_STRING_CONTENTS];
 
     // This may be overridden later.
-    lexer->result_symbol = DELIMITED_STRING_CONTENTS;
+    lexer->result_symbol = macro_string ? MACRO_STRING_CONTENTS : DELIMITED_STRING_CONTENTS;
 
     for (;;) {
         if (lexer->eof(lexer)) {
@@ -554,6 +556,16 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
             case '[':
             case '{':
             case '<':
+                if (macro_string && lexer->lookahead == '{') {
+                    lexer->mark_end(lexer);
+                    lex_advance(lexer);
+                    if (lexer->lookahead == '{' || lexer->lookahead == '%') {
+                        return found_content ? SR_STOP : SR_STOP_NO_CONTENT;
+                    }
+                    lexer->mark_end(lexer);
+                    found_content = true;
+                    continue;
+                }
                 if (ACTIVE_LITERAL(state)->opening_char == lexer->lookahead) {
                     ACTIVE_LITERAL(state)->nesting_level++;
                 }
@@ -839,6 +851,16 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
             RETURN_CONTENT;
         }
 
+        // Macro tags are expanded even in comments, while percent variables
+        // and literal delimiters inside comments remain plain text.
+        if (state->macro_state.in_comment && lexer->lookahead != '\n' && lexer->lookahead != '{'
+            && lexer->lookahead != '\\') {
+            lex_advance(lexer);
+            lexer->mark_end(lexer);
+            found_content = true;
+            continue;
+        }
+
         // An escaped tag is literal text except for real macro
         // expressions embedded within it, such as \{% if Int{{n}} == Int64 %}.
         if (state->macro_state.escaped_macro_close && lexer->lookahead != '{' && lexer->lookahead != '\\') {
@@ -1015,6 +1037,8 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                         // TODO eventually we'll return here to mark this as a delimiter
                         // For now, just continue
                         lex_advance(lexer);
+                    } else {
+                        RETURN_CONTENT;
                     }
                 } else if (is_ident_part(lexer->lookahead)) {
                     // This is a macro var
@@ -1876,7 +1900,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
         state->previous_line_continued = false;
     }
 
-    if (valid_symbols[DELIMITED_STRING_CONTENTS] && HAS_ACTIVE_LITERAL(state)) {
+    if ((valid_symbols[DELIMITED_STRING_CONTENTS] || valid_symbols[MACRO_STRING_CONTENTS]) && HAS_ACTIVE_LITERAL(state)) {
         switch (scan_string_contents(state, lexer, valid_symbols)) {
             case SR_STOP:
                 return true;
@@ -3124,6 +3148,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(KEYWORD_TYPE_NAME);
     LOG_SYMBOL(STRING_LITERAL_START);
     LOG_SYMBOL(DELIMITED_STRING_CONTENTS);
+    LOG_SYMBOL(MACRO_STRING_CONTENTS);
     LOG_SYMBOL(STRING_LITERAL_END);
     LOG_SYMBOL(COMMAND_LITERAL_START);
     LOG_SYMBOL(COMMAND_LITERAL_END);

@@ -112,6 +112,7 @@ module.exports = grammar({
 
     $._string_literal_start,
     $._delimited_string_contents,
+    $._macro_string_contents,
     $._string_literal_end,
 
     $._command_literal_start,
@@ -409,7 +410,7 @@ module.exports = grammar({
       ]
 
       return choice(
-        alias($.string, $.macro_content),
+        alias($.macro_string, $.macro_content),
         alias($.macro_content_nesting, $.macro_content),
         seq(
           alias(choice(...nesting_constructs), $.macro_content),
@@ -421,7 +422,7 @@ module.exports = grammar({
 
     _macro_literal_content: $ => {
       return choice(
-        alias($.string, $.macro_content),
+        alias($.macro_string, $.macro_content),
         $.macro_content,
       )
     },
@@ -753,6 +754,19 @@ module.exports = grammar({
       alias($.ignored_backslash, $.escape_sequence),
       $.interpolation,
     )),
+
+    macro_string: $ => seq(
+      alias($._string_literal_start, '"'),
+      repeat(choice(
+        $._line_continuation,
+        alias($._macro_string_contents, $.literal_content),
+        alias($.string_escape_sequence, $.escape_sequence),
+        alias($.ignored_backslash, $.escape_sequence),
+        $.interpolation,
+        $._macro_node,
+      )),
+      alias($._string_literal_end, '"'),
+    ),
 
     // Represents multiple strings joined by line continuations. $._line_continuation is
     // not actually included here because it doesn't play with `extras`, see

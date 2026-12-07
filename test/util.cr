@@ -55,9 +55,8 @@ class TreeSitterParseCleaner
 
   # These nodes will be renamed in the expected output
   RENAMED_NODES = {
-    "assign_call"                            => "call",
-    "escape_sequence"                        => "literal_content",
-    "macro_content\\s*\\(literal_content\\)" => "macro_content",
+    "assign_call"     => "call",
+    "escape_sequence" => "literal_content",
   }
 
   JOINED_NODES = [
@@ -67,6 +66,7 @@ class TreeSitterParseCleaner
 
   def self.clean(content)
     content = move_heredoc_bodies(content)
+    content = normalize_macro_text(content)
     content = collapse_chained_strings(content)
 
     STRIPPED_NODES.each do |node_name|
@@ -94,6 +94,27 @@ class TreeSitterParseCleaner
       pieces = match[3].scan(/^(#{indent}  )\(string((?:[^()]++|(?<node>\((?:[^()]++|(?&node))*\)))*)\)/m)
       children = pieces.join(&.[2].gsub(/\n  /, "\n"))
       "#{indent}#{match[2]?}(string#{children})"
+    end
+  end
+
+  # The compiler treats generated Crystal code as text until it expands the
+  # macro. Keep macro constructs nested in that text, such as `#{obj.{{name}}}`.
+  def self.normalize_macro_text(content)
+    content.gsub(/^([ ]*)\(macro_content(?=\s)((?:[^()]++|(?<node>\((?:[^()]++|(?&node))*\)))*)\)/m) do |_, match|
+      indent = match[1]
+      nested = match[2].scan(/^([ ]*)(?:\w+: )?(\(macro_(?!content\b)\w+(?:[^()]++|(?<node>\((?:[^()]++|(?&node))*\)))*\))/m)
+      String.build do |output|
+        last = nil
+        nested.each do |entry|
+          unless last && last[1].size == indent.size + 2 && last[1] == entry[1] &&
+                 match[2].byte_slice(last.byte_end(0)...entry.byte_begin(0)).blank?
+            output << indent << "(macro_content)\n"
+          end
+          output << indent << entry[2].gsub(/\n#{entry[1]}/, "\n#{indent}") << '\n'
+          last = entry
+        end
+        output << indent << "(macro_content)"
+      end
     end
   end
 
