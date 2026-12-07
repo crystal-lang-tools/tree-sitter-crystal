@@ -1,0 +1,2602 @@
+[
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/annotations.cr",
+    "kind": "ERROR",
+    "start": [
+      21,
+      43
+    ],
+    "stop": [
+      21,
+      44
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/base.cr",
+    "kind": "ERROR",
+    "start": [
+      34,
+      85
+    ],
+    "stop": [
+      34,
+      86
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/channels.cr",
+    "kind": "ERROR",
+    "start": [
+      74,
+      43
+    ],
+    "stop": [
+      74,
+      44
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/channels.cr",
+    "kind": "ERROR",
+    "start": [
+      85,
+      43
+    ],
+    "stop": [
+      85,
+      44
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/channels.cr",
+    "kind": "ERROR",
+    "start": [
+      116,
+      55
+    ],
+    "stop": [
+      116,
+      56
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/channels.cr",
+    "kind": "ERROR",
+    "start": [
+      132,
+      43
+    ],
+    "stop": [
+      132,
+      44
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/channels.cr",
+    "kind": "ERROR",
+    "start": [
+      143,
+      51
+    ],
+    "stop": [
+      143,
+      52
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/channels.cr",
+    "kind": "ERROR",
+    "start": [
+      155,
+      31
+    ],
+    "stop": [
+      155,
+      32
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/migrations/0008_create_playlists_table.cr",
+    "kind": "ERROR",
+    "start": [
+      46,
+      34
+    ],
+    "stop": [
+      46,
+      35
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/migrator.cr",
+    "kind": "ERROR",
+    "start": [
+      37,
+      63
+    ],
+    "stop": [
+      37,
+      64
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/nonces.cr",
+    "kind": "ERROR",
+    "start": [
+      52,
+      46
+    ],
+    "stop": [
+      52,
+      49
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/nonces.cr",
+    "kind": "ERROR",
+    "start": [
+      52,
+      55
+    ],
+    "stop": [
+      52,
+      62
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      102,
+      43
+    ],
+    "stop": [
+      102,
+      44
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      111,
+      46
+    ],
+    "stop": [
+      111,
+      47
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      125,
+      38
+    ],
+    "stop": [
+      125,
+      39
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      135,
+      38
+    ],
+    "stop": [
+      135,
+      39
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      145,
+      38
+    ],
+    "stop": [
+      145,
+      41
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      145,
+      47
+    ],
+    "stop": [
+      145,
+      56
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      159,
+      43
+    ],
+    "stop": [
+      159,
+      44
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      169,
+      47
+    ],
+    "stop": [
+      169,
+      48
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      227,
+      66
+    ],
+    "stop": [
+      227,
+      67
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      237,
+      50
+    ],
+    "stop": [
+      237,
+      51
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      248,
+      52
+    ],
+    "stop": [
+      248,
+      53
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/playlists.cr",
+    "kind": "ERROR",
+    "start": [
+      259,
+      58
+    ],
+    "stop": [
+      259,
+      59
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/sessions.cr",
+    "kind": "ERROR",
+    "start": [
+      61,
+      37
+    ],
+    "stop": [
+      61,
+      38
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/sessions.cr",
+    "kind": "ERROR",
+    "start": [
+      71,
+      36
+    ],
+    "stop": [
+      71,
+      41
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/sessions.cr",
+    "kind": "ERROR",
+    "start": [
+      71,
+      70
+    ],
+    "stop": [
+      71,
+      71
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/statistics.cr",
+    "kind": "ERROR",
+    "start": [
+      14,
+      31
+    ],
+    "stop": [
+      14,
+      32
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/statistics.cr",
+    "kind": "ERROR",
+    "start": [
+      23,
+      31
+    ],
+    "stop": [
+      23,
+      32
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/statistics.cr",
+    "kind": "ERROR",
+    "start": [
+      32,
+      31
+    ],
+    "stop": [
+      32,
+      32
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/statistics.cr",
+    "kind": "ERROR",
+    "start": [
+      46,
+      32
+    ],
+    "stop": [
+      46,
+      33
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/users.cr",
+    "kind": "ERROR",
+    "start": [
+      196,
+      46
+    ],
+    "stop": [
+      196,
+      47
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/users.cr",
+    "kind": "ERROR",
+    "start": [
+      206,
+      45
+    ],
+    "stop": [
+      206,
+      46
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/users.cr",
+    "kind": "ERROR",
+    "start": [
+      215,
+      46
+    ],
+    "stop": [
+      215,
+      47
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/users.cr",
+    "kind": "ERROR",
+    "start": [
+      225,
+      50
+    ],
+    "stop": [
+      225,
+      51
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/database/videos.cr",
+    "kind": "ERROR",
+    "start": [
+      49,
+      43
+    ],
+    "stop": [
+      49,
+      44
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/jobs/refresh_feeds_job.cr",
+    "kind": "ERROR",
+    "start": [
+      36,
+      74
+    ],
+    "stop": [
+      36,
+      75
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/jobs/refresh_feeds_job.cr",
+    "kind": "ERROR",
+    "start": [
+      54,
+      87
+    ],
+    "stop": [
+      54,
+      88
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/search/processors.cr",
+    "kind": "ERROR",
+    "start": [
+      51,
+      8
+    ],
+    "stop": [
+      51,
+      9
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/user/imports.cr",
+    "kind": "ERROR",
+    "start": [
+      311,
+      74
+    ],
+    "stop": [
+      311,
+      75
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/user/imports.cr",
+    "kind": "ERROR",
+    "start": [
+      317,
+      86
+    ],
+    "stop": [
+      317,
+      87
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/user/users.cr",
+    "kind": "ERROR",
+    "start": [
+      56,
+      162
+    ],
+    "stop": [
+      56,
+      163
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/user/users.cr",
+    "kind": "ERROR",
+    "start": [
+      60,
+      116
+    ],
+    "stop": [
+      60,
+      117
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/user/users.cr",
+    "kind": "ERROR",
+    "start": [
+      68,
+      171
+    ],
+    "stop": [
+      68,
+      172
+    ]
+  },
+  {
+    "repo": "iv-org/invidious",
+    "path": "src/invidious/user/users.cr",
+    "kind": "ERROR",
+    "start": [
+      72,
+      125
+    ],
+    "stop": [
+      72,
+      126
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "lib/reply/spec/history_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      36,
+      35
+    ],
+    "stop": [
+      36,
+      48
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "lib/reply/spec/history_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      45,
+      35
+    ],
+    "stop": [
+      45,
+      48
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "lib/reply/spec/history_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      52,
+      35
+    ],
+    "stop": [
+      52,
+      48
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "lib/reply/spec/history_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      112,
+      35
+    ],
+    "stop": [
+      112,
+      48
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "spec/compiler/crystal/tools/doc/project_info_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      6,
+      66
+    ],
+    "stop": [
+      6,
+      67
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "spec/std/mime/media_type_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      225,
+      160
+    ],
+    "stop": [
+      225,
+      163
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "spec/std/mime/media_type_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      227,
+      172
+    ],
+    "stop": [
+      227,
+      175
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "spec/std/process_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      15,
+      30
+    ],
+    "stop": [
+      15,
+      32
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "spec/std/process_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      17,
+      30
+    ],
+    "stop": [
+      17,
+      32
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "spec/std/process_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      311,
+      48
+    ],
+    "stop": [
+      311,
+      50
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "spec/std/reference_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      80,
+      21
+    ],
+    "stop": [
+      201,
+      0
+    ]
+  },
+  {
+    "repo": "crystal-lang/crystal",
+    "path": "spec/std/reference_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      191,
+      64
+    ],
+    "stop": [
+      192,
+      75
+    ]
+  },
+  {
+    "repo": "kemalcr/kemal",
+    "path": "spec/static_file_handler_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      42,
+      34
+    ],
+    "stop": [
+      549,
+      0
+    ]
+  },
+  {
+    "repo": "vitobotta/hetzner-k3s",
+    "path": "spec/api_load_balancer_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      37,
+      6
+    ],
+    "stop": [
+      38,
+      9
+    ]
+  },
+  {
+    "repo": "vitobotta/hetzner-k3s",
+    "path": "spec/api_load_balancer_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      38,
+      80
+    ],
+    "stop": [
+      38,
+      81
+    ]
+  },
+  {
+    "repo": "vitobotta/hetzner-k3s",
+    "path": "spec/join_ip_address_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      41,
+      6
+    ],
+    "stop": [
+      41,
+      9
+    ]
+  },
+  {
+    "repo": "vitobotta/hetzner-k3s",
+    "path": "spec/join_ip_address_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      41,
+      62
+    ],
+    "stop": [
+      41,
+      63
+    ]
+  },
+  {
+    "repo": "vitobotta/hetzner-k3s",
+    "path": "spec/kubeconfig_context_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      21,
+      6
+    ],
+    "stop": [
+      22,
+      9
+    ]
+  },
+  {
+    "repo": "vitobotta/hetzner-k3s",
+    "path": "spec/kubeconfig_context_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      22,
+      83
+    ],
+    "stop": [
+      22,
+      84
+    ]
+  },
+  {
+    "repo": "vitobotta/hetzner-k3s",
+    "path": "spec/secret_exposure_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      86,
+      6
+    ],
+    "stop": [
+      86,
+      9
+    ]
+  },
+  {
+    "repo": "vitobotta/hetzner-k3s",
+    "path": "spec/secret_exposure_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      86,
+      62
+    ],
+    "stop": [
+      86,
+      63
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/memoize_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      23,
+      73
+    ],
+    "stop": [
+      23,
+      81
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/memoize_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      38,
+      44
+    ],
+    "stop": [
+      38,
+      52
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      0,
+      0
+    ],
+    "stop": [
+      301,
+      0
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      164,
+      28
+    ],
+    "stop": [
+      179,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      164,
+      33
+    ],
+    "stop": [
+      164,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      164,
+      53
+    ],
+    "stop": [
+      164,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      164,
+      85
+    ],
+    "stop": [
+      164,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      184,
+      28
+    ],
+    "stop": [
+      195,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      184,
+      33
+    ],
+    "stop": [
+      184,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      184,
+      53
+    ],
+    "stop": [
+      184,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      184,
+      85
+    ],
+    "stop": [
+      184,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      200,
+      28
+    ],
+    "stop": [
+      211,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      200,
+      33
+    ],
+    "stop": [
+      200,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      200,
+      53
+    ],
+    "stop": [
+      200,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      200,
+      85
+    ],
+    "stop": [
+      200,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      216,
+      28
+    ],
+    "stop": [
+      223,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      216,
+      33
+    ],
+    "stop": [
+      216,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      216,
+      53
+    ],
+    "stop": [
+      216,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      216,
+      85
+    ],
+    "stop": [
+      216,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      228,
+      28
+    ],
+    "stop": [
+      237,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      228,
+      33
+    ],
+    "stop": [
+      228,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      228,
+      53
+    ],
+    "stop": [
+      228,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      228,
+      85
+    ],
+    "stop": [
+      228,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      242,
+      28
+    ],
+    "stop": [
+      247,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      242,
+      33
+    ],
+    "stop": [
+      242,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      242,
+      53
+    ],
+    "stop": [
+      242,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      242,
+      85
+    ],
+    "stop": [
+      242,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      252,
+      28
+    ],
+    "stop": [
+      258,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      252,
+      33
+    ],
+    "stop": [
+      252,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      252,
+      53
+    ],
+    "stop": [
+      252,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      252,
+      85
+    ],
+    "stop": [
+      252,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      263,
+      28
+    ],
+    "stop": [
+      270,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      263,
+      33
+    ],
+    "stop": [
+      263,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      263,
+      53
+    ],
+    "stop": [
+      263,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      263,
+      85
+    ],
+    "stop": [
+      263,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      275,
+      28
+    ],
+    "stop": [
+      285,
+      7
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      275,
+      33
+    ],
+    "stop": [
+      275,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      275,
+      53
+    ],
+    "stop": [
+      275,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      275,
+      85
+    ],
+    "stop": [
+      275,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      290,
+      33
+    ],
+    "stop": [
+      290,
+      37
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      290,
+      53
+    ],
+    "stop": [
+      290,
+      55
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "spec/lucky/paginator/paginator_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      290,
+      85
+    ],
+    "stop": [
+      290,
+      86
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/bootstrap_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      17,
+      18
+    ],
+    "stop": [
+      17,
+      75
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/bootstrap_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      17,
+      23
+    ],
+    "stop": [
+      17,
+      27
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/bootstrap_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      17,
+      43
+    ],
+    "stop": [
+      17,
+      45
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/bulma_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      17,
+      18
+    ],
+    "stop": [
+      17,
+      75
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/bulma_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      17,
+      23
+    ],
+    "stop": [
+      17,
+      27
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/bulma_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      17,
+      43
+    ],
+    "stop": [
+      17,
+      45
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/simple_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      18,
+      18
+    ],
+    "stop": [
+      18,
+      75
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/simple_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      18,
+      23
+    ],
+    "stop": [
+      18,
+      27
+    ]
+  },
+  {
+    "repo": "luckyframework/lucky",
+    "path": "src/lucky/paginator/components/simple_nav.cr",
+    "kind": "ERROR",
+    "start": [
+      18,
+      43
+    ],
+    "stop": [
+      18,
+      45
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      29,
+      30
+    ],
+    "stop": [
+      29,
+      33
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      30,
+      31
+    ],
+    "stop": [
+      30,
+      34
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      31,
+      29
+    ],
+    "stop": [
+      31,
+      32
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      34,
+      35
+    ],
+    "stop": [
+      34,
+      38
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      35,
+      33
+    ],
+    "stop": [
+      35,
+      36
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      36,
+      34
+    ],
+    "stop": [
+      36,
+      37
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      37,
+      32
+    ],
+    "stop": [
+      37,
+      35
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      85,
+      36
+    ],
+    "stop": [
+      85,
+      39
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      86,
+      34
+    ],
+    "stop": [
+      86,
+      37
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      87,
+      35
+    ],
+    "stop": [
+      87,
+      38
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      88,
+      33
+    ],
+    "stop": [
+      88,
+      36
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      106,
+      34
+    ],
+    "stop": [
+      106,
+      37
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      107,
+      35
+    ],
+    "stop": [
+      107,
+      38
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      108,
+      35
+    ],
+    "stop": [
+      108,
+      38
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      109,
+      37
+    ],
+    "stop": [
+      109,
+      40
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      112,
+      31
+    ],
+    "stop": [
+      112,
+      34
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      113,
+      33
+    ],
+    "stop": [
+      113,
+      36
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      114,
+      35
+    ],
+    "stop": [
+      114,
+      38
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "examples/schema/form_data_example.cr",
+    "kind": "ERROR",
+    "start": [
+      115,
+      39
+    ],
+    "stop": [
+      115,
+      42
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/schema/form_integration_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      14,
+      28
+    ],
+    "stop": [
+      14,
+      31
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/schema/form_integration_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      15,
+      29
+    ],
+    "stop": [
+      15,
+      32
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/schema/form_integration_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      16,
+      33
+    ],
+    "stop": [
+      16,
+      36
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/schema/form_integration_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      17,
+      31
+    ],
+    "stop": [
+      17,
+      34
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/schema/parsers/json_parser_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      5,
+      29
+    ],
+    "stop": [
+      5,
+      32
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/schema/parsers/json_parser_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      6,
+      34
+    ],
+    "stop": [
+      6,
+      37
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/schema/parsers/json_parser_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      7,
+      28
+    ],
+    "stop": [
+      7,
+      31
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/schema/parsers/json_parser_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      8,
+      27
+    ],
+    "stop": [
+      8,
+      30
+    ]
+  },
+  {
+    "repo": "amberframework/amber",
+    "path": "spec/amber/support/backtracer/backtrace_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      19,
+      37
+    ],
+    "stop": [
+      19,
+      54
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/queue.cr",
+    "kind": "ERROR",
+    "start": [
+      209,
+      12
+    ],
+    "stop": [
+      209,
+      13
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/queue.cr",
+    "kind": "ERROR",
+    "start": [
+      232,
+      58
+    ],
+    "stop": [
+      232,
+      59
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/queue.cr",
+    "kind": "ERROR",
+    "start": [
+      242,
+      59
+    ],
+    "stop": [
+      242,
+      60
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/routes/api.cr",
+    "kind": "ERROR",
+    "start": [
+      104,
+      68
+    ],
+    "stop": [
+      104,
+      69
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      48,
+      66
+    ],
+    "stop": [
+      48,
+      67
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      83,
+      60
+    ],
+    "stop": [
+      83,
+      61
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      94,
+      62
+    ],
+    "stop": [
+      94,
+      63
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      105,
+      10
+    ],
+    "stop": [
+      123,
+      68
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      105,
+      16
+    ],
+    "stop": [
+      112,
+      0
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      105,
+      22
+    ],
+    "stop": [
+      107,
+      24
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      112,
+      23
+    ],
+    "stop": [
+      116,
+      13
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      118,
+      23
+    ],
+    "stop": [
+      118,
+      55
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      136,
+      58
+    ],
+    "stop": [
+      136,
+      59
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      151,
+      58
+    ],
+    "stop": [
+      151,
+      59
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      235,
+      34
+    ],
+    "stop": [
+      235,
+      35
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      241,
+      12
+    ],
+    "stop": [
+      241,
+      13
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      283,
+      34
+    ],
+    "stop": [
+      283,
+      35
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      287,
+      12
+    ],
+    "stop": [
+      287,
+      13
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      350,
+      24
+    ],
+    "stop": [
+      350,
+      25
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      372,
+      24
+    ],
+    "stop": [
+      372,
+      25
+    ]
+  },
+  {
+    "repo": "getmango/Mango",
+    "path": "src/storage.cr",
+    "kind": "ERROR",
+    "start": [
+      594,
+      59
+    ],
+    "stop": [
+      594,
+      60
+    ]
+  },
+  {
+    "repo": "owasp-noir/noir",
+    "path": "spec/functional_test/fixtures/crystal/grip/src/testapp.cr",
+    "kind": "ERROR",
+    "start": [
+      66,
+      37
+    ],
+    "stop": [
+      66,
+      40
+    ]
+  },
+  {
+    "repo": "owasp-noir/noir",
+    "path": "spec/functional_test/fixtures/crystal/grip/src/testapp.cr",
+    "kind": "ERROR",
+    "start": [
+      67,
+      40
+    ],
+    "stop": [
+      67,
+      43
+    ]
+  },
+  {
+    "repo": "owasp-noir/noir",
+    "path": "spec/functional_test/fixtures/crystal/grip/src/testapp.cr",
+    "kind": "ERROR",
+    "start": [
+      70,
+      43
+    ],
+    "stop": [
+      70,
+      46
+    ]
+  },
+  {
+    "repo": "owasp-noir/noir",
+    "path": "spec/functional_test/fixtures/crystal/grip_callees/src/testapp.cr",
+    "kind": "ERROR",
+    "start": [
+      49,
+      35
+    ],
+    "stop": [
+      49,
+      38
+    ]
+  },
+  {
+    "repo": "owasp-noir/noir",
+    "path": "spec/functional_test/fixtures/crystal/grip_callees/src/testapp.cr",
+    "kind": "ERROR",
+    "start": [
+      50,
+      38
+    ],
+    "stop": [
+      50,
+      41
+    ]
+  },
+  {
+    "repo": "owasp-noir/noir",
+    "path": "src/analyzer/analyzers/specification/grpc.cr",
+    "kind": "ERROR",
+    "start": [
+      3,
+      0
+    ],
+    "stop": [
+      700,
+      0
+    ]
+  },
+  {
+    "repo": "Morantron/tmux-fingers",
+    "path": "src/fingers/options.cr",
+    "kind": "ERROR",
+    "start": [
+      15,
+      60
+    ],
+    "stop": [
+      15,
+      61
+    ]
+  },
+  {
+    "repo": "Morantron/tmux-fingers",
+    "path": "src/huffman.cr",
+    "kind": "ERROR",
+    "start": [
+      128,
+      28
+    ],
+    "stop": [
+      128,
+      29
+    ]
+  },
+  {
+    "repo": "cloudamqp/lavinmq",
+    "path": "spec/support/etcd_helper.cr",
+    "kind": "ERROR",
+    "start": [
+      19,
+      4
+    ],
+    "stop": [
+      19,
+      5
+    ]
+  },
+  {
+    "repo": "oprypin/nightly.link",
+    "path": "src/github_api.cr",
+    "kind": "ERROR",
+    "start": [
+      197,
+      109
+    ],
+    "stop": [
+      197,
+      111
+    ]
+  },
+  {
+    "repo": "oprypin/nightly.link",
+    "path": "src/github_api.cr",
+    "kind": "ERROR",
+    "start": [
+      205,
+      83
+    ],
+    "stop": [
+      205,
+      85
+    ]
+  },
+  {
+    "repo": "oprypin/nightly.link",
+    "path": "src/github_api.cr",
+    "kind": "ERROR",
+    "start": [
+      239,
+      78
+    ],
+    "stop": [
+      239,
+      80
+    ]
+  },
+  {
+    "repo": "oprypin/nightly.link",
+    "path": "src/github_api.cr",
+    "kind": "ERROR",
+    "start": [
+      271,
+      56
+    ],
+    "stop": [
+      271,
+      58
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/config/rule_config_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      59,
+      17
+    ],
+    "stop": [
+      59,
+      18
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/config/rule_config_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      63,
+      22
+    ],
+    "stop": [
+      63,
+      23
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/config/rule_config_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      66,
+      31
+    ],
+    "stop": [
+      66,
+      32
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/config/rule_config_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      67,
+      20
+    ],
+    "stop": [
+      67,
+      21
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/config/rule_config_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      82,
+      22
+    ],
+    "stop": [
+      82,
+      23
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/config/rule_config_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      83,
+      23
+    ],
+    "stop": [
+      83,
+      24
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/config/rule_config_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      97,
+      26
+    ],
+    "stop": [
+      97,
+      27
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      44,
+      17
+    ],
+    "stop": [
+      44,
+      18
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      45,
+      21
+    ],
+    "stop": [
+      45,
+      22
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      50,
+      22
+    ],
+    "stop": [
+      50,
+      23
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      57,
+      31
+    ],
+    "stop": [
+      57,
+      32
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      58,
+      20
+    ],
+    "stop": [
+      58,
+      21
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      59,
+      31
+    ],
+    "stop": [
+      59,
+      32
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      60,
+      31
+    ],
+    "stop": [
+      60,
+      32
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      61,
+      32
+    ],
+    "stop": [
+      61,
+      33
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      62,
+      40
+    ],
+    "stop": [
+      62,
+      41
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "spec/ameba/json_schema/rule_spec.cr",
+    "kind": "ERROR",
+    "start": [
+      83,
+      25
+    ],
+    "stop": [
+      83,
+      26
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "src/ameba/rule/lint/typos.cr",
+    "kind": "ERROR",
+    "start": [
+      21,
+      22
+    ],
+    "stop": [
+      21,
+      23
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "src/ameba/rule/style/percent_literal_delimiters.cr",
+    "kind": "ERROR",
+    "start": [
+      30,
+      33
+    ],
+    "stop": [
+      30,
+      34
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "src/ameba/rule/style/verbose_block.cr",
+    "kind": "ERROR",
+    "start": [
+      42,
+      29
+    ],
+    "stop": [
+      42,
+      30
+    ]
+  },
+  {
+    "repo": "crystal-ameba/ameba",
+    "path": "src/ameba/rule/style/verbose_block.cr",
+    "kind": "ERROR",
+    "start": [
+      43,
+      23
+    ],
+    "stop": [
+      43,
+      24
+    ]
+  }
+]

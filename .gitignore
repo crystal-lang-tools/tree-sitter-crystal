@@ -46,3 +46,4 @@ dist/
 /test/crystal_parse_stdlib.dwarf
 /test/stdlib_coverage
 /test/stdlib_coverage.dwarf
+/test/external/.cache/
