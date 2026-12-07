@@ -5864,3 +5864,44 @@ SpecHelper.history(with: ENTRIES)
       (named_expr
         name: (identifier)
         (constant)))))
+
+========================================
+operator method calls on continued lines
+:language(crystal)
+========================================
+
+value.+("suffix")
+value
+  .+("suffix")
+value
+  .sub("x", "y")
+  .+("suffix")
+
+---
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (string
+        (literal_content))))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (string
+        (literal_content))))
+  (call
+    receiver: (call
+      receiver: (identifier)
+      method: (identifier)
+      arguments: (argument_list
+        (string
+          (literal_content))
+        (string
+          (literal_content))))
+    method: (operator)
+    arguments: (argument_list
+      (string
+        (literal_content)))))

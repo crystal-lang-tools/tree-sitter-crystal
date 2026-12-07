@@ -415,6 +415,10 @@ static bool scan_whitespace(State *state, TSLexer *lexer, const bool *valid_symb
                         lex_advance(lexer);
                         if (lexer->lookahead == '.') {
                             lexer->result_symbol = LINE_BREAK;
+                        } else {
+                            // Resume internal lexing at the dot. Continuing
+                            // here would include it in a following operator.
+                            return false;
                         }
                     } else if (lexer->lookahead == '#') {
                         // Comments don't interrupt line continuations
