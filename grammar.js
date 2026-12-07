@@ -108,6 +108,7 @@ module.exports = grammar({
     // A literal like `/\s:\s/` or `' : '` in the grammar causes problems with
     // other leading whitespace.
     $._type_field_colon,
+    $._keyword_type_name,
 
     $._string_literal_start,
     $._delimited_string_contents,
@@ -2769,6 +2770,7 @@ module.exports = grammar({
       const variable = field('var', choice(
         $.identifier,
         alias($.identifier_method_call, $.identifier),
+        alias($._keyword_type_name, $.identifier),
         $.instance_var,
         $.class_var,
         $.macro_var,

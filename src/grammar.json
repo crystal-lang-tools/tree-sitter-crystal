@@ -13108,6 +13108,15 @@
                   "value": "identifier"
                 },
                 {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_keyword_type_name"
+                  },
+                  "named": true,
+                  "value": "identifier"
+                },
+                {
                   "type": "SYMBOL",
                   "name": "instance_var"
                 },
@@ -15648,6 +15657,10 @@
     {
       "type": "SYMBOL",
       "name": "_type_field_colon"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_keyword_type_name"
     },
     {
       "type": "SYMBOL",

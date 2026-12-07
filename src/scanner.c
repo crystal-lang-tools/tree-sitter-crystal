@@ -73,6 +73,7 @@ enum Token {
     UNQUOTED_SYMBOL_CONTENT,
 
     TYPE_FIELD_COLON,
+    KEYWORD_TYPE_NAME,
 
     STRING_LITERAL_START,
     DELIMITED_STRING_CONTENTS,
@@ -1472,6 +1473,25 @@ static void advance_space(TSLexer *lexer) {
     }
 }
 
+// A keyword can name a type declaration in a macro call, as in `getter end : T`.
+// Keep the colon out of the identifier and leave ordinary keyword uses alone.
+static bool scan_keyword_type_name(TSLexer *lexer) {
+    if (lexer->lookahead != ' ' && lexer->lookahead != '\t') {
+        return false;
+    }
+    lexer->mark_end(lexer);
+    advance_space(lexer);
+    if (lexer->lookahead != ':') {
+        return false;
+    }
+    lex_advance(lexer);
+    if (!iswspace(lexer->lookahead)) {
+        return false;
+    }
+    lexer->result_symbol = KEYWORD_TYPE_NAME;
+    return true;
+}
+
 // Advance while the next character is a space, tab, or newline
 static void advance_space_and_newline(TSLexer *lexer) {
     while (lexer->lookahead == ' '
@@ -2844,42 +2864,64 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 return true;
             }
             break;
-        case 'e':
-            if (valid_symbols[REGULAR_ENSURE_KEYWORD] || valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
-                lex_advance(lexer);
-                if (lexer->lookahead != 'n') { return false; }
-                lex_advance(lexer);
-                if (lexer->lookahead != 's') { return false; }
-                lex_advance(lexer);
-                if (lexer->lookahead != 'u') { return false; }
-                lex_advance(lexer);
-                if (lexer->lookahead != 'r') { return false; }
-                lex_advance(lexer);
-                if (lexer->lookahead != 'e') { return false; }
-
-                lex_advance(lexer);
-                if (next_char_is_identifier(lexer)) {
-                    // This is some other identifier, not 'ensure'
-                    return false;
-                }
-
-                if (valid_symbols[MODIFIER_ENSURE_KEYWORD] && !valid_symbols[REGULAR_ENSURE_KEYWORD]) {
-                    lexer->result_symbol = MODIFIER_ENSURE_KEYWORD;
-                    return true;
-                } else if (valid_symbols[REGULAR_ENSURE_KEYWORD] && !valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
-                    lexer->result_symbol = REGULAR_ENSURE_KEYWORD;
-                    return true;
-                } else {
-                    // Both are valid
-                    assert(valid_symbols[MODIFIER_ENSURE_KEYWORD] && valid_symbols[REGULAR_ENSURE_KEYWORD]);
-
-                    // TODO: currently assuming that the modifier always takes
-                    // precedence here. Is that correct?
-                    lexer->result_symbol = MODIFIER_ENSURE_KEYWORD;
-                    return true;
-                }
+        case 'b':
+        case 't':
+            if (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY]) {
+                const char *keyword = lexer->lookahead == 'b' ? "begin" : "then";
+                return match_macro_keyword(lexer, keyword) && scan_keyword_type_name(lexer);
             }
             break;
+        case 'e':
+            {
+                bool type_name = valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY];
+                if (type_name || valid_symbols[REGULAR_ENSURE_KEYWORD] || valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
+                    lex_advance(lexer);
+                    if (lexer->lookahead == 'l' && type_name) {
+                        return match_macro_keyword(lexer, "lse") && scan_keyword_type_name(lexer);
+                    }
+                    if (lexer->lookahead != 'n') { return false; }
+                    lex_advance(lexer);
+                    if (lexer->lookahead == 'd' && type_name) {
+                        return match_macro_keyword(lexer, "d") && scan_keyword_type_name(lexer);
+                    }
+                    if (lexer->lookahead != 's') { return false; }
+                    lex_advance(lexer);
+                    if (lexer->lookahead != 'u') { return false; }
+                    lex_advance(lexer);
+                    if (lexer->lookahead != 'r') { return false; }
+                    lex_advance(lexer);
+                    if (lexer->lookahead != 'e') { return false; }
+
+                    lex_advance(lexer);
+                    if (next_char_is_identifier(lexer)) {
+                        // This is some other identifier, not 'ensure'
+                        return false;
+                    }
+                    if (type_name && scan_keyword_type_name(lexer)) {
+                        return true;
+                    }
+                    if (!valid_symbols[REGULAR_ENSURE_KEYWORD] && !valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
+                        return false;
+                    }
+
+                    if (valid_symbols[MODIFIER_ENSURE_KEYWORD] && !valid_symbols[REGULAR_ENSURE_KEYWORD]) {
+                        lexer->result_symbol = MODIFIER_ENSURE_KEYWORD;
+                        return true;
+                    } else if (valid_symbols[REGULAR_ENSURE_KEYWORD] && !valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
+                        lexer->result_symbol = REGULAR_ENSURE_KEYWORD;
+                        return true;
+                    } else {
+                        // Both are valid
+                        assert(valid_symbols[MODIFIER_ENSURE_KEYWORD] && valid_symbols[REGULAR_ENSURE_KEYWORD]);
+
+                        // TODO: currently assuming that the modifier always takes
+                        // precedence here. Is that correct?
+                        lexer->result_symbol = MODIFIER_ENSURE_KEYWORD;
+                        return true;
+                    }
+                }
+                break;
+            }
         case 'i':
             if (valid_symbols[REGULAR_IF_KEYWORD] || valid_symbols[MODIFIER_IF_KEYWORD]) {
                 lex_advance(lexer);
@@ -3079,6 +3121,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(START_OF_SYMBOL);
     LOG_SYMBOL(UNQUOTED_SYMBOL_CONTENT);
     LOG_SYMBOL(TYPE_FIELD_COLON);
+    LOG_SYMBOL(KEYWORD_TYPE_NAME);
     LOG_SYMBOL(STRING_LITERAL_START);
     LOG_SYMBOL(DELIMITED_STRING_CONTENTS);
     LOG_SYMBOL(STRING_LITERAL_END);

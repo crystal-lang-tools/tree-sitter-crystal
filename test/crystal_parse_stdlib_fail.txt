@@ -32,6 +32,7 @@ compiler/crystal/codegen/codegen.cr
 compiler/crystal/codegen/cond.cr
 compiler/crystal/codegen/const.cr
 compiler/crystal/codegen/context.cr
+compiler/crystal/codegen/crystal_llvm_builder.cr
 compiler/crystal/codegen/debug.cr
 compiler/crystal/codegen/dump_type_info.cr
 compiler/crystal/codegen/exception.cr
@@ -691,6 +692,7 @@ process/executable_path.cr
 raise.cr
 random.cr
 random/isaac.cr
+range.cr
 range/bsearch.cr
 reference.cr
 regex.cr
