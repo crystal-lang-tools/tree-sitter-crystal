@@ -9,7 +9,20 @@ class SExpVisitor < Crystal::Visitor
   @fields = [] of String?
   @pending_alias : String? = nil
 
-  def initialize
+  def initialize(source : String)
+    @source_lines = source.lines
+  end
+
+  def source_at(location : Location?)
+    return unless location
+
+    @source_lines[location.line_number - 1]?.try &.[location.column_number - 1..]?
+  end
+
+  def source_before(location : Location?)
+    return unless location
+
+    @source_lines[location.line_number - 1]?.try &.[...location.column_number - 1]
   end
 
   def output

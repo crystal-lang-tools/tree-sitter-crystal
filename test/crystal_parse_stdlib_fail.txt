@@ -309,7 +309,6 @@ errno.cr
 exception.cr
 exception/call_stack.cr
 exception/call_stack/elf.cr
-exception/call_stack/interpreter.cr
 exception/call_stack/libunwind.cr
 exception/call_stack/mach_o.cr
 exception/call_stack/stackwalk.cr

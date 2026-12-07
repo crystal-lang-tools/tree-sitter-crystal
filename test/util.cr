@@ -2,6 +2,19 @@ require "compiler/crystal/syntax"
 
 require "./s_exp_visitor"
 
+# Keep pseudo-constants as syntax nodes before the compiler expands them to
+# strings or numbers. Expansion can also fold away entire interpolations.
+class CrystalComparisonParser < Crystal::Parser
+  def parse_atomic_without_location
+    case @token.type
+    when .magic_file?, .magic_dir?, .magic_line?
+      node_and_next_token Crystal::MagicConstant.new(@token.type).at(@token.location)
+    else
+      super
+    end
+  end
+end
+
 # A tree-sitter corpus test file
 class CorpusFile
   getter file_path : String | Path
@@ -124,9 +137,9 @@ class CorpusTest
 
   def crystal_tree
     @crystal_tree ||= begin
-      node = Crystal::Parser.parse(@test_body)
+      node = CrystalComparisonParser.parse(@test_body)
 
-      visitor = SExpVisitor.new
+      visitor = SExpVisitor.new(@test_body)
       as_expressions(node).accept(visitor)
       visitor_output = visitor.output.strip
       TreeSitterParseCleaner.join_node(visitor_output, "macro_content")
