@@ -54,12 +54,6 @@
     "fingerprint": "95a294bd990f0a94df3c5193565c93d7491c757de3bb389bd7a282076b6788db"
   },
   {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/std/range_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "2840f2bf619e02dca3a7b6a005ca1cdcd1e2c716f49338a88e1a7a4aa29656a3"
-  },
-  {
     "repo": "luckyframework/lucky",
     "path": "spec/lucky/base_http_client_spec.cr",
     "kind": "tree_mismatch",
@@ -103,45 +97,9 @@
   },
   {
     "repo": "owasp-noir/noir",
-    "path": "src/analyzer/analyzers/swift/hummingbird.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "16a4e497d869071f6f02df79218e0cc9c108a9bf24a75479f964b3a36a5ccbed"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/analyzer/analyzers/swift/kitura.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "99f0705294cc4bbee3e92e4b6192d7d0d376598c33acde5addfc0b7761f6d842"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/analyzer/engines/swift_engine.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "09c30ec91c9d6bcc4dd23e6f417310633c8303ce6177fd78767ea3c306e46a0b"
-  },
-  {
-    "repo": "owasp-noir/noir",
     "path": "src/miniparsers/go_struct_fields.cr",
     "kind": "tree_mismatch",
     "fingerprint": "3fc57d2c1f943a9e3ea186051ffd42683bd21199e0f48290b65e858184e14ab6"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/tagger/framework_taggers/java/java_misc_auth.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "946c41bf427721db2e605c4c277243b915f34a4e90b8e298e027f36ecb3d0845"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/tagger/framework_taggers/java/spring_security.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "8268ebc6b58011a5b3ef52d36114287040098ebc6f0d224c12d4378a2d096b5c"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/tagger/framework_taggers/perl/perl_auth.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "737b49b2240a010ecaa8613170fbeacd32a2615513fe3da4a570735827088dff"
   },
   {
     "repo": "ffwff/lilith",
@@ -547,44 +505,14 @@
   },
   {
     "repo": "iyilang/iyi",
-    "path": "spec/std/json/serialization_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "fc2e6f8bc79f181fa7fefbe79711beb60fe64ffd131aef0cd3466ab7b0e22320"
-  },
-  {
-    "repo": "iyilang/iyi",
-    "path": "spec/std/named_tuple_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "63603ad3351abb53bc43424458fbf677a999e2e2fae67c5a47c5c31a40facee5"
-  },
-  {
-    "repo": "iyilang/iyi",
     "path": "spec/std/object_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "95a294bd990f0a94df3c5193565c93d7491c757de3bb389bd7a282076b6788db"
-  },
-  {
-    "repo": "iyilang/iyi",
-    "path": "spec/std/range_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "68e03135f892eab0a672d5f739934475bcebd3dc5c2511c54e2c9b5605fb6153"
-  },
-  {
-    "repo": "iyilang/iyi",
-    "path": "spec/std/yaml/serialization_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "855626dfeeceb8b9539649187847785babc86a800f0a5a9dae529a9442deb7db"
   },
   {
     "repo": "hugopl/tijolo",
     "path": "spec/lame_regex_crystal_code_model_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "5f4f88f930541ba62d42b7f415720d45915f14c247ea0c5fa93841c0f49e465d"
-  },
-  {
-    "repo": "crystal-community/msgpack-crystal",
-    "path": "spec/serialization_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "2840f310874e7254fd337dd8acaf700a5117f26188ee1dd8b7f3cbd30c15f80e"
   }
 ]

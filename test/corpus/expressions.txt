@@ -6153,3 +6153,44 @@ notify(message: parts.join "\n",)
         arguments: (argument_list
           (string
             (escape_sequence)))))))
+
+====================================
+Array expressions as range endpoints
+:language(crystal)
+====================================
+
+span = start...[limit, count].min
+distance = [1]..[2]
+value = (start..)[1]
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (range
+      begin: (identifier)
+      operator: (operator)
+      end: (call
+        receiver: (array
+          (identifier)
+          (identifier))
+        method: (identifier))))
+  (assign
+    lhs: (identifier)
+    rhs: (range
+      begin: (array
+        (integer))
+      operator: (operator)
+      end: (array
+        (integer))))
+  (assign
+    lhs: (identifier)
+    rhs: (index_call
+      receiver: (expressions
+        (range
+          begin: (identifier)
+          operator: (operator)))
+      method: (operator)
+      arguments: (argument_list
+        (integer)))))

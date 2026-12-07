@@ -2335,7 +2335,9 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 // first parameter of a method call, then it must be an index
                 // operator:
                 //   puts({42} [0])
-                if (state->has_leading_whitespace && valid_symbols[START_OF_PARENLESS_ARGS]) {
+                // Directly after a range operator, the bracket begins an array
+                // endpoint. Indexing an endless range requires parentheses.
+                if (valid_symbols[END_OF_RANGE] || (state->has_leading_whitespace && valid_symbols[START_OF_PARENLESS_ARGS])) {
                     return false;
                 } else {
                     lex_advance(lexer);
