@@ -60,18 +60,6 @@ end
 
 (expressions)
 
-============================================
-macro variables in escaped macro expressions
-:error
-============================================
-{% for n in [8, 16, 32, 64, 128] %}
-  \{% if Int{{n}} == LibGMP::SI %}
-  \{% end %}
-{% end %}
----
-
-(expressions)
-
 ===================================
 comments inside nested named tuples
 :error

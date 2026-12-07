@@ -165,6 +165,8 @@ struct MacroState {
     // be scanned in the macro text. (Also affects `while` and `until`, because
     // they used to be modifier keywords too.)
     bool non_modifier_keyword_can_begin;
+    // First byte of an escaped macro tag's closing delimiter, or zero.
+    char escaped_macro_close;
 
     // TODO: heredocs?
 };
@@ -300,6 +302,7 @@ typedef enum ScanResult ScanResult;
 static void reset_macro_state(State *state) {
     state->macro_state.in_comment = false;
     state->macro_state.non_modifier_keyword_can_begin = true;
+    state->macro_state.escaped_macro_close = '\0';
 }
 
 // Skip one character, which will not be included in the token emitted by the scanner.
@@ -835,6 +838,20 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
             RETURN_CONTENT;
         }
 
+        // An escaped tag is literal text except for real macro
+        // expressions embedded within it, such as \{% if Int{{n}} == Int64 %}.
+        if (state->macro_state.escaped_macro_close && lexer->lookahead != '{' && lexer->lookahead != '\\') {
+            bool possible_end = lexer->lookahead == state->macro_state.escaped_macro_close;
+            lex_advance(lexer);
+            if (possible_end && lexer->lookahead == '}') {
+                lex_advance(lexer);
+                state->macro_state.escaped_macro_close = '\0';
+            }
+            found_content = true;
+            lexer->mark_end(lexer);
+            continue;
+        }
+
         // keywords that decrease nesting:
         // end
 
@@ -866,6 +883,26 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
         // while
 
         switch (lexer->lookahead) {
+            case '\\':
+                lex_advance(lexer);
+                if (lexer->lookahead == '{') {
+                    lex_advance(lexer);
+                    if (lexer->lookahead == '%') {
+                        state->macro_state.escaped_macro_close = '%';
+                        lex_advance(lexer);
+                    } else if (lexer->lookahead == '{') {
+                        state->macro_state.escaped_macro_close = '}';
+                        lex_advance(lexer);
+                    }
+                } else if (lexer->lookahead == '%') {
+                    lex_advance(lexer);
+                }
+                found_content = true;
+                keyword_can_begin = false;
+                state->macro_state.non_modifier_keyword_can_begin = false;
+                lexer->mark_end(lexer);
+                continue;
+
             case '{':
                 lexer->mark_end(lexer);
 
@@ -3124,6 +3161,7 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
 
     buffer[offset++] = (char)state->macro_state.in_comment;
     buffer[offset++] = (char)state->macro_state.non_modifier_keyword_can_begin;
+    buffer[offset++] = state->macro_state.escaped_macro_close;
 
     // It's safe to cast the literal count into a char since it will always be
     // less than MAX_LITERAL_COUNT.
@@ -3199,6 +3237,7 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
 
     state->macro_state.in_comment = (bool)buffer[offset++];
     state->macro_state.non_modifier_keyword_can_begin = (bool)buffer[offset++];
+    state->macro_state.escaped_macro_close = buffer[offset++];
 
     // The literals array can be deserialized in one chunk.
     uint8_t literals_size = (uint8_t)buffer[offset++];

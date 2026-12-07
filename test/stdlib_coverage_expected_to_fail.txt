@@ -1,4 +1,3 @@
-big/big_int.cr
 compiler/crystal/codegen/crystal_llvm_builder.cr
 compiler/crystal/semantic/exception.cr
 compiler/crystal/semantic/filters.cr

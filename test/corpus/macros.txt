@@ -941,13 +941,8 @@ end
     name: (identifier)
     body: (expressions
       (macro_content)
-      (macro_if
-        cond: (true)
-        then: (expressions
-          (macro_content)
-          (macro_content
-            (literal_content))
-          (macro_content)))
+      (macro_content
+        (literal_content))
       (macro_content))))
 
 ==========================================
@@ -1252,4 +1247,50 @@ macro var in call args
       (macro_content)
       (macro_var
         name: (identifier))
+      (macro_content))))
+
+============================================
+macro variables in escaped macro expressions
+============================================
+{% for n in [8, 16, 32, 64, 128] %}
+  \{% if Int{{n}} == LibGMP::SI %}
+  \{% end %}
+{% end %}
+---
+
+(expressions
+  (macro_for
+    (identifier)
+    (array
+      (integer)
+      (integer)
+      (integer)
+      (integer)
+      (integer))
+    (expressions
+      (macro_content)
+      (macro_expression
+        (identifier))
+      (macro_content))))
+
+======================================================
+escaped macro expression containing a macro expression
+======================================================
+
+macro embed(filename)
+  \{{ run("ecr/process", {{filename}}) }}
+end
+
+---
+
+(expressions
+  (macro_def
+    (identifier)
+    (param_list
+      (param
+        (identifier)))
+    (expressions
+      (macro_content)
+      (macro_expression
+        (identifier))
       (macro_content))))

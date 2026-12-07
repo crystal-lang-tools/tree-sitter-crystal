@@ -6,6 +6,7 @@ benchmark/bm.cr
 benchmark/ips.cr
 big/big_decimal.cr
 big/big_float.cr
+big/big_int.cr
 big/big_rational.cr
 big/number.cr
 bit_array.cr
@@ -683,7 +684,6 @@ path.cr
 pointer.cr
 prelude.cr
 pretty_print.cr
-primitives.cr
 proc.cr
 process.cr
 process/capture.cr
