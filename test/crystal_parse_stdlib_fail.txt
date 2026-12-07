@@ -7,7 +7,6 @@ compiler/crystal/command/clear_cache.cr
 compiler/crystal/command/docs.cr
 compiler/crystal/command/env.cr
 compiler/crystal/command/format.cr
-compiler/crystal/command/repl.cr
 compiler/crystal/compiler.cr
 compiler/crystal/interpreter/compiler.cr
 compiler/crystal/interpreter/context.cr
@@ -54,7 +53,6 @@ json/serialization.cr
 kernel.cr
 llvm.cr
 llvm/lib_llvm_ext.cr
-log/format.cr
 macros.cr
 object/properties.cr
 openssl/bio.cr

@@ -71,6 +71,8 @@ class TreeSitterParseCleaner
   ]
 
   def self.clean(content)
+    content = collapse_chained_strings(content)
+
     STRIPPED_NODES.each do |node_name|
       content = strip_node(content, node_name)
     end
@@ -87,6 +89,16 @@ class TreeSitterParseCleaner
     end
 
     content
+  end
+
+  # A continued string is several concrete literals but one compiler node.
+  def self.collapse_chained_strings(content)
+    content.gsub(/^([ ]*)(\w+: )?\(chained_string((?:[^()]++|(?<node>\((?:[^()]++|(?&node))*\)))*)\)/m) do |_, match|
+      indent = match[1]
+      pieces = match[3].scan(/^(#{indent}  )\(string((?:[^()]++|(?<node>\((?:[^()]++|(?&node))*\)))*)\)/m)
+      children = pieces.join(&.[2].gsub(/\n  /, "\n"))
+      "#{indent}#{match[2]?}(string#{children})"
+    end
   end
 
   def self.strip_node(string, node_name)
