@@ -1263,6 +1263,7 @@ module.exports = grammar({
       const name = field('name', choice(
         $.identifier,
         alias($.identifier_method_call, $.identifier),
+        alias($.self, $.identifier),
         $.constant,
       ))
       const type = field('type', seq($._type_field_separator, $._bare_type))

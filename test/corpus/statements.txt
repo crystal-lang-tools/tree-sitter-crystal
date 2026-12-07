@@ -2138,3 +2138,35 @@ getter def : Def
       (type_declaration
         var: (identifier)
         type: (constant)))))
+
+======================================
+Foreign function parameters named self
+:language(crystal)
+======================================
+
+lib Bindings
+  fun release(self : Void*)
+  fun allocate(result : Void**)
+end
+
+---
+
+(expressions
+  (lib_def
+    name: (constant)
+    body: (expressions
+      (fun_def
+        name: (identifier)
+        params: (param_list
+          (fun_param
+            name: (identifier)
+            type: (pointer_type
+              (constant)))))
+      (fun_def
+        name: (identifier)
+        params: (param_list
+          (fun_param
+            name: (identifier)
+            type: (pointer_type
+              (pointer_type
+                (constant)))))))))
