@@ -136,6 +136,7 @@ module.exports = grammar({
 
     // signal to reset the macro state
     $._macro_start,
+    $._macro_whitespace_trim,
 
     // Special versions of the `{%` token that look ahead for the next keyword.
     // These are required so the grammar can distingush between `{% else %}` and
@@ -2084,12 +2085,14 @@ module.exports = grammar({
 
     macro_begin: $ => seq(
       $._macro_begin_keyword,
+      optional($._macro_whitespace_trim),
       field('body', alias(repeat($._macro_content), $.expressions)),
       $._macro_end_keyword,
     ),
 
     macro_if: $ => seq(
       $._macro_if_cond,
+      optional($._macro_whitespace_trim),
       field('then', alias(repeat($._macro_content), $.expressions)),
       optional(
         field('else', choice($.macro_elsif, $.macro_else)),
@@ -2099,6 +2102,7 @@ module.exports = grammar({
 
     macro_elsif: $ => seq(
       $._macro_elsif_cond,
+      optional($._macro_whitespace_trim),
       field('then', alias(repeat($._macro_content), $.expressions)),
       optional(
         field('else', choice($.macro_elsif, $.macro_else)),
@@ -2107,11 +2111,13 @@ module.exports = grammar({
 
     macro_else: $ => seq(
       $._macro_else_keyword,
+      optional($._macro_whitespace_trim),
       field('body', alias(repeat($._macro_content), $.expressions)),
     ),
 
     macro_unless: $ => seq(
       $._macro_unless_cond,
+      optional($._macro_whitespace_trim),
       field('then', alias(repeat($._macro_content), $.expressions)),
       optional(field('else', $.macro_else)),
       $._macro_end_keyword,
@@ -2119,25 +2125,27 @@ module.exports = grammar({
 
     macro_for: $ => seq(
       $._macro_for_expr,
+      optional($._macro_whitespace_trim),
       field('body', alias(repeat($._macro_content), $.expressions)),
       $._macro_end_keyword,
     ),
 
     macro_verbatim: $ => seq(
       $._macro_verbatim_keyword,
+      optional($._macro_whitespace_trim),
       field('body', alias(repeat($._macro_content), $.expressions)),
       $._macro_end_keyword,
     ),
 
     _macro_def_content: $ => choice(
-      $._macro_node,
+      seq($._macro_node, optional($._macro_whitespace_trim)),
       $.macro_var,
       $._macro_def_literal_content,
       $._terminator,
     ),
 
     _macro_content: $ => choice(
-      $._macro_node,
+      seq($._macro_node, optional($._macro_whitespace_trim)),
       $.macro_var,
       $._macro_literal_content,
       $._terminator,

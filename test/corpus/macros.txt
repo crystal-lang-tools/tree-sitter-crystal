@@ -1294,3 +1294,51 @@ end
       (macro_expression
         (identifier))
       (macro_content))))
+
+===========================================================
+macro tags in comments and strings with whitespace trimming
+:language(crystal)
+===========================================================
+
+macro report(name, values)
+  # A comment can expand "{{name}}" while %name stays as text.
+  puts "{{name}}: #{{{values.size}}}"
+  {% for value in values %}\
+    {% if value %}{{value}}{% end %}\
+  {% end %}\
+end
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier))
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_expression
+        (identifier))
+      (macro_content)
+      (macro_content
+        (macro_expression
+          (identifier))
+        (literal_content)
+        (interpolation
+          (macro_expression
+            (call
+              receiver: (identifier)
+              method: (identifier)))))
+      (macro_content)
+      (macro_for
+        var: (identifier)
+        cond: (identifier)
+        body: (expressions
+          (macro_if
+            cond: (identifier)
+            then: (expressions
+              (macro_expression
+                (identifier)))))))))

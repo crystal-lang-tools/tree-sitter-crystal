@@ -101,6 +101,7 @@ enum Token {
     REGEX_MODIFIER,
 
     MACRO_START,
+    MACRO_WHITESPACE_TRIM,
     MACRO_DELIMITER_END,
     MACRO_DELIMITER_ELSE,
     MACRO_DELIMITER_ELSIF,
@@ -908,6 +909,17 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
         switch (lexer->lookahead) {
             case '\\':
                 lex_advance(lexer);
+                if (!found_content && valid_symbols[MACRO_WHITESPACE_TRIM] && iswspace(lexer->lookahead)) {
+                    do {
+                        if (lexer->lookahead == '\n') {
+                            state->macro_state.in_comment = false;
+                        }
+                        lex_advance(lexer);
+                    } while (iswspace(lexer->lookahead));
+                    lexer->mark_end(lexer);
+                    lexer->result_symbol = MACRO_WHITESPACE_TRIM;
+                    return SR_STOP;
+                }
                 if (lexer->lookahead == '{') {
                     lex_advance(lexer);
                     if (lexer->lookahead == '%') {
@@ -3166,6 +3178,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(HEREDOC_END);
     LOG_SYMBOL(REGEX_MODIFIER);
     LOG_SYMBOL(MACRO_START);
+    LOG_SYMBOL(MACRO_WHITESPACE_TRIM);
     LOG_SYMBOL(MACRO_DELIMITER_END);
     LOG_SYMBOL(MACRO_DELIMITER_ELSE);
     LOG_SYMBOL(MACRO_DELIMITER_ELSIF);
