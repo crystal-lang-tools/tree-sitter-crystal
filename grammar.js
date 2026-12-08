@@ -1412,6 +1412,7 @@ module.exports = grammar({
       ))
       const name = field('name', choice(
         $.identifier,
+        alias($.self, $.identifier),
         alias($.identifier_method_call, $.identifier),
         alias($.identifier_assign, $.identifier),
         alias($._operator_token, $.operator),
@@ -2231,7 +2232,9 @@ module.exports = grammar({
       const brace_block = field('block', alias($.brace_block, $.block))
       const do_end_block = field('block', alias($.do_end_block, $.block))
       const method_argument = field('arguments', alias($.method_argument_list, $.argument_list))
-      const const_assignment = field('arguments', alias($.const_assignment_argument_list, $.argument_list))
+      const const_assignment = field('arguments',
+        alias($.const_assignment_argument_list, $.argument_list),
+      )
 
       return choice(
         prec('no_block_call', seq(receiver_call, optional(argument_list))),

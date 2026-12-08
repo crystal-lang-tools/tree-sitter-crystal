@@ -2247,3 +2247,43 @@ end
             (instance_var)
             (operator)
             (class_var)))))))
+
+==================
+Methods named self
+:language(crystal)
+==================
+
+class Example
+  def self(value)
+    value
+  end
+
+  def self.build(value)
+    new(value)
+  end
+end
+
+---
+
+(expressions
+  (class_def
+    name: (constant)
+    body: (expressions
+      (method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (identifier)))
+        body: (expressions
+          (identifier)))
+      (method_def
+        class: (self)
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (identifier)))
+        body: (expressions
+          (call
+            method: (identifier)
+            arguments: (argument_list
+              (identifier))))))))
