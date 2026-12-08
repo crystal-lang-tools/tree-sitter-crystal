@@ -361,12 +361,6 @@
   },
   {
     "repo": "hahwul/gori",
-    "path": "spec/fuzz/presets_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "0fede1890b431ccfab1c4ea33966ea52aef258d20ee3fb923c99dfa92ee1ec52"
-  },
-  {
-    "repo": "hahwul/gori",
     "path": "spec/fuzz/request_macro_ws_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "78ad7897f8ad6116f6802c3653bccce04d8a1612877213d4ca80f5dab540c1f3"
@@ -406,18 +400,6 @@
     "path": "spec/tui/highlight_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "d0b70a070fa22d391c26f573a65d7d58e203b727dce013c261651b46bdc67de9"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/tui/link_freezes_by_default_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "730ca8629d9ac4acc261b0c4a2b75be18a4d5dbe2b243de5aac3a275961b2467"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/tui/wrap_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "bb21f2a393add838e383c0b1ab65c679cc5131c71f354b715a9f611eaf8edbdb"
   },
   {
     "repo": "hahwul/gori",

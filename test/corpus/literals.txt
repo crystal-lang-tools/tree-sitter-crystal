@@ -2796,3 +2796,29 @@ nested = "#{"#{word}"}"
         (string
           (interpolation
             (identifier)))))))
+
+============================================
+Literal string interpolation within heredocs
+:language(crystal)
+============================================
+
+code = <<-TEXT
+  before #{""} and #{"literal"} after
+  TEXT
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (heredoc_start))
+  (heredoc_body
+    (literal_content)
+    (interpolation
+      (string))
+    (literal_content)
+    (interpolation
+      (string
+        (literal_content)))
+    (literal_content)
+    (heredoc_end)))

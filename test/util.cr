@@ -206,7 +206,11 @@ class CorpusTest
       visitor = SExpVisitor.new(@test_body)
       as_expressions(node).accept(visitor)
       visitor_output = visitor.output.strip
-      TreeSitterParseCleaner.join_node(visitor_output, "macro_content")
+      visitor_output = TreeSitterParseCleaner.collapse_static_interpolations(visitor_output)
+      TreeSitterParseCleaner::JOINED_NODES.each do |node_name|
+        visitor_output = TreeSitterParseCleaner.join_node(visitor_output, node_name)
+      end
+      visitor_output
     end
   end
 
