@@ -511,6 +511,34 @@ static bool scan_whitespace(State *state, TSLexer *lexer, const bool *valid_symb
     }
 }
 
+// Plain quoted strings only need to mark the end at a token boundary.
+static ScanResult scan_quoted_string_contents(TSLexer *lexer) {
+    bool found_content = false;
+
+    for (;;) {
+        int32_t next = lexer->lookahead;
+        if (next == '"' || next == '\\' || (next == 0 && lexer->eof(lexer))) {
+            if (found_content) {
+                lexer->mark_end(lexer);
+                return SR_STOP;
+            }
+            return next == 0 ? SR_STOP_NO_CONTENT : SR_CONTINUE;
+        }
+
+        if (next == '#') {
+            // Keep the interpolation opener out of the literal content.
+            lexer->mark_end(lexer);
+            lex_advance(lexer);
+            if (lexer->lookahead == '{') {
+                return found_content ? SR_STOP : SR_STOP_NO_CONTENT;
+            }
+        } else {
+            lex_advance(lexer);
+        }
+        found_content = true;
+    }
+}
+
 // Returns true if a string content token is found
 static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool *valid_symbols) {
     bool found_content = false;
@@ -519,6 +547,11 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
 
     // This may be overridden later.
     lexer->result_symbol = macro_string ? MACRO_STRING_CONTENTS : DELIMITED_STRING_CONTENTS;
+
+    const PercentLiteral *literal = ACTIVE_LITERAL(state);
+    if (!macro_string && !valid_symbols[ERROR_RECOVERY] && !valid_symbols[DELIMITED_ARRAY_ELEMENT_END] && literal->type == STRING && literal->closing_char == '"') {
+        return scan_quoted_string_contents(lexer);
+    }
 
     for (;;) {
         if (lexer->eof(lexer)) {
