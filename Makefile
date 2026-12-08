@@ -108,6 +108,13 @@ test: test/stdlib_coverage test/crystal_parse_corpus test/crystal_parse_stdlib t
 test_helix_queries:
 	crystal run test/helix/run.cr -- $(TS)
 
+.PHONY: test_external
+ifeq ($(origin TS),file)
+test_external: TS := $(or $(wildcard node_modules/tree-sitter-cli/tree-sitter),$(TS))
+endif
+test_external:
+	crystal run test/external/run.cr -- --tree-sitter "$(TS)" $(EXTERNAL_ARGS)
+
 .PHONY: stdlib_coverage
 stdlib_coverage: test/stdlib_coverage
 	test/stdlib_coverage
