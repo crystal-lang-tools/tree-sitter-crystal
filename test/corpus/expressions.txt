@@ -6675,3 +6675,48 @@ end
         then: (identifier)
         cond: (identifier)))
     ensure: (identifier)))
+
+===================================================
+Ambiguous bare names before signed numeric literals
+:language(crystal)
+===================================================
+
+def count(value)
+  value = value -1
+  value = value +2.5
+  value = value - 3
+  notify -1
+end
+
+---
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (assign
+        lhs: (identifier)
+        rhs: (call
+          method: (identifier)
+          arguments: (argument_list
+            (integer))))
+      (assign
+        lhs: (identifier)
+        rhs: (call
+          method: (identifier)
+          arguments: (argument_list
+            (float))))
+      (assign
+        lhs: (identifier)
+        rhs: (call
+          receiver: (identifier)
+          method: (operator)
+          arguments: (argument_list
+            (integer))))
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (integer))))))

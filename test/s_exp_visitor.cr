@@ -1548,6 +1548,19 @@ class SExpVisitor < Crystal::Visitor
       return false
     end
 
+    # Crystal uses local-variable scope to read value -1 as subtraction.
+    # Tree-sitter can only see a parenless name followed by a signed literal.
+    if node.obj.is_a?(Var) && node.name.in?("+", "-") && node.args.size == 1 &&
+       (argument = node.args.first).is_a?(NumberLiteral) &&
+       source_before(node.name_location).try(&.matches?(/[ \t]\z/)) &&
+       source_at(node.name_location).try(&.matches?(/\A[+-][0-9]/))
+      in_node("call") do
+        field("method") { print_node("identifier") }
+        field("arguments") { in_node("argument_list") { argument.accept(self) } }
+      end
+      return false
+    end
+
     if node.name == "`"
       # this is a `command` literal
       in_node("command") do

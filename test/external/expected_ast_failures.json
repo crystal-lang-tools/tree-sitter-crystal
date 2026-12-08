@@ -72,12 +72,6 @@
     "fingerprint": "d4ca6c091644d0a61bec7b7734399920ad81073abd6cd41ccf3bc85e5326a436"
   },
   {
-    "repo": "savi-lang/savi",
-    "path": "src/savi/compiler/code_gen/ponyrt.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "b92654ac07cef874b69bf0a14274fcbbaad7c06a546af73333a1ab18cfbbc7be"
-  },
-  {
     "repo": "hahwul/gori",
     "path": "spec/tui/highlight_spec.cr",
     "kind": "tree_mismatch",
