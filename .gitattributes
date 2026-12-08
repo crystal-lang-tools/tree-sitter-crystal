@@ -34,3 +34,6 @@ go.sum linguist-generated
 bindings/swift/** linguist-generated
 Package.swift linguist-generated
 Package.resolved linguist-generated
+
+# Generated external audit baselines
+test/external/expected*_failures.json linguist-generated
