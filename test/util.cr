@@ -82,6 +82,9 @@ class TreeSitterParseCleaner
 
     content = collapse_static_interpolations(content)
 
+    # A bare name ending in ! or ? can be a method or a local variable.
+    content = content.gsub(/\(call\n[ ]+method: \(identifier\)\)/, "(identifier)")
+
     JOINED_NODES.each do |node_name|
       content = join_node(content, node_name)
     end

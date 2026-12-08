@@ -6355,3 +6355,44 @@ shard = ready ? nil : String
       cond: (identifier)
       then: (nil)
       else: (constant))))
+
+=================================================================
+Bare method and variable names ending in question marks and bangs
+:language(crystal)
+=================================================================
+
+def prepare(ready?, execute!)
+  if ready?
+    execute!
+  end
+  success?
+  success?()
+  checked(value)
+end
+
+---
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier))
+      (param
+        name: (identifier)))
+    body: (expressions
+      (if
+        cond: (call
+          method: (identifier))
+        then: (then
+          (call
+            method: (identifier))))
+      (call
+        method: (identifier))
+      (call
+        method: (identifier)
+        arguments: (argument_list))
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (identifier))))))

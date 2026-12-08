@@ -1516,11 +1516,11 @@ class SExpVisitor < Crystal::Visitor
   def visit(node : Call)
     named_args = node.named_args
 
-    ident_match = /[0-9A-Za-z_\x{00a0}-\x{10ffff}]/
+    ident_match = /[0-9A-Za-z_\x{00a0}-\x{10ffff}][?!]?\z/
 
     is_plain_identifier_call = !node.has_parentheses? &&
                                !node.global? &&
-                               node.name.ends_with?(ident_match) &&
+                               node.name.matches?(ident_match) &&
                                node.obj.nil? &&
                                node.args.empty? &&
                                node.block_arg.nil? &&
