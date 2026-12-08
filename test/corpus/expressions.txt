@@ -6551,3 +6551,24 @@ end
     (when
       cond: (implicit_object_call
         method: (operator)))))
+
+===========================================
+Bare nil predicate calls in AST comparisons
+:language(crystal)
+===========================================
+
+def fallback
+  nil?
+  nil?()
+end
+
+---
+
+(expressions
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (call
+        method: (identifier))
+      (call
+        method: (identifier)))))

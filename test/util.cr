@@ -82,14 +82,18 @@ class TreeSitterParseCleaner
 
     content = collapse_static_interpolations(content)
 
-    # A bare name ending in ! or ? can be a method or a local variable.
-    content = content.gsub(/\(call\n[ ]+method: \(identifier\)\)/, "(identifier)")
+    content = normalize_bare_calls(content)
 
     JOINED_NODES.each do |node_name|
       content = join_node(content, node_name)
     end
 
     content
+  end
+
+  # A bare name ending in ! or ? can be a method or a local variable.
+  def self.normalize_bare_calls(content)
+    content.gsub(/\(call\n[ ]+method: \(identifier\)\)/, "(identifier)")
   end
 
   # Crystal folds interpolation of a literal string into its surrounding text.
@@ -210,6 +214,7 @@ class CorpusTest
       as_expressions(node).accept(visitor)
       visitor_output = visitor.output.strip
       visitor_output = TreeSitterParseCleaner.collapse_static_interpolations(visitor_output)
+      visitor_output = TreeSitterParseCleaner.normalize_bare_calls(visitor_output)
       TreeSitterParseCleaner::JOINED_NODES.each do |node_name|
         visitor_output = TreeSitterParseCleaner.join_node(visitor_output, node_name)
       end
