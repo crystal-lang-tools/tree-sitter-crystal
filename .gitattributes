@@ -2,7 +2,7 @@
 
 # Generated source files
 src/*.json linguist-generated
-src/parser.c linguist-generated
+src/parser.c linguist-generated -diff
 src/tree_sitter/* linguist-generated
 
 # C bindings

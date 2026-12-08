@@ -365,7 +365,7 @@ class SExpVisitor < Crystal::Visitor
       field("text") { print_string(node.text) }
       asm_operands("outputs", node.outputs)
       asm_operands("inputs", node.inputs)
-      if clobbers = node.clobbers
+      if (clobbers = node.clobbers)
         field("clobbers") do
           in_node("asm_clobbers") { clobbers.each { |name| print_string(name) } }
         end

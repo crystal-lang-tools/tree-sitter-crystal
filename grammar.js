@@ -2713,7 +2713,15 @@ module.exports = grammar({
     },
 
     argument_list_with_parens: $ => {
-      const args = choice($._expression, alias($._constant_assignment_argument, $.const_assign), $.underscore, $.splat, $.double_splat, $.named_expr, $.out)
+      const args = choice(
+        $._expression,
+        alias($._constant_assignment_argument, $.const_assign),
+        $.underscore,
+        $.splat,
+        $.double_splat,
+        $.named_expr,
+        $.out,
+      )
 
       return prec.right(seq(
         token.immediate('('),
@@ -2727,7 +2735,15 @@ module.exports = grammar({
     },
 
     argument_list_with_parens_and_block: $ => {
-      const args = choice($._expression, alias($._constant_assignment_argument, $.const_assign), $.underscore, $.splat, $.double_splat, $.named_expr, $.out)
+      const args = choice(
+        $._expression,
+        alias($._constant_assignment_argument, $.const_assign),
+        $.underscore,
+        $.splat,
+        $.double_splat,
+        $.named_expr,
+        $.out,
+      )
 
       return prec.right(seq(
         token.immediate('('),
