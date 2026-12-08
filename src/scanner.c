@@ -998,20 +998,13 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
             continue;
         }
 
-        // Macro tags are expanded even in comments, while percent variables
-        // and literal delimiters inside comments remain plain text.
-        if (state->macro_state.in_comment && lexer->lookahead != '\n' && lexer->lookahead != '{'
-            && lexer->lookahead != '\\') {
-            lex_advance(lexer);
-            lexer->mark_end(lexer);
-            found_content = true;
-            continue;
-        }
-
         // An escaped tag is literal text except for real macro
         // expressions embedded within it, such as \{% if Int{{n}} == Int64 %}.
         if (state->macro_state.escaped_macro_close && lexer->lookahead != '{' && lexer->lookahead != '\\') {
             bool possible_end = lexer->lookahead == state->macro_state.escaped_macro_close;
+            if (lexer->lookahead == '\n') {
+                state->macro_state.in_comment = false;
+            }
             lex_advance(lexer);
             if (possible_end && lexer->lookahead == '}') {
                 lex_advance(lexer);
@@ -1019,6 +1012,16 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
             }
             found_content = true;
             lexer->mark_end(lexer);
+            continue;
+        }
+
+        // Macro tags are expanded even in comments, while percent variables
+        // and literal delimiters inside comments remain plain text.
+        if (state->macro_state.in_comment && lexer->lookahead != '\n' && lexer->lookahead != '{'
+            && lexer->lookahead != '\\') {
+            lex_advance(lexer);
+            lexer->mark_end(lexer);
+            found_content = true;
             continue;
         }
 

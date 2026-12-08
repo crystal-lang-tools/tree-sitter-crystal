@@ -13,19 +13,6 @@
     ]
   },
   {
-    "repo": "ziprandom/graphql-crystal",
-    "path": "src/graphql-crystal/types/object_type.cr",
-    "kind": "ERROR",
-    "start": [
-      20,
-      0
-    ],
-    "stop": [
-      180,
-      0
-    ]
-  },
-  {
     "repo": "crystallabs/bindgen",
     "path": "src/bindgen/crystal/argument.cr",
     "kind": "ERROR",

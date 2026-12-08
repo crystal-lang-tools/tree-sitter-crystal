@@ -1574,3 +1574,28 @@ end
     name: (identifier)
     body: (expressions
       (macro_content))))
+
+==============================
+Escaped macro tags in comments
+:language(crystal)
+==============================
+
+macro generated
+  # \{{deferred}}
+  def visit
+    nil
+  end
+end
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier)
+    (comment)
+    body: (expressions
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content))))
