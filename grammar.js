@@ -181,6 +181,13 @@ module.exports = grammar({
 
   word: $ => $.identifier,
 
+  inline: $ => [
+    $._statement,
+    $._terminator,
+    $._string_literal_content,
+    $._type_field_separator,
+  ],
+
   precedences: $ => [
     // Operator precedence, as defined by
     // https://crystal-lang.org/reference/1.4/syntax_and_semantics/operators.html#operator-precedence
