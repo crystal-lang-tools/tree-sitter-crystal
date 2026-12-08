@@ -6720,3 +6720,53 @@ end
         method: (identifier)
         arguments: (argument_list
           (integer))))))
+
+============================================
+Implicit exception handlers in proc literals
+:language(crystal)
+============================================
+
+outcome = ->(block : -> String) do
+  block.call
+rescue problem
+  fallback(problem)
+ensure
+  cleanup
+end
+plain = -> do
+  (1)
+end
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (proc
+      params: (param_list
+        (param
+          name: (identifier)
+          type: (proc_type
+            return: (constant))))
+      block: (block
+        body: (expressions
+          (call
+            receiver: (identifier)
+            method: (identifier)))
+        rescue: (rescue
+          variable: (identifier)
+          body: (expressions
+            (call
+              method: (identifier)
+              arguments: (argument_list
+                (identifier)))))
+        ensure: (ensure
+          body: (expressions
+            (identifier))))))
+  (assign
+    lhs: (identifier)
+    rhs: (proc
+      block: (block
+        body: (expressions
+          (expressions
+            (integer)))))))

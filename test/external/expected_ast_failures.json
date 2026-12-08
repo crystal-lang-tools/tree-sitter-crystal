@@ -12,12 +12,6 @@
     "fingerprint": "76a528d71dd54c381c6bc398d44b2a316e049b32b96f869f7f4af25627024e80"
   },
   {
-    "repo": "owasp-noir/noir",
-    "path": "spec/unit_test/utils/path_scope_expand_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "2c9b5748692d33dc99bc78f03409231b24400d5b5f36dcc2f1b74fdc001f258d"
-  },
-  {
     "repo": "crystal-ameba/ameba",
     "path": "src/ameba/rule/lint/typos.cr",
     "kind": "tree_mismatch",

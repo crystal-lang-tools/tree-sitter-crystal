@@ -757,22 +757,7 @@ class SExpVisitor < Crystal::Visitor
       end
 
       field "block" do
-        body = node.def.body
-
-        case body
-        when Nop
-          # keep it
-        when Expressions
-          # keep it
-        else
-          body = Expressions.new([body])
-        end
-
-        in_node("block") do
-          field "body" do
-            body.accept self
-          end
-        end
+        in_node("block") { body_field(node.def.body) }
       end
     end
 
