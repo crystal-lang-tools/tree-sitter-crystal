@@ -7,42 +7,6 @@
   },
   {
     "repo": "crystal-lang/crystal",
-    "path": "spec/compiler/interpreter/bugs_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "cbd44ea82692b4b92c6d5891bc5578e5e277023cb59c8fb20df55713dd83a913"
-  },
-  {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/compiler/interpreter/casts_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "987f7edc89bc95f2ccd5bbdfb031c73ddd2d85907f6f4b0342738bd101692492"
-  },
-  {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/compiler/interpreter/exceptions_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "4743da8be1c40b864d6d36c3df8f226111130b461c194f13bac3d11aa5e1c443"
-  },
-  {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/compiler/interpreter/tuple_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "d3d5621c10555712bd11b7b3f1769e7ad369d40126a4a8474dcfa1156cf78775"
-  },
-  {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/compiler/interpreter/typeof_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "2acdb05e9f8d4a93714c22b062fb7e349b19e3e11fae0638ca6f40c64eb57290"
-  },
-  {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/compiler/interpreter/types_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "d0e1c6927eeade44af02d6e971ed8dc7b1b6b82f4e8b175c2d465fc95fa99d1e"
-  },
-  {
-    "repo": "crystal-lang/crystal",
     "path": "spec/std/object_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "95a294bd990f0a94df3c5193565c93d7491c757de3bb389bd7a282076b6788db"
@@ -169,12 +133,6 @@
   },
   {
     "repo": "toddsundsted/ktistec",
-    "path": "src/models/activity_pub/object.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "e7c59abf9ddb009271f2499c7b9017ea26043a2437aa7fca2fd2ed6641b88227"
-  },
-  {
-    "repo": "toddsundsted/ktistec",
     "path": "src/services/thread_analysis_service.cr",
     "kind": "tree_mismatch",
     "fingerprint": "e6ceddc2b3edf5e128080047ea2b0e2220b662ba263d07019a7e9190de4c4f98"
@@ -250,12 +208,6 @@
     "path": "src/components/orm/spec/entity_repository_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "6d2b7816390df843770ca06a85760181842017b68a009727479bd2f929fdeffa"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/spec/src/methods.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "31818778e778705425861d349b6235993709b2a2c9f815d0f282ee414f5b5a23"
   },
   {
     "repo": "athena-framework/athena",

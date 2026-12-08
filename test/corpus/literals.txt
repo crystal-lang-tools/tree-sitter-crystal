@@ -2822,3 +2822,36 @@ code = <<-TEXT
         (literal_content)))
     (literal_content)
     (heredoc_end)))
+
+========================================================
+Extra indentation before the first heredoc interpolation
+:language(crystal)
+========================================================
+
+text = <<-TEXT
+    #{name}
+  TEXT
+text = <<-TEXT
+    first #{name}
+  TEXT
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (heredoc_start))
+  (heredoc_body
+    (interpolation
+      (identifier))
+    (literal_content)
+    (heredoc_end))
+  (assign
+    lhs: (identifier)
+    rhs: (heredoc_start))
+  (heredoc_body
+    (literal_content)
+    (interpolation
+      (identifier))
+    (literal_content)
+    (heredoc_end)))

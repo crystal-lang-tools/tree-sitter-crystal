@@ -406,8 +406,9 @@ class SExpVisitor < Crystal::Visitor
         literal.call(piece1) && literal.call(piece2)
       end
 
-      chunked_expressions.each do |pieces|
+      chunked_expressions.each_with_index do |pieces, index|
         if literal.call(pieces.first)
+          next if heredoc && index == 0 && pieces.all?(&.as(StringLiteral).value.matches?(/\A[ \t]*\z/))
           if (!heredoc && node.expressions.size > 1) || !pieces.all?(&.as(StringLiteral).value.empty?)
             print_node("literal_content")
           end
