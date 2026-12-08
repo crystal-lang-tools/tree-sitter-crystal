@@ -6641,3 +6641,37 @@ items.update &.["key"] = value
                 (string
                   (literal_content)))))
           rhs: (identifier))))))
+
+===========================================================
+Explicit parenthesized statements in branches and modifiers
+:language(crystal)
+===========================================================
+
+if ready
+  (run unless canceled)
+end
+(run unless canceled) rescue report
+(run if ready) ensure cleanup
+
+---
+
+(expressions
+  (if
+    cond: (identifier)
+    then: (then
+      (expressions
+        (modifier_unless
+          then: (identifier)
+          cond: (identifier)))))
+  (modifier_rescue
+    (expressions
+      (modifier_unless
+        then: (identifier)
+        cond: (identifier)))
+    rescue: (identifier))
+  (modifier_ensure
+    (expressions
+      (modifier_if
+        then: (identifier)
+        cond: (identifier)))
+    ensure: (identifier)))

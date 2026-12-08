@@ -168,7 +168,7 @@ class SExpVisitor < Crystal::Visitor
 
   def handle_exception_suffix(node : ExceptionHandler)
     handle_exception_suffix(node) do |body|
-      if body.is_a?(Expressions)
+      if body.is_a?(Expressions) && body.keyword.none?
         body.expressions.each &.accept(self)
       else
         body.accept(self)
@@ -191,7 +191,7 @@ class SExpVisitor < Crystal::Visitor
         yield node.body
 
         field "ensure" do
-          if ensure_.is_a?(Expressions)
+          if ensure_.is_a?(Expressions) && ensure_.keyword.none?
             ensure_.expressions.each &.accept(self)
           else
             ensure_.accept(self)
@@ -1132,7 +1132,7 @@ class SExpVisitor < Crystal::Visitor
         then_ = node.then
         if !is_ternary && !(then_).is_a?(Nop)
           in_node("then") do
-            if then_ && then_.is_a?(Expressions)
+            if then_.is_a?(Expressions) && then_.keyword.none?
               then_.expressions.each &.accept(self)
             else
               then_.accept self
