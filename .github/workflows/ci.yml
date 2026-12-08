@@ -22,8 +22,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          # Compiler comparison fixtures and stdlib baselines use Crystal 1.17.
-          crystal: "1.17.1"
+          crystal: "1.22.3"
 
       - name: Run tree-sitter tests
         run: tree-sitter test
