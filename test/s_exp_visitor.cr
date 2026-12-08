@@ -716,8 +716,13 @@ class SExpVisitor < Crystal::Visitor
       end
 
       field "name" do
+        source = source_at(node.location)
         if shorthand
           shorthand.accept(self)
+        elsif source && source.starts_with?("@@")
+          print_node("class_var")
+        elsif source && source.starts_with?('@')
+          print_node("instance_var")
         elsif !node.name.empty?
           print_node("identifier")
         end

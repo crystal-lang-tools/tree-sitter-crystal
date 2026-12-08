@@ -72,18 +72,6 @@
     "fingerprint": "3c5e415c1d8b2fd6856614fb3ecad722d7757ba1ac323404d90c2391b10a0a39"
   },
   {
-    "repo": "athena-framework/athena",
-    "path": "src/components/console/src/formatter/interface.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "5559ae58ab77aaeaffc023794fcd39806595d6028bd0918314a75875952dd89f"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/console/src/input/streamable.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "fa7db2e40531cd11d7a2fcf1567c7d975702c843a4ed52aa3173c1000068ff70"
-  },
-  {
     "repo": "lfn-cnti/testsuite",
     "path": "src/tasks/utils/cnf_manager/points.cr",
     "kind": "tree_mismatch",

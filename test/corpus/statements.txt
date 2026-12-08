@@ -2287,3 +2287,32 @@ end
             method: (identifier)
             arguments: (argument_list
               (identifier))))))))
+
+========================================
+Shorthand parameters in abstract methods
+:language(crystal)
+========================================
+
+abstract class Example
+  abstract def send(@stream : String)
+  abstract def track(@@enabled : Bool)
+end
+
+---
+
+(expressions
+  (class_def
+    name: (constant)
+    body: (expressions
+      (abstract_method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (instance_var)
+            type: (constant))))
+      (abstract_method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (class_var)
+            type: (constant)))))))
