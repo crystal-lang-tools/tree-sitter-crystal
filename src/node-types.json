@@ -694,6 +694,10 @@
           "named": true
         },
         {
+          "type": "const_assign",
+          "named": true
+        },
+        {
           "type": "constant",
           "named": true
         },

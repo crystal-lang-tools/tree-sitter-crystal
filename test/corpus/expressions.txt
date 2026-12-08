@@ -6297,3 +6297,33 @@ end : Fallback
           body: (expressions
             (identifier))))
       else: (constant))))
+
+======================================
+Constant assignments in call arguments
+:language(crystal)
+======================================
+
+registry.alias Gauge = Container[:kind]
+register(Option = 1)
+
+---
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (const_assign
+        lhs: (constant)
+        rhs: (index_call
+          receiver: (constant)
+          method: (operator)
+          arguments: (argument_list
+            (symbol
+              (literal_content)))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (const_assign
+        lhs: (constant)
+        rhs: (integer)))))

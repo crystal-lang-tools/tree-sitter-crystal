@@ -9842,6 +9842,67 @@
         },
         {
           "type": "PREC",
+          "value": "no_block_call",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_dot_call"
+                      },
+                      {
+                        "type": "FIELD",
+                        "name": "method",
+                        "content": {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "identifier_method_call"
+                          },
+                          "named": true,
+                          "value": "identifier"
+                        }
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_global_method"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "method",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "FIELD",
+                "name": "arguments",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "const_assignment_argument_list"
+                  },
+                  "named": true,
+                  "value": "argument_list"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC",
           "value": "brace_block_call",
           "content": {
             "type": "SEQ",
@@ -10247,6 +10308,44 @@
     "method_argument_list": {
       "type": "SYMBOL",
       "name": "method_def"
+    },
+    "const_assignment_argument_list": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_constant_assignment_argument"
+      },
+      "named": true,
+      "value": "const_assign"
+    },
+    "_constant_assignment_argument": {
+      "type": "PREC_RIGHT",
+      "value": "assignment_operator",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "lhs",
+            "content": {
+              "type": "SYMBOL",
+              "name": "constant"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "="
+          },
+          {
+            "type": "FIELD",
+            "name": "rhs",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          }
+        ]
+      }
     },
     "_global_method": {
       "type": "SEQ",
@@ -12643,6 +12742,15 @@
                         "name": "_expression"
                       },
                       {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "_constant_assignment_argument"
+                        },
+                        "named": true,
+                        "value": "const_assign"
+                      },
+                      {
                         "type": "SYMBOL",
                         "name": "underscore"
                       },
@@ -12679,6 +12787,15 @@
                             {
                               "type": "SYMBOL",
                               "name": "_expression"
+                            },
+                            {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_constant_assignment_argument"
+                              },
+                              "named": true,
+                              "value": "const_assign"
                             },
                             {
                               "type": "SYMBOL",
@@ -12758,6 +12875,15 @@
                         "name": "_expression"
                       },
                       {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "_constant_assignment_argument"
+                        },
+                        "named": true,
+                        "value": "const_assign"
+                      },
+                      {
                         "type": "SYMBOL",
                         "name": "underscore"
                       },
@@ -12794,6 +12920,15 @@
                             {
                               "type": "SYMBOL",
                               "name": "_expression"
+                            },
+                            {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_constant_assignment_argument"
+                              },
+                              "named": true,
+                              "value": "const_assign"
                             },
                             {
                               "type": "SYMBOL",

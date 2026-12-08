@@ -2219,11 +2219,13 @@ module.exports = grammar({
       const brace_block = field('block', alias($.brace_block, $.block))
       const do_end_block = field('block', alias($.do_end_block, $.block))
       const method_argument = field('arguments', alias($.method_argument_list, $.argument_list))
+      const const_assignment = field('arguments', alias($.const_assignment_argument_list, $.argument_list))
 
       return choice(
         prec('no_block_call', seq(receiver_call, optional(argument_list))),
         prec('no_block_call', seq(ambiguous_call, argument_list)),
         prec('no_block_call', seq(choice(receiver_call, ambiguous_call), method_argument)),
+        prec('no_block_call', seq(choice(receiver_call, ambiguous_call), const_assignment)),
 
         prec('brace_block_call',
           seq(receiver_call, optional(argument_list), brace_block),
@@ -2249,6 +2251,12 @@ module.exports = grammar({
     },
 
     method_argument_list: $ => $.method_def,
+
+    const_assignment_argument_list: $ => alias($._constant_assignment_argument, $.const_assign),
+
+    _constant_assignment_argument: $ => prec.right('assignment_operator', seq(
+      field('lhs', $.constant), '=', field('rhs', $._expression),
+    )),
 
     _global_method: $ => {
       const method = field('method', choice(
@@ -2661,7 +2669,7 @@ module.exports = grammar({
     },
 
     argument_list_with_parens: $ => {
-      const args = choice($._expression, $.underscore, $.splat, $.double_splat, $.named_expr, $.out)
+      const args = choice($._expression, alias($._constant_assignment_argument, $.const_assign), $.underscore, $.splat, $.double_splat, $.named_expr, $.out)
 
       return prec.right(seq(
         token.immediate('('),
@@ -2675,7 +2683,7 @@ module.exports = grammar({
     },
 
     argument_list_with_parens_and_block: $ => {
-      const args = choice($._expression, $.underscore, $.splat, $.double_splat, $.named_expr, $.out)
+      const args = choice($._expression, alias($._constant_assignment_argument, $.const_assign), $.underscore, $.splat, $.double_splat, $.named_expr, $.out)
 
       return prec.right(seq(
         token.immediate('('),
