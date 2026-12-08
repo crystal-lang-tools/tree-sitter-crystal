@@ -1598,6 +1598,11 @@ class SExpVisitor < Crystal::Visitor
                         !(node.block)
 
     if is_unary_operator && (obj = node.obj)
+      if implicit_receiver?(obj)
+        visit_call(node, "implicit_object_call", true, false)
+        return false
+      end
+
       in_node("call") do
         field "method" { print_node("operator") }
         field "receiver" { obj.accept self }

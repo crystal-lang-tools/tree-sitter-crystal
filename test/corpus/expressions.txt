@@ -6770,3 +6770,47 @@ end
         body: (expressions
           (expressions
             (integer)))))))
+
+=====================================
+Unary operators on implicit receivers
+:language(crystal)
+=====================================
+
+values.map(&.-)
+values.sort_by(&.score.-)
+values.map(&.mask.~)
+ordinary = -value
+
+---
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (operator)))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier))
+          method: (operator)))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier))
+          method: (operator)))))
+  (assign
+    lhs: (identifier)
+    rhs: (call
+      method: (operator)
+      receiver: (identifier))))

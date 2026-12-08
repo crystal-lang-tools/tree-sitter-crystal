@@ -30,24 +30,6 @@
     "fingerprint": "0ef81f2d63e77e4248f7c8aaa4acd2c05934c3e1199ea3664399512a0755cfb1"
   },
   {
-    "repo": "toddsundsted/ktistec",
-    "path": "spec/framework/util_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "cd87bdebf89f7369378ae491f681d807acd737aa180c715e33f4a661f7ac1679"
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/services/thread_analysis_service.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "e6ceddc2b3edf5e128080047ea2b0e2220b662ba263d07019a7e9190de4c4f98"
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/workers/task_worker.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "da86cb8a3331a18e26b709f17057cd5a281fece18b0c7472f6c84e2f26993895"
-  },
-  {
     "repo": "Hentioe/policr",
     "path": "src/policr/commanders/clean_mode.cr",
     "kind": "tree_mismatch",
