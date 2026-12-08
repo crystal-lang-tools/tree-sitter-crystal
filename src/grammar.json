@@ -10621,7 +10621,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[ \\t]+"
+            "value": "[ \\t]*"
           },
           {
             "type": "CHOICE",
@@ -11369,25 +11369,8 @@
                       "content": {
                         "type": "ALIAS",
                         "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "STRING",
-                              "value": ".as"
-                            },
-                            {
-                              "type": "STRING",
-                              "value": ".as?"
-                            },
-                            {
-                              "type": "STRING",
-                              "value": ".is_a?"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "implicit_object_pseudo_method"
-                            }
-                          ]
+                          "type": "SYMBOL",
+                          "name": "implicit_object_pseudo_method"
                         },
                         "named": true,
                         "value": "identifier"
