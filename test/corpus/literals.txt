@@ -2747,3 +2747,52 @@ text = <<-TEXT
       (identifier))
     (literal_content)
     (heredoc_end)))
+
+===============================================
+Literal string interpolation in AST comparisons
+:language(crystal)
+===============================================
+
+first = "#{"fixed"}"
+empty = "#{""}"
+prefix = "#{"fixed"}#{word}"
+suffix = "#{word}#{%q(fixed)}"
+nested = "#{"#{word}"}"
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (string
+      (interpolation
+        (string
+          (literal_content)))))
+  (assign
+    lhs: (identifier)
+    rhs: (string
+      (interpolation
+        (string))))
+  (assign
+    lhs: (identifier)
+    rhs: (string
+      (interpolation
+        (string
+          (literal_content)))
+      (interpolation
+        (identifier))))
+  (assign
+    lhs: (identifier)
+    rhs: (string
+      (interpolation
+        (identifier))
+      (interpolation
+        (string
+          (literal_content)))))
+  (assign
+    lhs: (identifier)
+    rhs: (string
+      (interpolation
+        (string
+          (interpolation
+            (identifier)))))))

@@ -1,12 +1,6 @@
 [
   {
     "repo": "crystal-lang/crystal",
-    "path": "lib/reply/spec/expression_editor_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "190ed9b0915a5afed340503b8459a66200b39781980bbb28b88a135ce3382eae"
-  },
-  {
-    "repo": "crystal-lang/crystal",
     "path": "lib/sanitize/src/policy/html_sanitizer.cr",
     "kind": "tree_mismatch",
     "fingerprint": "505b4686dd54e9d08b2890902ee8cabf3d86c4a1c235e395f9e0bcc5bb2343e6"
@@ -64,12 +58,6 @@
     "path": "spec/amber/pipes/compression_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "1872cebfc00a10acd18bbd1858171f8fce28cf8b372fff4cd5cf7c6218272cc7"
-  },
-  {
-    "repo": "amberframework/amber",
-    "path": "spec/amber/pipes/static_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "90825122ad34226ee9d52e15d2017a0fca885127ec419a54b0a17e1da2aee327"
   },
   {
     "repo": "owasp-noir/noir",
@@ -310,12 +298,6 @@
     "path": "src/tasks/utils/cnf_manager/points.cr",
     "kind": "tree_mismatch",
     "fingerprint": "b380691e783bd62eb812ba72e3e730105caca9100f08271d7465797a3b9bbeeb"
-  },
-  {
-    "repo": "lfn-cnti/testsuite",
-    "path": "src/tasks/utils/utils.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "c319c6347481658a987a97c513bf46abe4f448cbf343c040ffc040fe59b1e15e"
   },
   {
     "repo": "Anyolite/anyolite",

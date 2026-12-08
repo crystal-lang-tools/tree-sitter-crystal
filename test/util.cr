@@ -80,11 +80,20 @@ class TreeSitterParseCleaner
       content = rename_node(content, old_name, new_name)
     end
 
+    content = collapse_static_interpolations(content)
+
     JOINED_NODES.each do |node_name|
       content = join_node(content, node_name)
     end
 
     content
+  end
+
+  # Crystal folds interpolation of a literal string into its surrounding text.
+  def self.collapse_static_interpolations(content)
+    content.gsub(/\n([ ]*)\(interpolation\n[ ]+\(string((?:\n[ ]+\(literal_content\))*)\)\)/) do |_, match|
+      match[2].empty? ? "" : "\n#{match[1]}(literal_content)"
+    end
   end
 
   # A continued string is several concrete literals but one compiler node.
