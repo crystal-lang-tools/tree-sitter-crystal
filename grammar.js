@@ -2283,6 +2283,12 @@ module.exports = grammar({
       return seq('::', method)
     },
 
+    implicit_object_pseudo_method: $ => token(seq(
+      '.',
+      /[ \t]+/,
+      choice('as', 'as?', 'is_a?'),
+    )),
+
     implicit_object_method_identifier: $ => token(seq(
       '.',
       repeat(/\s/),
@@ -2389,6 +2395,10 @@ module.exports = grammar({
             seq(method_name, optional(argument_list), brace_block),
             seq(method_name, optional(argument_list), do_end_block),
             seq(method_name, argument_list_with_block),
+            seq(
+              field('method', alias(choice('.as', '.as?', '.is_a?', $.implicit_object_pseudo_method), $.identifier)),
+              field('arguments', alias($.pseudo_call_argument_list, $.argument_list)),
+            ),
             alias($.implicit_object_ivar, $.instance_var),
             alias($.implicit_object_index_operator, $.index_call),
           ),

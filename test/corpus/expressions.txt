@@ -6396,3 +6396,158 @@ end
         method: (identifier)
         arguments: (argument_list
           (identifier))))))
+
+==============================
+Types in implicit object casts
+:language(crystal)
+==============================
+
+items.map(&.as(String | Int32).to_s)
+items.map &.as String | Int32
+items.map(&.as?(String?))
+items.select(&.is_a?(String | Int32))
+items.map(&.child.as(String | Int32))
+items.map(&.asleep)
+items.map(&. as(String | Int32))
+items.map(&. asleep)
+
+---
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier)
+            arguments: (argument_list
+              (union_type
+                (constant)
+                (constant))))
+          method: (identifier)))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier)
+          arguments: (argument_list
+            (union_type
+              (constant)
+              (constant)))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier)
+          arguments: (argument_list
+            (nilable_type
+              (constant)))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier)
+          arguments: (argument_list
+            (union_type
+              (constant)
+              (constant)))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier))
+          method: (identifier)
+          arguments: (argument_list
+            (union_type
+              (constant)
+              (constant)))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier)))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier)
+          arguments: (argument_list
+            (union_type
+              (constant)
+              (constant)))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          method: (identifier))))))
+
+==========================================
+Pseudo methods as implicit case predicates
+:language(crystal)
+==========================================
+
+case 1
+when .hello
+when .responds_to?(:hello)
+when .is_a?(String*)
+when .as(String*)
+when .as?(String*)
+when .nil?
+when .!
+end
+
+---
+
+(expressions
+  (case
+    cond: (integer)
+    (when
+      cond: (implicit_object_call
+        method: (identifier)))
+    (when
+      cond: (implicit_object_call
+        method: (identifier)
+        arguments: (argument_list
+          (symbol
+            (literal_content)))))
+    (when
+      cond: (implicit_object_call
+        method: (identifier)
+        arguments: (argument_list
+          (pointer_type
+            (constant)))))
+    (when
+      cond: (implicit_object_call
+        method: (identifier)
+        arguments: (argument_list
+          (pointer_type
+            (constant)))))
+    (when
+      cond: (implicit_object_call
+        method: (identifier)
+        arguments: (argument_list
+          (pointer_type
+            (constant)))))
+    (when
+      cond: (implicit_object_call
+        method: (identifier)))
+    (when
+      cond: (implicit_object_call
+        method: (operator)))))

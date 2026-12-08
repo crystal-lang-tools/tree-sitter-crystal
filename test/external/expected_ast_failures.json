@@ -1,12 +1,6 @@
 [
   {
     "repo": "crystal-lang/crystal",
-    "path": "lib/sanitize/src/policy/html_sanitizer.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "505b4686dd54e9d08b2890902ee8cabf3d86c4a1c235e395f9e0bcc5bb2343e6"
-  },
-  {
-    "repo": "crystal-lang/crystal",
     "path": "spec/std/object_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "95a294bd990f0a94df3c5193565c93d7491c757de3bb389bd7a282076b6788db"
@@ -16,12 +10,6 @@
     "path": "spec/lucky/base_http_client_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "76a528d71dd54c381c6bc398d44b2a316e049b32b96f869f7f4af25627024e80"
-  },
-  {
-    "repo": "amberframework/amber",
-    "path": "spec/amber/pipes/compression_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "1872cebfc00a10acd18bbd1858171f8fce28cf8b372fff4cd5cf7c6218272cc7"
   },
   {
     "repo": "owasp-noir/noir",
@@ -49,21 +37,9 @@
   },
   {
     "repo": "crystal-ameba/ameba",
-    "path": "src/ameba/ast/visitors/node_visitor.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "ee707ae1cc41778cf07190723100cc1da7680a65bcebc2983c23f1a438651642"
-  },
-  {
-    "repo": "crystal-ameba/ameba",
-    "path": "src/ameba/ast/visitors/scope_visitor.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "2a9902ed59c883edb2f29af130fdd20f23dfc72eeca28dbc31dd84ee671f26b6"
-  },
-  {
-    "repo": "crystal-ameba/ameba",
     "path": "src/ameba/rule/lint/typos.cr",
     "kind": "tree_mismatch",
-    "fingerprint": "34f0b33632fc90902c97bf1509fcc61c85a83bb997b4ac8d051cf23049634db2"
+    "fingerprint": "2155977f6a13ad5dfcf8b260a660513677fa6447c18b1a6816631a26447f1558"
   },
   {
     "repo": "martenframework/marten",
@@ -144,60 +120,6 @@
     "fingerprint": "fa7db2e40531cd11d7a2fcf1567c7d975702c843a4ed52aa3173c1000068ff70"
   },
   {
-    "repo": "athena-framework/athena",
-    "path": "src/components/console/src/question/abstract_choice.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "0cb18a6b47585fd53388aeb8917e79cfc47d1c56dc9320c59fa6ee423891f725"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/framework/src/controller.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "849fa9b61800c517091b3063c311936c94ccf45ab4042f044c1baa705fa6fb56"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/framework/src/listeners/cors.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "81484a7853a296f7c5b36c78b94b506fb6ca028bc1ddd1b8480179e956449cab"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/framework/src/view/view.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "f7703c18fef08cc2a535e31c5b058a77daf09ddd8170d22892136bdf86d43bbb"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/orm/spec/entity_repository_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "6d2b7816390df843770ca06a85760181842017b68a009727479bd2f929fdeffa"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/validator/src/constraints/choice.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "f417fc721dd424426946e57f3dd11df068cea2b2abbcdcfba15e216ef4c7d792"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/validator/src/constraints/composite.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "6f2760f4f060b9e7fe096a76972a8f2ea030f54340ca8053af2dee59ebb844b5"
-  },
-  {
-    "repo": "athena-framework/athena",
-    "path": "src/components/validator/src/constraints/group_sequence.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "088558309d78d8531a276386a73717ded810b4feceef8a45a09919ebc3ccd280"
-  },
-  {
-    "repo": "ziprandom/graphql-crystal",
-    "path": "src/graphql-crystal/schema/schema.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "647c5d89e03942ab576aafdb20e0a041ea7dc1acb39cbebdd601131319ec413b"
-  },
-  {
     "repo": "Axentro/Axentro",
     "path": "src/cli/axe/client.cr",
     "kind": "tree_mismatch",
@@ -213,25 +135,13 @@
     "repo": "lfn-cnti/testsuite",
     "path": "src/tasks/utils/cnf_manager/points.cr",
     "kind": "tree_mismatch",
-    "fingerprint": "b380691e783bd62eb812ba72e3e730105caca9100f08271d7465797a3b9bbeeb"
+    "fingerprint": "9e6877881b23dcf66fe6ce33691d0778fe37f28861c943d8cdb833e04e7030f2"
   },
   {
     "repo": "Anyolite/anyolite",
     "path": "src/implementations/mri/Implementation.cr",
     "kind": "tree_mismatch",
     "fingerprint": "d4ca6c091644d0a61bec7b7734399920ad81073abd6cd41ccf3bc85e5326a436"
-  },
-  {
-    "repo": "savi-lang/savi",
-    "path": "lib/lsp/src/lsp/data/formatting_options.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "98f15334d2476464d50fed95d6af05b42c60a6a3aa9166690292fcdbfd382da2"
-  },
-  {
-    "repo": "savi-lang/savi",
-    "path": "src/savi/compiler/code_gen.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "955cbaf24e59605f392c49ff0fd5ca91ed8afdb1ad3be688091e0a1688573655"
   },
   {
     "repo": "savi-lang/savi",
@@ -244,36 +154,6 @@
     "path": "src/savi/compiler/code_gen/ponyrt.cr",
     "kind": "tree_mismatch",
     "fingerprint": "b92654ac07cef874b69bf0a14274fcbbaad7c06a546af73333a1ab18cfbbc7be"
-  },
-  {
-    "repo": "savi-lang/savi",
-    "path": "src/savi/compiler/infer/meta_type/capability.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "a746d800199cb64f49c52143d4dcf38bd3409ea376d4d9b227a7467895f89349"
-  },
-  {
-    "repo": "savi-lang/savi",
-    "path": "src/savi/compiler/jumps.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "5f88cb993c858f1ca3fa919a97cd2f43702119d67c526774e712856f2faf6379"
-  },
-  {
-    "repo": "savi-lang/savi",
-    "path": "src/savi/compiler/t_type_check.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "521a00202c45660d88365a76c999fc349a1df9e7918089207bc4be970b4d226d"
-  },
-  {
-    "repo": "savi-lang/savi",
-    "path": "src/savi/compiler/type_check.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "fd8cef012b184c3cb4d4a29f0f96aa10928eb81c516333552b24d18b9c7d992e"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/fuzz/engine_stop_and_hops_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "9b2539811554cef7582768d371b6790a4889f8857d8e83e6b34b53f778942733"
   },
   {
     "repo": "hahwul/gori",
@@ -303,7 +183,7 @@
     "repo": "hahwul/gori",
     "path": "spec/support/macro_origin.cr",
     "kind": "tree_mismatch",
-    "fingerprint": "7bf22dcc04d6763faba28ca3dbce32b9166ae7ecfb265d7d52526624315f40a1"
+    "fingerprint": "cd835c3b2aa2d23072fe2b5e4740bcbcab911c75ce242e62b04f22b380c261b8"
   },
   {
     "repo": "hahwul/gori",
@@ -333,7 +213,7 @@
     "repo": "hahwul/gori",
     "path": "src/gori/session.cr",
     "kind": "tree_mismatch",
-    "fingerprint": "576d07758df8223bcc8b799cb8be8a05093881c68b8694ae8affb46d296653a9"
+    "fingerprint": "2931031ad05bb8813b4639cba390cfc024846d6eee28f3d1a081785c77b968c8"
   },
   {
     "repo": "straight-shoota/crinja",
@@ -351,7 +231,7 @@
     "repo": "straight-shoota/crinja",
     "path": "src/runtime/value.cr",
     "kind": "tree_mismatch",
-    "fingerprint": "848860bd7fe8ac2f14d4248cb2a285002cd8dfc42301160c64bb24a7f8c6afa0"
+    "fingerprint": "29c1584772df6bb5aaf0d58bac545a8801d99bb7ca5e5090a688530f7d9150f8"
   },
   {
     "repo": "straight-shoota/crinja",

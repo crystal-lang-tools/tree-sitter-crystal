@@ -1954,7 +1954,7 @@ class SExpVisitor < Crystal::Visitor
 
   def visit(node : Not)
     implicit = implicit_receiver?(node.exp)
-    if implicit_arg?(node.exp) || node.location == node.exp.location
+    if implicit_arg?(node.exp) || node.exp.is_a?(ImplicitObj) || node.location == node.exp.location
       # Not expression in call form, like `foo.!`
       in_node(implicit ? "implicit_object_call" : "call") do
         field "receiver" do
