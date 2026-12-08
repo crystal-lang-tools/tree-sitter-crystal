@@ -1266,6 +1266,15 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                     continue;
                 }
 
+            case '\'':
+                *literal = (PercentLiteral){.opening_char = '\'', .closing_char = '\'', .type = STRING};
+                lex_advance(lexer);
+                lexer->mark_end(lexer);
+                found_content = true;
+                keyword_can_begin = false;
+                state->macro_state.non_modifier_keyword_can_begin = false;
+                continue;
+
             case '"':
                 // Whether we are delegating to string rules or not, if/unless is a
                 // modifier after this point.

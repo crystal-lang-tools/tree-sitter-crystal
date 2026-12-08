@@ -37,18 +37,5 @@
       27,
       44
     ]
-  },
-  {
-    "repo": "iyilang/iyi",
-    "path": "src/compiler/iyi/codegen/cache_dir.cr",
-    "kind": "ERROR",
-    "start": [
-      2,
-      0
-    ],
-    "stop": [
-      588,
-      0
-    ]
   }
 ]
