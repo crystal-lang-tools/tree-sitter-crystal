@@ -405,6 +405,15 @@
         },
         {
           "type": "SYMBOL",
+          "name": "_non_inline_statement"
+        }
+      ]
+    },
+    "_non_inline_statement": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "const_assign"
         },
         {
@@ -13300,8 +13309,21 @@
             "type": "FIELD",
             "name": "rhs",
             "content": {
-              "type": "SYMBOL",
-              "name": "_statement"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_expression"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_control_transfer"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_non_inline_statement"
+                }
+              ]
             }
           }
         ]

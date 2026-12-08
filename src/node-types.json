@@ -4850,22 +4850,6 @@
             "named": true
           },
           {
-            "type": "modifier_ensure",
-            "named": true
-          },
-          {
-            "type": "modifier_if",
-            "named": true
-          },
-          {
-            "type": "modifier_rescue",
-            "named": true
-          },
-          {
-            "type": "modifier_unless",
-            "named": true
-          },
-          {
             "type": "module_def",
             "named": true
           },

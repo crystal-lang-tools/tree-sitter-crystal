@@ -6814,3 +6814,38 @@ ordinary = -value
     rhs: (call
       method: (operator)
       receiver: (identifier))))
+
+=========================================
+Postfix modifiers on constant assignments
+:language(crystal)
+=========================================
+
+RESULT = find_result rescue nil
+OPTION = 1 if enabled
+GROUPED = (find_result rescue true)
+TYPE = class Definition
+end
+
+---
+
+(expressions
+  (modifier_rescue
+    (const_assign
+      lhs: (constant)
+      rhs: (identifier))
+    rescue: (nil))
+  (modifier_if
+    then: (const_assign
+      lhs: (constant)
+      rhs: (integer))
+    cond: (identifier))
+  (const_assign
+    lhs: (constant)
+    rhs: (expressions
+      (modifier_rescue
+        (identifier)
+        rescue: (true))))
+  (const_assign
+    lhs: (constant)
+    rhs: (class_def
+      name: (constant))))

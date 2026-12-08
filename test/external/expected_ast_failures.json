@@ -12,12 +12,6 @@
     "fingerprint": "76a528d71dd54c381c6bc398d44b2a316e049b32b96f869f7f4af25627024e80"
   },
   {
-    "repo": "crystal-ameba/ameba",
-    "path": "src/ameba/rule/lint/typos.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "2155977f6a13ad5dfcf8b260a660513677fa6447c18b1a6816631a26447f1558"
-  },
-  {
     "repo": "martenframework/marten",
     "path": "spec/marten/conf/global_settings/content_security_policy_spec.cr",
     "kind": "tree_mismatch",

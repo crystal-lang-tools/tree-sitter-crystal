@@ -491,6 +491,10 @@ module.exports = grammar({
     _statement: $ => choice(
       $._expression,
       $._inline_statement,
+      $._non_inline_statement,
+    ),
+
+    _non_inline_statement: $ => choice(
       $.const_assign,
       alias($.multi_assign, $.assign),
       $.annotation,
@@ -2753,7 +2757,7 @@ module.exports = grammar({
 
     const_assign: $ => {
       const lhs = field('lhs', $.constant)
-      const rhs = field('rhs', $._statement)
+      const rhs = field('rhs', choice($._expression, $._control_transfer, $._non_inline_statement))
 
       return prec.right('assignment_operator', seq(
         lhs, '=', rhs,
