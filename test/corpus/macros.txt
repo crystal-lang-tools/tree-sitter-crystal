@@ -1651,3 +1651,37 @@ end
             (identifier)
             (identifier))))
       (macro_content))))
+
+=====================================================
+Macro variables inside generated string interpolation
+:language(crystal)
+=====================================================
+
+macro sample
+  %local = 1
+  %Q(#{%local})
+  %q(#{%local})
+  <<-TEXT
+  #{%local}
+  TEXT
+end
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_content)
+      (macro_var
+        name: (identifier))
+      (macro_content)
+      (macro_var
+        name: (identifier))
+      (macro_content)
+      (macro_var
+        name: (identifier))
+      (macro_content)
+      (macro_var
+        name: (identifier))
+      (macro_content))))

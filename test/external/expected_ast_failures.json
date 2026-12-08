@@ -49,27 +49,9 @@
   },
   {
     "repo": "toddsundsted/ktistec",
-    "path": "src/framework/controller.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "6fc3305f3c56904c00176d9403d199ae9d369ad770ac6c4affe98e8bf8628048"
-  },
-  {
-    "repo": "toddsundsted/ktistec",
     "path": "src/services/thread_analysis_service.cr",
     "kind": "tree_mismatch",
     "fingerprint": "e6ceddc2b3edf5e128080047ea2b0e2220b662ba263d07019a7e9190de4c4f98"
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/views/helpers/html_helpers.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "9d4a1e29c53eefc033253a934af77c12998dfead365365dc3d97ed4284fcda12"
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/views/helpers/json_helpers.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "f6477b1fedc6a642e1c7153ecd037db51af7cd765cd368ec1897a3a6d9960225"
   },
   {
     "repo": "toddsundsted/ktistec",

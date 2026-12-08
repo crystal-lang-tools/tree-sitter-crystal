@@ -166,6 +166,14 @@ struct Heredoc {
 };
 typedef struct Heredoc Heredoc;
 
+typedef struct {
+    PercentLiteral literal;
+    uint16_t braces;
+    bool in_heredoc;
+} MacroInterpolation;
+
+#define MAX_MACRO_INTERPOLATION_COUNT 8
+
 struct MacroState {
     // Set to true if the macro scan is currently in a comment (the rest of the line after #).
     // Defaults to false.
@@ -185,6 +193,10 @@ struct MacroState {
     uint8_t heredocs[256];
     uint16_t heredoc_size;
     bool in_heredoc;
+
+    // Interpolations temporarily suspend the surrounding generated delimiter.
+    MacroInterpolation interpolations[MAX_MACRO_INTERPOLATION_COUNT];
+    uint8_t interpolation_count;
 };
 typedef struct MacroState MacroState;
 
@@ -323,6 +335,7 @@ static void reset_macro_state(State *state) {
     state->macro_state.literal = (PercentLiteral){0};
     state->macro_state.heredoc_size = 0;
     state->macro_state.in_heredoc = false;
+    state->macro_state.interpolation_count = 0;
 }
 
 // Skip one character, which will not be included in the token emitted by the scanner.
@@ -925,6 +938,33 @@ static bool scan_macro_heredoc_end(MacroState *macro, TSLexer *lexer) {
     return true;
 }
 
+static void start_macro_interpolation(MacroState *macro) {
+    if (macro->interpolation_count >= MAX_MACRO_INTERPOLATION_COUNT) {
+        return;
+    }
+
+    macro->interpolations[macro->interpolation_count++] = (MacroInterpolation){
+        .literal = macro->literal,
+        .braces = 1,
+        .in_heredoc = macro->in_heredoc,
+    };
+    macro->literal = (PercentLiteral){0};
+    macro->in_heredoc = false;
+}
+
+static void end_macro_interpolation_brace(MacroState *macro) {
+    if (!macro->interpolation_count) {
+        return;
+    }
+
+    MacroInterpolation *frame = &macro->interpolations[macro->interpolation_count - 1];
+    if (--frame->braces == 0) {
+        macro->literal = frame->literal;
+        macro->in_heredoc = frame->in_heredoc;
+        macro->interpolation_count--;
+    }
+}
+
 static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *valid_symbols) {
     // Set to true if any content has been scanned with advance. This signals
     // the overall scan will return MACRO_CONTENT or MACRO_CONTENT_NESTING.
@@ -968,7 +1008,8 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
             RETURN_CONTENT;
         }
 
-        if (state->macro_state.heredoc_size && !literal->closing_char && lexer->get_column(lexer) == 0) {
+        if (state->macro_state.heredoc_size && !state->macro_state.interpolation_count
+            && !literal->closing_char && lexer->get_column(lexer) == 0) {
             state->macro_state.in_heredoc = true;
             if (scan_macro_heredoc_end(&state->macro_state, lexer)) {
                 found_content = true;
@@ -990,8 +1031,8 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
             int32_t ch = lexer->lookahead;
             lex_advance(lexer);
             if (ch == '#' && lexer->lookahead == '{') {
-                // Preserve the interpolation opener ahead of a macro tag.
                 lex_advance(lexer);
+                start_macro_interpolation(&state->macro_state);
             }
             found_content = true;
             lexer->mark_end(lexer);
@@ -1037,12 +1078,9 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
             } else if (ch == literal->opening_char) {
                 literal->nesting_level++;
             } else if (ch == '#' && lexer->lookahead == '{') {
-                // Consume the interpolation opener so that `#{{{name}}}`
-                // leaves the two braces of the actual macro expression.
-                if (literal->opening_char == '{') {
-                    literal->nesting_level++;
-                }
+                // Leave the two braces of a macro expression to the grammar.
                 lex_advance(lexer);
+                start_macro_interpolation(&state->macro_state);
             }
             found_content = true;
             keyword_can_begin = false;
@@ -1183,6 +1221,9 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                     continue;
                 }
 
+                if (state->macro_state.interpolation_count && !state->macro_state.in_heredoc) {
+                    state->macro_state.interpolations[state->macro_state.interpolation_count - 1].braces++;
+                }
                 // This is the start of a tuple, brace block, etc.
                 found_content = true;
                 keyword_can_begin = true;
@@ -1192,6 +1233,7 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
 
             case '}':
                 lex_advance(lexer);
+                end_macro_interpolation_brace(&state->macro_state);
 
                 // Raw macro text can contain adjacent closing braces, such
                 // as a tuple nested inside another tuple.
@@ -3529,6 +3571,10 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
     offset += sizeof(uint16_t);
     memcpy(buffer + offset, state->macro_state.heredocs, state->macro_state.heredoc_size);
     offset += state->macro_state.heredoc_size;
+    buffer[offset++] = (char)state->macro_state.interpolation_count;
+    size_t interpolation_size = state->macro_state.interpolation_count * sizeof(MacroInterpolation);
+    memcpy(buffer + offset, state->macro_state.interpolations, interpolation_size);
+    offset += interpolation_size;
 
 
     // It's safe to cast the literal count into a char since it will always be
@@ -3615,6 +3661,10 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
     offset += sizeof(uint16_t);
     memcpy(state->macro_state.heredocs, buffer + offset, state->macro_state.heredoc_size);
     offset += state->macro_state.heredoc_size;
+    state->macro_state.interpolation_count = (uint8_t)buffer[offset++];
+    size_t interpolation_size = state->macro_state.interpolation_count * sizeof(MacroInterpolation);
+    memcpy(state->macro_state.interpolations, buffer + offset, interpolation_size);
+    offset += interpolation_size;
 
 
     // The literals array can be deserialized in one chunk.
