@@ -765,7 +765,7 @@ module.exports = grammar({
         alias($._macro_string_contents, $.literal_content),
         alias($.string_escape_sequence, $.escape_sequence),
         alias($.ignored_backslash, $.escape_sequence),
-        $.interpolation,
+        alias($.macro_interpolation, $.interpolation),
         $._macro_node,
       )),
       alias($._string_literal_end, '"'),
@@ -815,6 +815,18 @@ module.exports = grammar({
 
     interpolation: $ => seq(
       token(prec(1, '#{')), choice($._expression, $._inline_statement), '}',
+    ),
+
+    macro_interpolation: $ => seq(
+      token(prec(1, '#{')),
+      choice($._expression, $._inline_statement, $.generated_identifier),
+      '}',
+    ),
+
+    generated_identifier: $ => seq(
+      $.macro_expression,
+      alias(token.immediate(seq(ident_start, repeat(ident_part))), $.identifier),
+      repeat(seq('.', $.identifier, optional(alias($.argument_list_with_parens, $.argument_list)))),
     ),
 
     string_percent_literal: $ => seq(

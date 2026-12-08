@@ -1,18 +1,5 @@
 [
   {
-    "repo": "toddsundsted/ktistec",
-    "path": "src/models/activity_pub/mixins/linked.cr",
-    "kind": "ERROR",
-    "start": [
-      196,
-      164
-    ],
-    "stop": [
-      206,
-      97
-    ]
-  },
-  {
     "repo": "crystallabs/bindgen",
     "path": "src/bindgen/crystal/argument.cr",
     "kind": "ERROR",

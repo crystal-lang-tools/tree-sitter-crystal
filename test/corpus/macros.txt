@@ -1623,3 +1623,31 @@ end
       (macro_content)
       (macro_content)
       (macro_content))))
+
+=======================================================
+Macro-generated identifiers within string interpolation
+:language(crystal)
+=======================================================
+
+macro foo(name)
+  "#{{{name}}_.iri}"
+end
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_content
+        (interpolation
+          (generated_identifier
+            (macro_expression
+              (identifier))
+            (identifier)
+            (identifier))))
+      (macro_content))))
