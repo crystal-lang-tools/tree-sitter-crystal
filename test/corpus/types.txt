@@ -1380,3 +1380,43 @@ foo : A | B? | C* | {d: D} | {E} | _ -> F | self | G.class = typeof(A | B? | C)
         method: (operator)
         arguments: (argument_list
           (constant))))))
+
+===================================
+Explicit root-qualified tuple types
+:language(crystal)
+===================================
+
+alias ExplicitTuple = ::Tuple(Int32, String)
+alias ShorthandTuple = {Int32, String}
+alias ExplicitNamedTuple = ::NamedTuple(count: Int32)
+alias ShorthandNamedTuple = {count: Int32}
+
+---
+
+(expressions
+  (alias
+    name: (constant)
+    type: (generic_instance_type
+      (constant)
+      params: (param_list
+        (constant)
+        (constant))))
+  (alias
+    name: (constant)
+    type: (tuple_type
+      (constant)
+      (constant)))
+  (alias
+    name: (constant)
+    type: (generic_instance_type
+      (constant)
+      params: (param_list
+        (named_type
+          name: (identifier)
+          (constant)))))
+  (alias
+    name: (constant)
+    type: (named_tuple_type
+      (named_type
+        name: (identifier)
+        (constant)))))

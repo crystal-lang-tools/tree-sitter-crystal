@@ -1322,7 +1322,7 @@ class SExpVisitor < Crystal::Visitor
 
   def visit(node : Generic)
     # `a : {Foo}` is represented in Crystal's syntax tree as `a : ::Tuple(Foo)`
-    if node.name.to_s == "::Tuple"
+    if node.name.location.nil? && node.name.to_s == "::Tuple"
       in_node("tuple_type") do
         node.type_vars.each(&.accept self)
       end
@@ -1330,7 +1330,7 @@ class SExpVisitor < Crystal::Visitor
       return false
     end
 
-    if node.name.to_s == "::NamedTuple"
+    if node.name.location.nil? && node.name.to_s == "::NamedTuple"
       in_node("named_tuple_type") do
         node.named_args.try &.each do |arg|
           print_named_argument(arg, "named_type")

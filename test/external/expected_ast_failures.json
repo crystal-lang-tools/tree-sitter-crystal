@@ -114,30 +114,6 @@
     "fingerprint": "2931031ad05bb8813b4639cba390cfc024846d6eee28f3d1a081785c77b968c8"
   },
   {
-    "repo": "straight-shoota/crinja",
-    "path": "spec/lib/tests_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "61732d648195d2af5a1d37d85a2f0d2aca5813aacb992672d39df5fde104367a"
-  },
-  {
-    "repo": "straight-shoota/crinja",
-    "path": "src/parser/template_parser.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "ac17c8594ec5eaf818993e81a76e2f7129ccee1de899f8a8db6ab7469def18ed"
-  },
-  {
-    "repo": "straight-shoota/crinja",
-    "path": "src/runtime/value.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "29c1584772df6bb5aaf0d58bac545a8801d99bb7ca5e5090a688530f7d9150f8"
-  },
-  {
-    "repo": "straight-shoota/crinja",
-    "path": "src/util/template_cache.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "c3dfbf3a5caaf246e3b89e4362ee1ea98b70c73e0f0792d1d5fb54826088c4aa"
-  },
-  {
     "repo": "iyilang/iyi",
     "path": "spec/std/object_spec.cr",
     "kind": "tree_mismatch",
