@@ -14554,12 +14554,7 @@
           ]
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_do_block_end"
-          },
-          "named": false,
+          "type": "STRING",
           "value": "end"
         }
       ]
@@ -16750,10 +16745,6 @@
     {
       "type": "SYMBOL",
       "name": "_keyword_type_name"
-    },
-    {
-      "type": "SYMBOL",
-      "name": "_do_block_end"
     },
     {
       "type": "SYMBOL",

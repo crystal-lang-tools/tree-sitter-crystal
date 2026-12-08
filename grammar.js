@@ -110,7 +110,6 @@ module.exports = grammar({
     // other leading whitespace.
     $._type_field_colon,
     $._keyword_type_name,
-    $._do_block_end,
     $._keyword_argument_name,
     $._named_argument_colon,
     $._start_of_pseudo_call_arguments,
@@ -2972,7 +2971,7 @@ module.exports = grammar({
         optional(params),
         field('body', seq(optional(alias($._statements, $.expressions)))),
         optional($._rescue_else_ensure),
-        alias($._do_block_end, 'end'),
+        'end',
       )
     },
 
