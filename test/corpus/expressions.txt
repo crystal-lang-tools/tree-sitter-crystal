@@ -6572,3 +6572,72 @@ end
         method: (identifier))
       (call
         method: (identifier)))))
+
+============================================
+Explicit bracket calls on implicit receivers
+:language(crystal)
+============================================
+
+items.map(&.first.["key"])
+items.map(&.first["key"])
+items.map(&.["first"].["second"])
+items.update &.["key"] = value
+
+---
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier))
+          (index_call
+            method: (operator)
+            arguments: (argument_list
+              (string
+                (literal_content))))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            method: (identifier))
+          method: (operator)
+          arguments: (argument_list
+            (string
+              (literal_content)))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (implicit_object_call
+          receiver: (implicit_object_call
+            (index_call
+              method: (operator)
+              arguments: (argument_list
+                (string
+                  (literal_content)))))
+          (index_call
+            method: (operator)
+            arguments: (argument_list
+              (string
+                (literal_content))))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            (index_call
+              method: (operator)
+              arguments: (argument_list
+                (string
+                  (literal_content)))))
+          rhs: (identifier))))))

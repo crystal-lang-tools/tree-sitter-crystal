@@ -13,12 +13,6 @@
   },
   {
     "repo": "owasp-noir/noir",
-    "path": "spec/unit_test/output_builder/postman_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "28c2a852745f19afb21e18e54d0390557908f429074d5c63e3aa58df030d067b"
-  },
-  {
-    "repo": "owasp-noir/noir",
     "path": "spec/unit_test/utils/path_scope_expand_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "2c9b5748692d33dc99bc78f03409231b24400d5b5f36dcc2f1b74fdc001f258d"
@@ -28,12 +22,6 @@
     "path": "src/analyzer/analyzers/javascript/express/router_mount_scanner.cr",
     "kind": "tree_mismatch",
     "fingerprint": "c29c597718fb92e8420cc72842312024f8d5c19141b9dd77f8deb2ca363dac7a"
-  },
-  {
-    "repo": "owasp-noir/noir",
-    "path": "src/miniparsers/go_struct_fields.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "3fc57d2c1f943a9e3ea186051ffd42683bd21199e0f48290b65e858184e14ab6"
   },
   {
     "repo": "crystal-ameba/ameba",
@@ -52,12 +40,6 @@
     "path": "spec/marten/http/content_security_policy_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "0ef81f2d63e77e4248f7c8aaa4acd2c05934c3e1199ea3664399512a0755cfb1"
-  },
-  {
-    "repo": "toddsundsted/ktistec",
-    "path": "spec/controllers/searches_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "11a85f24ba1828c66bf18e53efb444a090d93c20e54405783df2accba7fd6497"
   },
   {
     "repo": "toddsundsted/ktistec",
@@ -120,18 +102,6 @@
     "fingerprint": "fa7db2e40531cd11d7a2fcf1567c7d975702c843a4ed52aa3173c1000068ff70"
   },
   {
-    "repo": "Axentro/Axentro",
-    "path": "src/cli/axe/client.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "8c90d3150a56a1184eb0baa1b1c54b03cbce9efcd8d5557eb4841def369032bf"
-  },
-  {
-    "repo": "Axentro/Axentro",
-    "path": "src/core/node/components/clients_manager.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "b8552855c753af2ba9531ad4d61d923c626e3af22efa9c397ca757fcb0147a6d"
-  },
-  {
     "repo": "lfn-cnti/testsuite",
     "path": "src/tasks/utils/cnf_manager/points.cr",
     "kind": "tree_mismatch",
@@ -145,51 +115,9 @@
   },
   {
     "repo": "savi-lang/savi",
-    "path": "src/savi/compiler/code_gen/continuation_info.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "a438d20907f366d72c5a19e89aa828a6c8dbb59854ca3bc3609a847852581872"
-  },
-  {
-    "repo": "savi-lang/savi",
     "path": "src/savi/compiler/code_gen/ponyrt.cr",
     "kind": "tree_mismatch",
     "fingerprint": "b92654ac07cef874b69bf0a14274fcbbaad7c06a546af73333a1ab18cfbbc7be"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/fuzz/request_macro_ws_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "78ad7897f8ad6116f6802c3653bccce04d8a1612877213d4ca80f5dab540c1f3"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/mcp/server_transport_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "6187dc0acf980f5c148d4fb17aeec302ed7917973c3612f895fe5747d19f39ab"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/mcp/tools/export_formats_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "982af2a0be4d5e376e00b7dcd1baa4090dc3a18f0423b6eaacf71b36b76f5dbc"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/proxy/h2/stream_gate_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "dd62871bc595a7459e1a3fdd59cefa073dfcb977d2d17ff39293dae9f9225732"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/support/macro_origin.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "cd835c3b2aa2d23072fe2b5e4740bcbcab911c75ce242e62b04f22b380c261b8"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/support/mcp_harness.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "225ea50cb9a6ef5ec6846ba3e127ad2e782d3e1ee8ab13bac818615f4ae48a23"
   },
   {
     "repo": "hahwul/gori",

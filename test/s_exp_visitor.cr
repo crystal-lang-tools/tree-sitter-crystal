@@ -1633,35 +1633,10 @@ class SExpVisitor < Crystal::Visitor
     if node.name == "[]=" && node.args_in_brackets?
       in_node("assign") do
         field "lhs" do
-          in_node("index_call") do
-            field "receiver" do
-              node.obj.try &.accept(self)
-            end
-
-            field "method" do
-              print_node("operator")
-            end
-
-            field "arguments" do
-              in_node("argument_list") do
-                node.args[0..-2].each do |arg|
-                  case arg
-                  when Splat
-                    alias_next_node!("splat")
-                  when DoubleSplat
-                    alias_next_node!("double_splat")
-                  end
-
-                  arg.accept(self)
-                end
-
-                if named_args && named_args.size > 0
-                  named_args.each do |named_arg|
-                    named_arg.accept(self)
-                  end
-                end
-              end
-            end
+          if explicit_implicit_index?(node)
+            implicit_index(node) { visit_index_assignment_target(node, show_receiver: false) }
+          else
+            visit_index_assignment_target(node)
           end
         end
 
@@ -1674,8 +1649,8 @@ class SExpVisitor < Crystal::Visitor
     end
 
     index = (node.name == "[]" || node.name == "[]?") && (node.args_in_brackets? || node.name_size == 0)
-    if index && implicit_arg?(node.obj)
-      in_node("implicit_object_call") { visit_call(node, "index_call", is_operator, has_args) }
+    if index && (implicit_arg?(node.obj) || explicit_implicit_index?(node))
+      implicit_index(node) { visit_call(node, "index_call", is_operator, has_args, show_receiver: false) }
     else
       call_name = if implicit_receiver?(node.obj)
                     "implicit_object_call"
@@ -1690,13 +1665,44 @@ class SExpVisitor < Crystal::Visitor
     false
   end
 
-  def visit_call(node : Call, call_name : String, is_operator : Bool, has_args : Bool)
+  private def explicit_implicit_index?(node : Call)
+    implicit_receiver?(node.obj) && source_before(node.name_location).try(&.rstrip.ends_with?('.'))
+  end
+
+  private def implicit_index(node : Call, &)
+    in_node("implicit_object_call") do
+      field("receiver") { node.obj.try &.accept(self) }
+      yield
+    end
+  end
+
+  private def visit_index_assignment_target(node : Call, show_receiver = true)
+    in_node("index_call") do
+      field("receiver") { node.obj.try &.accept(self) } if show_receiver
+      field("method") { print_node("operator") }
+
+      field("arguments") do
+        in_node("argument_list") do
+          node.args[0..-2].each do |arg|
+            case arg
+            when Splat
+              alias_next_node!("splat")
+            when DoubleSplat
+              alias_next_node!("double_splat")
+            end
+            arg.accept(self)
+          end
+          node.named_args.try &.each &.accept(self)
+        end
+      end
+    end
+  end
+
+  def visit_call(node : Call, call_name : String, is_operator : Bool, has_args : Bool, show_receiver = true)
     implicit_block = node.block if implicit_block?(node.block)
 
     in_node(call_name) do
-      field "receiver" do
-        node.obj.try &.accept(self)
-      end
+      field("receiver") { node.obj.try &.accept(self) } if show_receiver
 
       field "method" do
         if is_operator
