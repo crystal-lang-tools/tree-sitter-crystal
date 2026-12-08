@@ -1,29 +1,5 @@
 [
   {
-    "repo": "crystal-lang/crystal",
-    "path": "spec/std/object_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "95a294bd990f0a94df3c5193565c93d7491c757de3bb389bd7a282076b6788db"
-  },
-  {
-    "repo": "luckyframework/lucky",
-    "path": "spec/lucky/base_http_client_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "76a528d71dd54c381c6bc398d44b2a316e049b32b96f869f7f4af25627024e80"
-  },
-  {
-    "repo": "martenframework/marten",
-    "path": "spec/marten/conf/global_settings/content_security_policy_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "c4c1e2a11f33e2f7baf723d7c63d5d78edf3c74636342ef750e34a9bb3313155"
-  },
-  {
-    "repo": "martenframework/marten",
-    "path": "spec/marten/http/content_security_policy_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "0ef81f2d63e77e4248f7c8aaa4acd2c05934c3e1199ea3664399512a0755cfb1"
-  },
-  {
     "repo": "Hentioe/policr",
     "path": "src/policr/commanders/clean_mode.cr",
     "kind": "tree_mismatch",
@@ -40,11 +16,5 @@
     "path": "src/implementations/mri/Implementation.cr",
     "kind": "tree_mismatch",
     "fingerprint": "d4ca6c091644d0a61bec7b7734399920ad81073abd6cd41ccf3bc85e5326a436"
-  },
-  {
-    "repo": "iyilang/iyi",
-    "path": "spec/std/object_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "95a294bd990f0a94df3c5193565c93d7491c757de3bb389bd7a282076b6788db"
   }
 ]

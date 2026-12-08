@@ -1704,3 +1704,51 @@ macro unchanged; end
     name: (identifier)
     body: (expressions
       (macro_content))))
+
+==================================================
+Escaped interpolation openers in generated strings
+:language(crystal)
+==================================================
+
+macro sample(op)
+  it "forwards \#{{ op.id }}" do
+    run
+  end
+  it "forwards \#{plain}" do
+    run
+  end
+  "\{{ deferred }}"
+end
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (escape_sequence)
+        (literal_content))
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (escape_sequence)
+        (literal_content))
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content
+        (escape_sequence)
+        (literal_content))
+      (macro_content))))
