@@ -1752,3 +1752,63 @@ end
         (escape_sequence)
         (literal_content))
       (macro_content))))
+
+===================================================
+Macro substitutions in nested string interpolations
+:language(crystal)
+===================================================
+
+macro generated(name)
+  "call #{translate("prefix.{{name.id}}")}"
+  "nested #{"{{name.id}}"}"
+  "evaluated #{{{ "<literal {{unchanged}}>" }}}"
+end
+"ordinary #{translate("{{literal}}")}"
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (interpolation
+          (call
+            method: (identifier)
+            arguments: (argument_list
+              (string
+                (literal_content)
+                (macro_expression
+                  (call
+                    receiver: (identifier)
+                    method: (identifier))))))))
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (interpolation
+          (string
+            (macro_expression
+              (call
+                receiver: (identifier)
+                method: (identifier))))))
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (interpolation
+          (macro_expression
+            (string
+              (literal_content)))))
+      (macro_content)))
+  (string
+    (literal_content)
+    (interpolation
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (string
+            (literal_content)))))))

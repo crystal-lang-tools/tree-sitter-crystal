@@ -119,6 +119,11 @@ module.exports = grammar({
     $._delimited_string_contents,
     $._macro_string_contents,
     $._string_literal_end,
+    $._nested_macro_string_start,
+    $._macro_interpolation_start,
+    $._macro_interpolation_end,
+    $._macro_interpolation_eval_start,
+    $._macro_interpolation_eval_end,
 
     $._command_literal_start,
     $._command_literal_end,
@@ -748,10 +753,17 @@ module.exports = grammar({
       )))
     },
 
-    string: $ => seq(
-      alias($._string_literal_start, '"'),
-      optional($._string_literal_content),
-      alias($._string_literal_end, '"'),
+    string: $ => choice(
+      seq(
+        alias($._string_literal_start, '"'),
+        optional($._string_literal_content),
+        alias($._string_literal_end, '"'),
+      ),
+      seq(
+        alias($._nested_macro_string_start, '"'),
+        optional($._macro_string_content),
+        alias($._string_literal_end, '"'),
+      ),
     ),
 
     _string_literal_content: $ => repeat1(choice(
@@ -764,17 +776,19 @@ module.exports = grammar({
 
     macro_string: $ => seq(
       alias($._string_literal_start, '"'),
-      repeat(choice(
-        $._line_continuation,
-        alias($._macro_string_contents, $.literal_content),
-        alias($.string_escape_sequence, $.escape_sequence),
-        alias(token.immediate('\\#{'), $.escape_sequence),
-        alias($.ignored_backslash, $.escape_sequence),
-        alias($.macro_interpolation, $.interpolation),
-        $._macro_node,
-      )),
+      optional($._macro_string_content),
       alias($._string_literal_end, '"'),
     ),
+
+    _macro_string_content: $ => repeat1(choice(
+      $._line_continuation,
+      alias($._macro_string_contents, $.literal_content),
+      alias($.string_escape_sequence, $.escape_sequence),
+      alias(token.immediate('\\#{'), $.escape_sequence),
+      alias($.ignored_backslash, $.escape_sequence),
+      alias($.macro_interpolation, $.interpolation),
+      $._macro_node,
+    )),
 
     // Represents multiple strings joined by line continuations. $._line_continuation is
     // not actually included here because it doesn't play with `extras`, see
@@ -823,9 +837,9 @@ module.exports = grammar({
     ),
 
     macro_interpolation: $ => seq(
-      token(prec(1, '#{')),
+      alias($._macro_interpolation_start, '#{'),
       choice($._expression, $._inline_statement, $.generated_identifier),
-      '}',
+      alias($._macro_interpolation_end, '}'),
     ),
 
     generated_identifier: $ => seq(
@@ -2028,9 +2042,9 @@ module.exports = grammar({
     ),
 
     macro_expression: $ => seq(
-      '{{',
+      choice('{{', alias($._macro_interpolation_eval_start, '{{')),
       choice($.splat, $.double_splat, $._expression, $._inline_statement),
-      '}}',
+      choice('}}', alias($._macro_interpolation_eval_end, '}}')),
     ),
 
     macro_statement: $ => seq(

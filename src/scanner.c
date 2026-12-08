@@ -84,6 +84,11 @@ enum Token {
     DELIMITED_STRING_CONTENTS,
     MACRO_STRING_CONTENTS,
     STRING_LITERAL_END,
+    NESTED_MACRO_STRING_START,
+    MACRO_INTERPOLATION_START,
+    MACRO_INTERPOLATION_END,
+    MACRO_INTERPOLATION_EVAL_START,
+    MACRO_INTERPOLATION_EVAL_END,
 
     COMMAND_LITERAL_START,
     COMMAND_LITERAL_END,
@@ -211,6 +216,11 @@ struct State {
     bool has_leading_whitespace;
     bool previous_line_continued;
     uint8_t previous_percent_opener;
+
+    // Generated string interpolation can contain further generated strings.
+    // Macro expressions within it instead evaluate ordinary Crystal strings.
+    uint8_t macro_string_interpolations;
+    uint8_t macro_interpolation_evaluations;
 
     MacroState macro_state;
 
@@ -571,9 +581,16 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
                 if (lexer->lookahead == '{') {
                     if (found_content) {
                         return SR_STOP;
-                    } else {
-                        return SR_STOP_NO_CONTENT;
                     }
+                    if (macro_string && valid_symbols[MACRO_INTERPOLATION_START]
+                        && !valid_symbols[ERROR_RECOVERY] && state->macro_string_interpolations < UINT8_MAX) {
+                        lex_advance(lexer);
+                        lexer->mark_end(lexer);
+                        state->macro_string_interpolations++;
+                        lexer->result_symbol = MACRO_INTERPOLATION_START;
+                        return SR_STOP;
+                    }
+                    return SR_STOP_NO_CONTENT;
                 }
 
                 found_content = true;
@@ -625,6 +642,16 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
                     lexer->mark_end(lexer);
                     lex_advance(lexer);
                     if (lexer->lookahead == '{' || lexer->lookahead == '%') {
+                        if (!found_content && lexer->lookahead == '{'
+                            && valid_symbols[MACRO_INTERPOLATION_EVAL_START]
+                            && state->macro_string_interpolations
+                            && state->macro_interpolation_evaluations < UINT8_MAX) {
+                            lex_advance(lexer);
+                            lexer->mark_end(lexer);
+                            state->macro_interpolation_evaluations++;
+                            lexer->result_symbol = MACRO_INTERPOLATION_EVAL_START;
+                            return SR_STOP;
+                        }
                         return found_content ? SR_STOP : SR_STOP_NO_CONTENT;
                     }
                     lexer->mark_end(lexer);
@@ -2310,6 +2337,14 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
 
             // Start of a macro expression
             if (lexer->lookahead == '{' || lexer->lookahead == '%') {
+                if (lexer->lookahead == '{' && valid_symbols[MACRO_INTERPOLATION_EVAL_START]
+                    && state->macro_string_interpolations
+                    && state->macro_interpolation_evaluations < UINT8_MAX) {
+                    lex_advance(lexer);
+                    state->macro_interpolation_evaluations++;
+                    lexer->result_symbol = MACRO_INTERPOLATION_EVAL_START;
+                    return true;
+                }
                 return false;
             }
 
@@ -2992,8 +3027,10 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             }
             break;
 
-        case '"':
-            if (valid_symbols[STRING_LITERAL_START]) {
+        case '"': {
+            bool nested_macro_string = valid_symbols[NESTED_MACRO_STRING_START]
+                && state->macro_string_interpolations && !state->macro_interpolation_evaluations;
+            if (valid_symbols[STRING_LITERAL_START] || nested_macro_string) {
                 lex_advance(lexer);
 
                 PUSH_LITERAL(state, ((PercentLiteral){
@@ -3003,7 +3040,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                                         .nesting_level = 0,
                                     }));
 
-                lexer->result_symbol = STRING_LITERAL_START;
+                lexer->result_symbol = nested_macro_string ? NESTED_MACRO_STRING_START : STRING_LITERAL_START;
                 return true;
             } else if (valid_symbols[STRING_LITERAL_END]) {
                 lex_advance(lexer);
@@ -3011,6 +3048,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 return true;
             }
             break;
+        }
 
         case '`':
             if (valid_symbols[COMMAND_LITERAL_START]) {
@@ -3402,6 +3440,19 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
 
         case '}':
             lex_advance(lexer);
+            if (valid_symbols[MACRO_INTERPOLATION_EVAL_END] && !valid_symbols[ERROR_RECOVERY]
+                && state->macro_interpolation_evaluations && lexer->lookahead == '}') {
+                lex_advance(lexer);
+                state->macro_interpolation_evaluations--;
+                lexer->result_symbol = MACRO_INTERPOLATION_EVAL_END;
+                return true;
+            }
+            if (valid_symbols[MACRO_INTERPOLATION_END] && !valid_symbols[ERROR_RECOVERY]
+                && state->macro_string_interpolations) {
+                state->macro_string_interpolations--;
+                lexer->result_symbol = MACRO_INTERPOLATION_END;
+                return true;
+            }
 
             // End of a macro expression
             if (lexer->lookahead == '}') {
@@ -3480,6 +3531,11 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(DELIMITED_STRING_CONTENTS);
     LOG_SYMBOL(MACRO_STRING_CONTENTS);
     LOG_SYMBOL(STRING_LITERAL_END);
+    LOG_SYMBOL(NESTED_MACRO_STRING_START);
+    LOG_SYMBOL(MACRO_INTERPOLATION_START);
+    LOG_SYMBOL(MACRO_INTERPOLATION_END);
+    LOG_SYMBOL(MACRO_INTERPOLATION_EVAL_START);
+    LOG_SYMBOL(MACRO_INTERPOLATION_EVAL_END);
     LOG_SYMBOL(COMMAND_LITERAL_START);
     LOG_SYMBOL(COMMAND_LITERAL_END);
     LOG_SYMBOL(STRING_PERCENT_LITERAL_START);
@@ -3559,6 +3615,8 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
     buffer[offset++] = (char)state->has_leading_whitespace;
     buffer[offset++] = (char)state->previous_line_continued;
     buffer[offset++] = (char)state->previous_percent_opener;
+    buffer[offset++] = (char)state->macro_string_interpolations;
+    buffer[offset++] = (char)state->macro_interpolation_evaluations;
 
     buffer[offset++] = (char)state->macro_state.in_comment;
     buffer[offset++] = (char)state->macro_state.non_modifier_keyword_can_begin;
@@ -3611,7 +3669,7 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
 
 #if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
 static_assert(
-    3                                                    // whitespace and continuation state
+    5                                                    // whitespace, continuation, and string interpolation state
             + sizeof(MacroState)                         // macro state
             + 1                                          // literals count
             + sizeof(PercentLiteral) * MAX_LITERAL_COUNT // each literal
@@ -3640,6 +3698,8 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
         state->has_leading_whitespace = false;
         state->previous_line_continued = false;
         state->previous_percent_opener = 0;
+        state->macro_string_interpolations = 0;
+        state->macro_interpolation_evaluations = 0;
 
         reset_macro_state(state);
         return;
@@ -3649,6 +3709,8 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
     state->has_leading_whitespace = (bool)buffer[offset++];
     state->previous_line_continued = (bool)buffer[offset++];
     state->previous_percent_opener = (uint8_t)buffer[offset++];
+    state->macro_string_interpolations = (uint8_t)buffer[offset++];
+    state->macro_interpolation_evaluations = (uint8_t)buffer[offset++];
 
     state->macro_state.in_comment = (bool)buffer[offset++];
     state->macro_state.non_modifier_keyword_can_begin = (bool)buffer[offset++];
