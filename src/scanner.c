@@ -75,6 +75,7 @@ enum Token {
 
     TYPE_FIELD_COLON,
     KEYWORD_TYPE_NAME,
+    DO_BLOCK_END,
     KEYWORD_ARGUMENT_NAME,
     NAMED_ARGUMENT_COLON,
     START_OF_PSEUDO_CALL_ARGUMENTS,
@@ -3128,15 +3129,31 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
         case 'e':
             {
                 bool type_name = valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY];
-                if (type_name || argument_name || valid_symbols[REGULAR_ENSURE_KEYWORD] || valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
+                bool do_block_end = valid_symbols[DO_BLOCK_END] && !valid_symbols[ERROR_RECOVERY];
+                if (do_block_end || type_name || argument_name || valid_symbols[REGULAR_ENSURE_KEYWORD] || valid_symbols[MODIFIER_ENSURE_KEYWORD]) {
                     lex_advance(lexer);
                     if (lexer->lookahead == 'l' && (type_name || argument_name)) {
                         return scan_keyword_name(lexer, "lse", type_name, argument_name);
                     }
                     if (lexer->lookahead != 'n') { return false; }
                     lex_advance(lexer);
-                    if (lexer->lookahead == 'd' && (type_name || argument_name)) {
-                        return scan_keyword_name(lexer, "d", type_name, argument_name);
+                    if (lexer->lookahead == 'd' && (type_name || argument_name || do_block_end)) {
+                        lex_advance(lexer);
+                        if (next_char_is_identifier(lexer)) {
+                            return false;
+                        }
+                        lexer->mark_end(lexer);
+                        // An end followed by a ternary colon closes the do block.
+                        // A parenless macro can still take a typed end argument.
+                        bool typed_argument = type_name && (!do_block_end || valid_symbols[START_OF_PARENLESS_ARGS]);
+                        if (scan_keyword_name(lexer, "", typed_argument, argument_name)) {
+                            return true;
+                        }
+                        if (do_block_end) {
+                            lexer->result_symbol = DO_BLOCK_END;
+                            return true;
+                        }
+                        return false;
                     }
                     if (lexer->lookahead != 's') { return false; }
                     lex_advance(lexer);
@@ -3402,6 +3419,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(UNQUOTED_SYMBOL_CONTENT);
     LOG_SYMBOL(TYPE_FIELD_COLON);
     LOG_SYMBOL(KEYWORD_TYPE_NAME);
+    LOG_SYMBOL(DO_BLOCK_END);
     LOG_SYMBOL(KEYWORD_ARGUMENT_NAME);
     LOG_SYMBOL(NAMED_ARGUMENT_COLON);
     LOG_SYMBOL(START_OF_PSEUDO_CALL_ARGUMENTS);

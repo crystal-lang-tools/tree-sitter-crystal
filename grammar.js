@@ -110,6 +110,7 @@ module.exports = grammar({
     // other leading whitespace.
     $._type_field_colon,
     $._keyword_type_name,
+    $._do_block_end,
     $._keyword_argument_name,
     $._named_argument_colon,
     $._start_of_pseudo_call_arguments,
@@ -2902,7 +2903,7 @@ module.exports = grammar({
         optional(params),
         field('body', seq(optional(alias($._statements, $.expressions)))),
         optional($._rescue_else_ensure),
-        'end',
+        alias($._do_block_end, 'end'),
       )
     },
 
@@ -3063,9 +3064,9 @@ module.exports = grammar({
     conditional: $ => prec.right('ternary_operator', seq(
       field('cond', $._expression),
       '?',
-      field('then', $._expression),
+      field('then', choice($._expression, $._control_transfer)),
       ':',
-      field('else', $._expression),
+      field('else', choice($._expression, $._control_transfer)),
     )),
 
     modifier_if: $ => seq(

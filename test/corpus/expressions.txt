@@ -6229,3 +6229,71 @@ value unless waiting
   (modifier_unless
     then: (identifier)
     cond: (identifier)))
+
+====================================================
+Ternary branches with control transfer and do blocks
+:language(crystal)
+====================================================
+
+def status
+  ready ? return : wait
+end
+
+result = data ? items.any? do |item|
+  item.ready?
+end : false
+
+execute do
+  getter end : String
+end
+
+value = available ? build do
+  prepare
+end : Fallback
+
+---
+
+(expressions
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (conditional
+        cond: (identifier)
+        then: (return)
+        else: (identifier))))
+  (assign
+    lhs: (identifier)
+    rhs: (conditional
+      cond: (identifier)
+      then: (call
+        receiver: (identifier)
+        method: (identifier)
+        block: (block
+          params: (param_list
+            (param
+              name: (identifier)))
+          body: (expressions
+            (call
+              receiver: (identifier)
+              method: (identifier)))))
+      else: (false)))
+  (call
+    method: (identifier)
+    block: (block
+      body: (expressions
+        (call
+          method: (identifier)
+          arguments: (argument_list
+            (type_declaration
+              var: (identifier)
+              type: (constant)))))))
+  (assign
+    lhs: (identifier)
+    rhs: (conditional
+      cond: (identifier)
+      then: (call
+        method: (identifier)
+        block: (block
+          body: (expressions
+            (identifier))))
+      else: (constant))))

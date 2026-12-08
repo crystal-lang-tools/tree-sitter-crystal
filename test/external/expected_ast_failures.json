@@ -91,12 +91,6 @@
   },
   {
     "repo": "owasp-noir/noir",
-    "path": "src/analyzer/analyzers/python/flask.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "d13051b65c0f1ad9689ae539f4b10d27e0c3701832132b8e0dcb6e0da6157ee5"
-  },
-  {
-    "repo": "owasp-noir/noir",
     "path": "src/miniparsers/go_struct_fields.cr",
     "kind": "tree_mismatch",
     "fingerprint": "3fc57d2c1f943a9e3ea186051ffd42683bd21199e0f48290b65e858184e14ab6"
@@ -166,12 +160,6 @@
     "path": "spec/marten/http/content_security_policy_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "0ef81f2d63e77e4248f7c8aaa4acd2c05934c3e1199ea3664399512a0755cfb1"
-  },
-  {
-    "repo": "will/crystal-pg",
-    "path": "src/pq/connection.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "64003bc3fb26a3954601d0f6ae8d7df95d0a027469650f04eb3213e11b948394"
   },
   {
     "repo": "toddsundsted/ktistec",
@@ -415,18 +403,6 @@
   },
   {
     "repo": "hahwul/gori",
-    "path": "spec/proxy/conn/client_conn_message_stream_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "16b8e426e667a4f61b2ccf6196523e2ea3d3c08b2986b6b266ded8d74d193902"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "spec/proxy/h2/stream_gate/body_rule_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "76c6e151182fd9daf19d98a1b62af957486f2606baee3bcbfef95e017e3a9fa0"
-  },
-  {
-    "repo": "hahwul/gori",
     "path": "spec/proxy/h2/stream_gate_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "dd62871bc595a7459e1a3fdd59cefa073dfcb977d2d17ff39293dae9f9225732"
@@ -478,12 +454,6 @@
     "path": "src/gori/session.cr",
     "kind": "tree_mismatch",
     "fingerprint": "576d07758df8223bcc8b799cb8be8a05093881c68b8694ae8affb46d296653a9"
-  },
-  {
-    "repo": "hahwul/gori",
-    "path": "src/gori/tui/runner.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "073f68db7f5a864166a72a62bcf982315da273baf15a1fa64a3364ea201a1296"
   },
   {
     "repo": "straight-shoota/crinja",
