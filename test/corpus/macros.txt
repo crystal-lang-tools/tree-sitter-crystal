@@ -1685,3 +1685,22 @@ end
       (macro_var
         name: (identifier))
       (macro_content))))
+
+==================
+Empty macro bodies
+:language(crystal)
+==================
+
+macro testing!
+end
+macro unchanged; end
+
+---
+
+(expressions
+  (macro_def
+    name: (identifier))
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_content))))

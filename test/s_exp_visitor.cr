@@ -212,6 +212,8 @@ class SExpVisitor < Crystal::Visitor
         when Nop, nil
           break
         when Expressions
+          break if body.keyword.none? && body.expressions.empty?
+
           if body.keyword.paren? || body.keyword.begin?
             # A standalone parenthesized expression or begin block is a
             # statement inside the enclosing body.

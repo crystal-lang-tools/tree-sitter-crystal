@@ -118,11 +118,5 @@
     "path": "spec/std/object_spec.cr",
     "kind": "tree_mismatch",
     "fingerprint": "95a294bd990f0a94df3c5193565c93d7491c757de3bb389bd7a282076b6788db"
-  },
-  {
-    "repo": "hugopl/tijolo",
-    "path": "spec/lame_regex_crystal_code_model_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "5f4f88f930541ba62d42b7f415720d45915f14c247ea0c5fa93841c0f49e465d"
   }
 ]
