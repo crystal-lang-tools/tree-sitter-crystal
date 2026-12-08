@@ -3154,7 +3154,7 @@
       "type": "IMMEDIATE_TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\\\[\\s})\\]>|]"
+        "value": "\\\\[\\\\\\s})\\]>|]"
       }
     },
     "heredoc_body": {

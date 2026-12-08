@@ -2855,3 +2855,35 @@ text = <<-TEXT
       (identifier))
     (literal_content)
     (heredoc_end)))
+
+=====================================================
+Escaped backslashes in percent word and symbol arrays
+:language(crystal)
+=====================================================
+
+%w(\\ alpha \ escaped\ space)
+%i(\\ alpha \ escaped\ space)
+
+---
+
+(expressions
+  (array
+    (string
+      (escape_sequence))
+    (string
+      (literal_content))
+    (string
+      (escape_sequence)
+      (literal_content)
+      (escape_sequence)
+      (literal_content)))
+  (array
+    (symbol
+      (escape_sequence))
+    (symbol
+      (literal_content))
+    (symbol
+      (escape_sequence)
+      (literal_content)
+      (escape_sequence)
+      (literal_content))))

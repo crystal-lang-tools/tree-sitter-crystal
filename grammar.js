@@ -871,9 +871,9 @@ module.exports = grammar({
       $._delimited_array_element_end,
     ),
 
-    // The only escapes in a percent literal array are whitespace or a closing delimiter
+    // Percent literal arrays escape backslashes, whitespace, and closing delimiters
     percent_array_escape_sequence: $ => {
-      return token.immediate(/\\[\s})\]>|]/)
+      return token.immediate(/\\[\\\s})\]>|]/)
     },
 
     heredoc_body: $ => seq(

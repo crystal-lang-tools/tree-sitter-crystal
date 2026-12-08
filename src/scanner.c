@@ -542,12 +542,11 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
                         break;
                     case STRING_ARRAY:
                     case SYMBOL_ARRAY:
-                        // %w and %i allow only '\<whitespace>' or the closing
-                        // delimiter as an escape sequence, so we have to look
-                        // ahead one character.
+                        // Percent arrays escape backslashes, whitespace, and
+                        // the closing delimiter. Look ahead to find which.
                         lexer->mark_end(lexer);
                         lex_advance(lexer);
-                        if (iswspace(lexer->lookahead) || ACTIVE_LITERAL(state)->closing_char == lexer->lookahead) {
+                        if (lexer->lookahead == '\\' || iswspace(lexer->lookahead) || ACTIVE_LITERAL(state)->closing_char == lexer->lookahead) {
                             if (found_content) {
                                 return SR_STOP;
                             } else {

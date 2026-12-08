@@ -42,12 +42,6 @@
     "fingerprint": "d4ca6c091644d0a61bec7b7734399920ad81073abd6cd41ccf3bc85e5326a436"
   },
   {
-    "repo": "hahwul/gori",
-    "path": "spec/tui/highlight_spec.cr",
-    "kind": "tree_mismatch",
-    "fingerprint": "d0b70a070fa22d391c26f573a65d7d58e203b727dce013c261651b46bdc67de9"
-  },
-  {
     "repo": "iyilang/iyi",
     "path": "spec/std/object_spec.cr",
     "kind": "tree_mismatch",
