@@ -2661,7 +2661,8 @@ module.exports = grammar({
 
     pseudo_call_argument_list: $ => choice(
       seq(alias($._start_of_pseudo_call_arguments, '('), $._bare_type, ')'),
-      $._bare_type,
+      // Bare casts parse a union type. Let type suffixes bind before reducing the argument.
+      prec.right(-1, $._type),
     ),
 
     pseudo_responds_to_argument_list: $ => {
