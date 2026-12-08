@@ -50,18 +50,5 @@
       588,
       0
     ]
-  },
-  {
-    "repo": "iyilang/iyi",
-    "path": "src/compiler/iyi/command/test.cr",
-    "kind": "ERROR",
-    "start": [
-      88,
-      10
-    ],
-    "stop": [
-      88,
-      15
-    ]
   }
 ]

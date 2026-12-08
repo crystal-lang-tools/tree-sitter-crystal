@@ -6327,3 +6327,31 @@ register(Option = 1)
       (const_assign
         lhs: (constant)
         rhs: (integer)))))
+
+===============================
+Nil as a typed declaration name
+:language(crystal)
+===============================
+
+shard = nil : String?
+shard = nil
+shard = ready ? nil : String
+
+---
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (type_declaration
+      var: (identifier)
+      type: (nilable_type
+        (constant))))
+  (assign
+    lhs: (identifier)
+    rhs: (nil))
+  (assign
+    lhs: (identifier)
+    rhs: (conditional
+      cond: (identifier)
+      then: (nil)
+      else: (constant))))

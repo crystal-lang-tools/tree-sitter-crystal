@@ -2838,6 +2838,7 @@ module.exports = grammar({
     type_declaration: $ => {
       const variable = field('var', choice(
         $.identifier,
+        alias($.nil, $.identifier),
         alias($.identifier_method_call, $.identifier),
         alias($._keyword_type_name, $.identifier),
         $.instance_var,
