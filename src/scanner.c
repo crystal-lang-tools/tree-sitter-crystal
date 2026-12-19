@@ -148,6 +148,7 @@ enum LiteralTypeEnum {
     STRING_NO_ESCAPE,
     COMMAND,
     STRING_ARRAY,
+    INTERPOLATED_STRING_ARRAY,
     SYMBOL_ARRAY,
     REGEX,
 };
@@ -570,6 +571,7 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
             case '\\':
                 switch (active_type) {
                     case STRING:
+                    case INTERPOLATED_STRING_ARRAY:
                     case COMMAND:
                         if (found_content) {
                             return SR_STOP;
@@ -585,11 +587,11 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
                         break;
                     case STRING_ARRAY:
                     case SYMBOL_ARRAY:
-                        // Percent arrays escape backslashes, whitespace, and
-                        // the closing delimiter. Look ahead to find which.
+                        // Raw arrays only escape backslashes, whitespace, and their delimiters.
                         lexer->mark_end(lexer);
                         lex_advance(lexer);
-                        if (lexer->lookahead == '\\' || iswspace(lexer->lookahead) || ACTIVE_LITERAL(state)->closing_char == lexer->lookahead) {
+                        if (lexer->lookahead == '\\' || iswspace(lexer->lookahead)
+                            || literal->opening_char == lexer->lookahead || literal->closing_char == lexer->lookahead) {
                             if (found_content) {
                                 return SR_STOP;
                             } else {
@@ -635,7 +637,7 @@ static ScanResult scan_string_contents(State *state, TSLexer *lexer, const bool 
             case '\r':
             case '\v':
             case '\f':
-                if (active_type == STRING_ARRAY || active_type == SYMBOL_ARRAY) {
+                if (active_type == STRING_ARRAY || active_type == INTERPOLATED_STRING_ARRAY || active_type == SYMBOL_ARRAY) {
                     assert(found_content || valid_symbols[DELIMITED_ARRAY_ELEMENT_END]);
 
                     if (found_content) {
@@ -1351,6 +1353,7 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                         || lexer->lookahead == 'Q'
                         || lexer->lookahead == 'r'
                         || lexer->lookahead == 'w'
+                        || lexer->lookahead == 'W'
                         || lexer->lookahead == 'x';
                     if (has_prefix) {
                         lex_advance(lexer);
@@ -3005,8 +3008,9 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                         return_symbol = COMMAND_PERCENT_LITERAL_START;
                         break;
                     case 'w':
+                    case 'W':
+                        type = lexer->lookahead == 'W' ? INTERPOLATED_STRING_ARRAY : STRING_ARRAY;
                         lex_advance(lexer);
-                        type = STRING_ARRAY;
                         return_symbol = STRING_ARRAY_PERCENT_LITERAL_START;
                         break;
                     case 'i':
@@ -3147,6 +3151,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                             // Line continuations aren't allowed here
                             return false;
                         case STRING:
+                        case INTERPOLATED_STRING_ARRAY:
                         case COMMAND:
                             // Continue checking for line continuation
                             break;
@@ -3161,6 +3166,11 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
 
                 if (lexer->lookahead == '\n') {
                     lex_advance(lexer);
+                    if (HAS_ACTIVE_LITERAL(state) && ACTIVE_LITERAL(state)->type == INTERPOLATED_STRING_ARRAY) {
+                        while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+                            lex_advance(lexer);
+                        }
+                    }
                     lexer->result_symbol = LINE_CONTINUATION;
                     state->previous_line_continued = true;
                     state->previous_percent_opener = previous_percent_opener;

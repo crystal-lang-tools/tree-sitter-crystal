@@ -3200,13 +3200,42 @@
                 "value": "literal_content"
               },
               {
+                "type": "SYMBOL",
+                "name": "interpolation"
+              },
+              {
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "percent_array_escape_sequence"
+                  "name": "string_escape_sequence"
                 },
                 "named": true,
                 "value": "escape_sequence"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "ignored_backslash"
+                },
+                "named": true,
+                "value": "escape_sequence"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "IMMEDIATE_TOKEN",
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "\\\\\\r?\\n"
+                  }
+                },
+                "named": true,
+                "value": "escape_sequence"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_line_continuation"
               }
             ]
           }
@@ -3216,13 +3245,6 @@
           "name": "_delimited_array_element_end"
         }
       ]
-    },
-    "percent_array_escape_sequence": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "\\\\[\\\\\\s})\\]>|]"
-      }
     },
     "heredoc_body": {
       "type": "SEQ",

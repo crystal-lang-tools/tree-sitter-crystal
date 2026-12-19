@@ -887,17 +887,17 @@ module.exports = grammar({
 
     percent_literal_array_word: $ => seq(
       $._delimited_array_element_start,
+      // The scanner treats interpolation and general escapes as raw text in %w and %i.
       repeat(choice(
         alias($._delimited_string_contents, $.literal_content),
-        alias($.percent_array_escape_sequence, $.escape_sequence),
+        $.interpolation,
+        alias($.string_escape_sequence, $.escape_sequence),
+        alias($.ignored_backslash, $.escape_sequence),
+        alias(token.immediate(/\\\r?\n/), $.escape_sequence),
+        $._line_continuation,
       )),
       $._delimited_array_element_end,
     ),
-
-    // Percent literal arrays escape backslashes, whitespace, and closing delimiters
-    percent_array_escape_sequence: $ => {
-      return token.immediate(/\\[\\\s})\]>|]/)
-    },
 
     heredoc_body: $ => seq(
       $._heredoc_body_start,

@@ -2887,3 +2887,248 @@ Escaped backslashes in percent word and symbol arrays
       (literal_content)
       (escape_sequence)
       (literal_content))))
+
+================================================================================
+word array: '%W{\n}'
+:language(crystal)
+================================================================================
+
+%W{
+}
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array))
+
+================================================================================
+word array: '%W{one\\ two}'
+:language(crystal)
+================================================================================
+
+%W{one\ two}
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (literal_content)
+      (escape_sequence)
+      (literal_content))))
+
+================================================================================
+word array: '%W{one{} two}'
+:language(crystal)
+================================================================================
+
+%W{one{} two}
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (literal_content))
+    (string
+      (literal_content))))
+
+================================================================================
+word array: '%W{\\{one two\\}}'
+:language(crystal)
+================================================================================
+
+%W{\{one two\}}
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (escape_sequence)
+      (literal_content))
+    (string
+      (literal_content)
+      (escape_sequence))))
+
+================================================================================
+word array: '%W[a\\nb a\\tb a\\rb a\\u{61}b]'
+:language(crystal)
+================================================================================
+
+%W[a\nb a\tb a\rb a\u{61}b]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (literal_content)
+      (escape_sequence)
+      (literal_content))
+    (string
+      (literal_content)
+      (escape_sequence)
+      (literal_content))
+    (string
+      (literal_content)
+      (escape_sequence)
+      (literal_content))
+    (string
+      (literal_content)
+      (escape_sequence)
+      (literal_content))))
+
+================================================================================
+word array: '%W[a\\\n  b]'
+:language(crystal)
+================================================================================
+
+%W[a\
+  b]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (literal_content)
+      (literal_content))))
+
+================================================================================
+word array: '%w{\\{one two\\}}'
+:language(crystal)
+================================================================================
+
+%w{\{one two\}}
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (escape_sequence)
+      (literal_content))
+    (string
+      (literal_content)
+      (escape_sequence))))
+
+================================================================================
+word array: '%i(\\(one two\\) three\\ four)'
+:language(crystal)
+================================================================================
+
+%i(\(one two\) three\ four)
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (symbol
+      (escape_sequence)
+      (literal_content))
+    (symbol
+      (literal_content)
+      (escape_sequence))
+    (symbol
+      (literal_content)
+      (escape_sequence)
+      (literal_content))))
+
+================================================================================
+word array: '%w[a\\\n  b]'
+:language(crystal)
+================================================================================
+
+%w[a\
+  b]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (literal_content)
+      (escape_sequence))
+    (string
+      (literal_content))))
+
+================================================================================
+word array: '%w[one #{two} three]'
+:language(crystal)
+================================================================================
+
+%w[one #{two} three]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (literal_content))
+    (string
+      (literal_content))
+    (string
+      (literal_content))))
+
+================================================================================
+word array: '%i[one #{two} three]'
+:language(crystal)
+================================================================================
+
+%i[one #{two} three]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (symbol
+      (literal_content))
+    (symbol
+      (literal_content))
+    (symbol
+      (literal_content))))
+
+================================================================================
+word array: '%W[one #{two} three]'
+:language(crystal)
+================================================================================
+
+%W[one #{two} three]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (literal_content))
+    (string
+      (interpolation
+        (identifier)))
+    (string
+      (literal_content))))
+
+================================================================================
+word array: '%W[one a#{%w(two three)}b four]'
+:language(crystal)
+================================================================================
+
+%W[one a#{%w(two three)}b four]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (string
+      (literal_content))
+    (string
+      (literal_content)
+      (interpolation
+        (array
+          (string
+            (literal_content))
+          (string
+            (literal_content))))
+      (literal_content))
+    (string
+      (literal_content))))

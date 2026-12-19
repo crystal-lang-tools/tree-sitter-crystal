@@ -17386,6 +17386,10 @@
           "named": true
         },
         {
+          "type": "interpolation",
+          "named": true
+        },
+        {
           "type": "literal_content",
           "named": true
         }
