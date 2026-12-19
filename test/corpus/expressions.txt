@@ -6981,3 +6981,56 @@ cond ? foo true : false
       arguments: (argument_list
         (true)))
     else: (false)))
+
+================================================================================
+implicit object assignment
+:language(crystal)
+================================================================================
+
+inner.try &.color=(color)
+x.tap &.keyword = k
+x.each &.a.b = 2
+x.tap(&.flush = true)
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            method: (identifier))
+          rhs: (expressions
+            (identifier))))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            method: (identifier))
+          rhs: (identifier)))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            receiver: (implicit_object_call
+              method: (identifier))
+            method: (identifier))
+          rhs: (integer)))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            method: (identifier))
+          rhs: (true))))))
