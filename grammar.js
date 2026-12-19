@@ -1202,9 +1202,7 @@ module.exports = grammar({
       $._statement_body_end,
     ),
 
-    class_def: $ => seq(
-      optional('abstract'),
-      'class',
+    _class_body_end: $ => seq(
       field('name', choice($.constant, $.generic_type)),
       optional(seq(
         '<', field('superclass', choice($.constant, $.generic_instance_type)),
@@ -1212,14 +1210,16 @@ module.exports = grammar({
       $._statement_body_end,
     ),
 
+    class_def: $ => seq(
+      optional('abstract'),
+      'class',
+      $._class_body_end,
+    ),
+
     struct_def: $ => seq(
       optional('abstract'),
       'struct',
-      field('name', choice($.constant, $.generic_type)),
-      optional(seq(
-        '<', field('superclass', choice($.constant, $.generic_instance_type)),
-      )),
-      $._statement_body_end,
+      $._class_body_end,
     ),
 
     enum_def: $ => seq(
@@ -1447,28 +1447,31 @@ module.exports = grammar({
 
     _operator_token: $ => choice(...operator_tokens),
 
+    // Prefer a receiver in `def self.foo`, while still allowing `def self`.
+    _method_name: $ => prec.right(field('name', choice(
+      $.identifier,
+      alias($.self, $.identifier),
+      alias($.identifier_method_call, $.identifier),
+      alias($.identifier_assign, $.identifier),
+      alias($._operator_token, $.operator),
+      alias('`', $.operator),
+    ))),
+
+    _method_params: $ => seq('(', field('params', optional($.param_list)), ')'),
+
     _base_method_def: $ => {
       const klass = field('class', seq(
         choice($.constant, $.self),
         '.',
       ))
-      const name = field('name', choice(
-        $.identifier,
-        alias($.self, $.identifier),
-        alias($.identifier_method_call, $.identifier),
-        alias($.identifier_assign, $.identifier),
-        alias($._operator_token, $.operator),
-        alias('`', $.operator),
-      ))
-      const params = seq('(', field('params', optional($.param_list)), ')')
       const return_type = field('type', seq($._type_field_separator, $._bare_type))
       const forall = field('forall', $.forall)
 
       return prec.right(seq(
         'def',
         optional(klass),
-        name,
-        optional(params),
+        $._method_name,
+        optional($._method_params),
         optional(return_type),
         optional(forall),
       ))
@@ -1480,10 +1483,10 @@ module.exports = grammar({
       $._exception_handled_block_end,
     ),
 
+    // The enclosing statement list consumes the separator after the signature.
     abstract_method_def: $ => prec.left(seq(
       'abstract',
       $._base_method_def,
-      optional($._terminator),
     )),
 
     _macro_signature: $ => {
@@ -2751,54 +2754,38 @@ module.exports = grammar({
       ))
     },
 
-    argument_list_with_parens: $ => {
-      const args = choice(
-        $._expression,
-        alias($._constant_assignment_argument, $.const_assign),
-        $.underscore,
-        $.splat,
-        $.double_splat,
-        $.named_expr,
-        $.out,
-        // A method definition can be an argument, as in `memoize(def foo ... end)`.
-        $.method_def,
-      )
+    _parenthesized_argument: $ => choice(
+      $._expression,
+      alias($._constant_assignment_argument, $.const_assign),
+      $.underscore,
+      $.splat,
+      $.double_splat,
+      $.named_expr,
+      $.out,
+      // A method definition can be an argument, as in `memoize(def foo ... end)`.
+      $.method_def,
+    ),
 
-      return prec.right(seq(
-        token.immediate('('),
-        optional(seq(
-          args,
-          repeat(seq(',', args)),
-          optional($._trailing_comma),
-        )),
-        ')',
-      ))
-    },
+    argument_list_with_parens: $ => prec.right(seq(
+      token.immediate('('),
+      optional(seq(
+        $._parenthesized_argument,
+        repeat(seq(',', $._parenthesized_argument)),
+        optional($._trailing_comma),
+      )),
+      ')',
+    )),
 
-    argument_list_with_parens_and_block: $ => {
-      const args = choice(
-        $._expression,
-        alias($._constant_assignment_argument, $.const_assign),
-        $.underscore,
-        $.splat,
-        $.double_splat,
-        $.named_expr,
-        $.out,
-        // A method definition can be an argument, as in `memoize(def foo ... end)`.
-        $.method_def,
-      )
-
-      return prec.right(seq(
-        token.immediate('('),
-        optional(seq(
-          args,
-          repeat(seq(',', args)),
-          ',',
-        )),
-        $.block_argument,
-        ')',
-      ))
-    },
+    argument_list_with_parens_and_block: $ => prec.right(seq(
+      token.immediate('('),
+      optional(seq(
+        $._parenthesized_argument,
+        repeat(seq(',', $._parenthesized_argument)),
+        ',',
+      )),
+      $.block_argument,
+      ')',
+    )),
 
     out: $ => seq(
       'out',
@@ -2851,7 +2838,7 @@ module.exports = grammar({
 
     operator_assign: $ => {
       // https://crystal-lang.org/reference/1.5/syntax_and_semantics/operators.html#combined-assignments
-      const combined_operators = [
+      const operator = token(choice(
         '+=',
         '&+=',
         '-=',
@@ -2869,7 +2856,7 @@ module.exports = grammar({
         '>>=',
         '||=',
         '&&=',
-      ]
+      ))
 
       const lhs = field('lhs', choice(
         $.identifier,
@@ -2882,13 +2869,8 @@ module.exports = grammar({
       ))
       const rhs = field('rhs', $._expression)
 
-      const operator = alias(
-        choice(...combined_operators),
-        $.operator,
-      )
-
       return prec('assignment_operator', seq(
-        lhs, operator, rhs,
+        lhs, alias(operator, $.operator), rhs,
       ))
     },
 
