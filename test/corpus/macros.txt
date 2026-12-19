@@ -2059,3 +2059,100 @@ def after; 1; end
     name: (identifier)
     body: (expressions
       (integer))))
+
+================================================================================
+macro splice beside runtime interpolation
+:language(crystal)
+================================================================================
+
+macro show(key)
+  puts "num #{ {{key.id}}_count } #{runtime}"
+end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_content
+        (literal_content)
+        (interpolation
+          (generated_identifier
+            (macro_expression
+              (call
+                receiver: (identifier)
+                method: (identifier)))
+            (identifier)))
+        (literal_content)
+        (interpolation
+          (identifier)))
+      (macro_content))))
+
+================================================================================
+escaped hash before a macro splice in a string
+:language(crystal)
+================================================================================
+
+macro show(key)
+  puts "\#{{key.id}}"
+end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_content
+        (escape_sequence)
+        (literal_content))
+      (macro_content))))
+
+================================================================================
+macro splice in a nested string
+:language(crystal)
+================================================================================
+
+macro label(s)
+  {{ "#{s}|#{s.id}|#{"X#{s.id}"}".id }}
+end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))
+    body: (expressions
+      (macro_content)
+      (macro_expression
+        (call
+          receiver: (string
+            (interpolation
+              (identifier))
+            (literal_content)
+            (interpolation
+              (call
+                receiver: (identifier)
+                method: (identifier)))
+            (literal_content)
+            (interpolation
+              (string
+                (literal_content)
+                (interpolation
+                  (call
+                    receiver: (identifier)
+                    method: (identifier))))))
+          method: (identifier)))
+      (macro_content))))
