@@ -99,7 +99,7 @@ static size_t utf8_codepoint_size(uint8_t text) {
     return 4;
 }
 
-static size_t utf8_to_codepoints(int32_t *codepoints, uint8_t *text, size_t byte_count) {
+static size_t utf8_to_codepoints(int32_t *codepoints, const uint8_t *text, size_t byte_count) {
     size_t n = 0; // index of codepoints
     size_t i;     // index of text
     uint32_t b0, b1, b2, b3 = 0;

@@ -412,6 +412,64 @@ static size_t scan_heredoc_identifier(TSLexer *lexer, uint8_t *word, size_t capa
     }
 }
 
+// Start at the newline before the body and stop just after the terminator.
+static void peek_heredoc_body(TSLexer *lexer, const Heredoc *heredoc) {
+    int32_t codepoints[MAX_HEREDOC_WORD_SIZE];
+    size_t count = utf8_to_codepoints(codepoints, heredoc->identifier.contents, heredoc->identifier.size);
+    while (!lexer->eof(lexer)) {
+        lex_advance(lexer);
+        while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+            lex_advance(lexer);
+        }
+        size_t matched = 0;
+        while (matched < count && lexer->lookahead == codepoints[matched]) {
+            lex_advance(lexer);
+            matched++;
+        }
+        if (matched == count && (lexer->eof(lexer) || lexer->lookahead == '\n' || lexer->lookahead == '\r')) {
+            return;
+        }
+        unsigned angles = 0;
+        while (!lexer->eof(lexer) && lexer->lookahead != '\n') {
+            // A nested heredoc can contain the outer delimiter on a line
+            // of its own. Rather than parse interpolations here, extend
+            // lookahead to EOF for a possible nested opener.
+            if (heredoc->allow_escapes && angles >= 2 && lexer->lookahead == '-') {
+                while (!lexer->eof(lexer)) {
+                    lex_advance(lexer);
+                }
+                return;
+            }
+            angles = lexer->lookahead == '<' ? angles + 1 : 0;
+            lex_advance(lexer);
+        }
+    }
+}
+
+// Whether a statement continues after a heredoc depends on the line after
+// its terminator, which the parser only sees after the body. Read ahead to
+// that point when lexing the heredoc start, without consuming anything.
+// Tree-sitter treats all of it as lookahead of the start token, so an edit
+// in the body or right after it reparses the statement instead of reusing
+// a node that ended before the body.
+static void peek_past_heredocs(State *state, TSLexer *lexer) {
+    // All pending bodies occur in queue order, even with identical
+    // delimiters. An already active body belongs to the enclosing scope.
+    for (uint32_t i = 0; i < state->heredocs.size; i++) {
+        const Heredoc *heredoc = array_get(&state->heredocs, i);
+        if (heredoc->started) {
+            break;
+        }
+        while (!lexer->eof(lexer) && lexer->lookahead != '\n') {
+            lex_advance(lexer);
+        }
+        peek_heredoc_body(lexer, heredoc);
+    }
+    while (!lexer->eof(lexer) && iswspace(lexer->lookahead)) {
+        lex_advance(lexer);
+    }
+}
+
 // Usually scan_whitespace will handle starting heredocs, but it won't be called if a heredoc is
 // already active. This function is called before heredoc contents or whitespace is scanned, so it
 // can handle the start of a nested heredoc.
@@ -2648,6 +2706,8 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                         array_extend(&heredoc.identifier, length, word);
                         push_heredoc(state, heredoc);
                         lexer->result_symbol = HEREDOC_START;
+                        lexer->mark_end(lexer);
+                        peek_past_heredocs(state, lexer);
                         return true;
                     }
                 }
