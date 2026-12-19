@@ -3132,3 +3132,54 @@ word array: '%W[one a#{%w(two three)}b four]'
       (literal_content))
     (string
       (literal_content))))
+
+================================================================================
+tuple types after of in call arguments
+:language(crystal)
+================================================================================
+
+class_getter connections = [] of {writer: Int32, reader: String}
+foo [] of {Int32}
+foo x, {} of String => {a: Int32}
+foo x, {} of {Int32} => String
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (assign
+        lhs: (identifier)
+        rhs: (array
+          of: (named_tuple_type
+            (named_type
+              name: (identifier)
+              (constant))
+            (named_type
+              name: (identifier)
+              (constant)))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (array
+        of: (tuple_type
+          (constant)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (identifier)
+      (hash
+        of_key: (constant)
+        of_value: (named_tuple_type
+          (named_type
+            name: (identifier)
+            (constant))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (identifier)
+      (hash
+        of_key: (tuple_type
+          (constant))
+        of_value: (constant)))))
