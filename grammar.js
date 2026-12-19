@@ -39,6 +39,14 @@ const operator_tokens = [
   '&**',
 ]
 
+// A constant assignment in an argument must end at the next comma.
+function visibilityModifier($, constantAssignment) {
+  return seq(
+    field('visibility', choice($.private, $.protected)),
+    choice($.call, $._declaration_argument, $.lib_def, constantAssignment),
+  )
+}
+
 module.exports = grammar({
   name: 'crystal',
 
@@ -214,6 +222,12 @@ module.exports = grammar({
       'splat_operator',
       $.named_expr,
       'comma',
+    ],
+
+    // In `wrap private a().b`, visibility applies to the chained call.
+    [
+      $._expression,
+      $._declaration_visibility_argument,
     ],
 
     // Operator precedence for the type grammar
@@ -2217,22 +2231,7 @@ module.exports = grammar({
     private: $ => 'private',
     protected: $ => 'protected',
 
-    visibility_modifier: $ => seq(
-      field('visibility', choice($.private, $.protected)),
-      choice(
-        $.call,
-        $.module_def,
-        $.class_def,
-        $.struct_def,
-        $.enum_def,
-        $.lib_def,
-        $.method_def,
-        $.abstract_method_def,
-        $.macro_def,
-        $.const_assign,
-        $.alias,
-      ),
-    ),
+    visibility_modifier: $ => visibilityModifier($, $.const_assign),
 
     array_like: $ => seq(
       field('name', choice($.constant, $.generic_instance_type)),
@@ -2320,13 +2319,15 @@ module.exports = grammar({
       $.alias,
     ),
 
-    _declaration_visibility_argument: $ => seq(
-      field('visibility', choice($.private, $.protected)),
-      $._declaration_argument,
+    _declaration_visibility_argument: $ => visibilityModifier(
+      $, alias($._constant_assignment_argument, $.const_assign),
     ),
 
     _constant_assignment_argument: $ => prec.right('assignment_operator', seq(
-      field('lhs', $.constant), '=', field('rhs', $._expression),
+      field('lhs', $.constant),
+      optional(field('type', seq($._type_field_separator, $._bare_type))),
+      '=',
+      field('rhs', $._expression),
     )),
 
     _global_method: $ => {

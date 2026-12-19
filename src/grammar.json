@@ -9699,19 +9699,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "module_def"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "class_def"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "struct_def"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "enum_def"
+              "name": "_declaration_argument"
             },
             {
               "type": "SYMBOL",
@@ -9719,23 +9707,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "method_def"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "abstract_method_def"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "macro_def"
-            },
-            {
-              "type": "SYMBOL",
               "name": "const_assign"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "alias"
             }
           ]
         }
@@ -10468,8 +10440,30 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "_declaration_argument"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "call"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_declaration_argument"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "lib_def"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_constant_assignment_argument"
+              },
+              "named": true,
+              "value": "const_assign"
+            }
+          ]
         }
       ]
     },
@@ -10486,6 +10480,31 @@
               "type": "SYMBOL",
               "name": "constant"
             }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "type",
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_type_field_separator"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_bare_type"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           },
           {
             "type": "STRING",
@@ -16305,6 +16324,16 @@
       {
         "type": "STRING",
         "value": "comma"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "_expression"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_declaration_visibility_argument"
       }
     ],
     [

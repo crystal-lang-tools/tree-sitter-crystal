@@ -2861,3 +2861,81 @@ property enum : Int32
       (type_declaration
         var: (identifier)
         type: (constant)))))
+
+================================================================================
+visibility on a call, constant or lib passed as a macro argument
+:language(crystal)
+================================================================================
+
+wrap private getter foo : String
+wrap private FOO = 1
+wrap private BAR : Int32 = 2
+wrap private lib Native
+  fun call : Int32
+end
+wrap protected getter item : Int32
+wrap private a().b
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (visibility_modifier
+        visibility: (private)
+        (call
+          method: (identifier)
+          arguments: (argument_list
+            (type_declaration
+              var: (identifier)
+              type: (constant)))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (visibility_modifier
+        visibility: (private)
+        (const_assign
+          lhs: (constant)
+          rhs: (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (visibility_modifier
+        visibility: (private)
+        (const_assign
+          lhs: (constant)
+          type: (constant)
+          rhs: (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (visibility_modifier
+        visibility: (private)
+        (lib_def
+          name: (constant)
+          body: (expressions
+            (fun_def
+              name: (identifier)
+              type: (constant)))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (visibility_modifier
+        visibility: (protected)
+        (call
+          method: (identifier)
+          arguments: (argument_list
+            (type_declaration
+              var: (identifier)
+              type: (constant)))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (visibility_modifier
+        visibility: (private)
+        (call
+          receiver: (call
+            method: (identifier)
+            arguments: (argument_list))
+          method: (identifier))))))
