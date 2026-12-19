@@ -146,6 +146,8 @@ module.exports = grammar({
 
     // signal to reset the macro state
     $._macro_start,
+    // The same after a macro's parameters, consuming the separator Crystal drops there
+    $._macro_start_after_params,
     $._macro_whitespace_trim,
 
     // Special versions of the `{%` token that look ahead for the next keyword.
@@ -1474,6 +1476,7 @@ module.exports = grammar({
       const name = field('name', choice(
         $.identifier,
         alias($.identifier_method_call, $.identifier),
+        alias($.identifier_assign, $.identifier),
         alias($._operator_token, $.operator),
         alias('`', $.operator),
       ))
@@ -1486,14 +1489,16 @@ module.exports = grammar({
       return seq(
         'macro',
         name,
-        choice(params, $._terminator),
+        choice(
+          seq(params, $._macro_start_after_params),
+          seq($._terminator, $._macro_start),
+        ),
       )
     },
 
     macro_def: $ => {
       return seq(
         $._macro_signature,
-        $._macro_start,
         field('body', optional(alias(
           repeat($._macro_def_content),
           $.expressions,
@@ -1745,9 +1750,11 @@ module.exports = grammar({
       const exp = seq(
         optional($._start_of_macro_var_exps),
         token.immediate('{'),
-        $._expression,
-        repeat(seq(',', $._expression)),
-        optional(','),
+        optional(seq(
+          $._expression,
+          repeat(seq(',', $._expression)),
+          optional(','),
+        )),
         '}',
       )
 

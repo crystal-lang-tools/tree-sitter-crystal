@@ -111,6 +111,7 @@ enum Token {
     REGEX_MODIFIER,
 
     MACRO_START,
+    MACRO_START_AFTER_PARAMS,
     MACRO_WHITESPACE_TRIM,
     MACRO_DELIMITER_END,
     MACRO_DELIMITER_ELSE,
@@ -1036,6 +1037,11 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
     // NOTE: See also the comments for MacroState.in_comment and
     // MacroState.non_modifier_keyword_can_begin
 
+    // The grammar consumed %var, so a following if/unless is a modifier.
+    if (valid_symbols[START_OF_MACRO_VAR_EXPS]) {
+        state->macro_state.non_modifier_keyword_can_begin = false;
+    }
+
     lexer->result_symbol = MACRO_CONTENT;
 
     if (valid_symbols[MACRO_CONTENT_NESTING]) {
@@ -1714,9 +1720,10 @@ static ScanResult scan_macro_contents(State *state, TSLexer *lexer, const bool *
                 keyword_can_begin = true;
                 continue;
 
+            case ';':
             case '(':
             case '[':
-                // These nesting characters may be followed by a keyword
+                // Crystal allows nesting keywords after a separator or opener.
                 lex_advance(lexer);
                 lexer->mark_end(lexer);
                 found_content = true;
@@ -2279,6 +2286,27 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
     if (valid_symbols[MACRO_START] && !valid_symbols[ERROR_RECOVERY]) {
         reset_macro_state(state);
         lexer->result_symbol = MACRO_START;
+        return true;
+    }
+
+    if (valid_symbols[MACRO_START_AFTER_PARAMS] && !valid_symbols[ERROR_RECOVERY]) {
+        // After `macro foo(x)`, Crystal drops one `;` or line break, or
+        // else the spaces before the body. The rest is macro text.
+        if (lexer->lookahead == ';' || lexer->lookahead == '\n') {
+            lex_advance(lexer);
+        } else if (lexer->lookahead == '\r') {
+            lex_advance(lexer);
+            if (lexer->lookahead == '\n') {
+                lex_advance(lexer);
+            }
+        } else {
+            while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+                lex_advance(lexer);
+            }
+        }
+        lexer->mark_end(lexer);
+        reset_macro_state(state);
+        lexer->result_symbol = MACRO_START_AFTER_PARAMS;
         return true;
     }
 
@@ -3571,6 +3599,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(HEREDOC_END);
     LOG_SYMBOL(REGEX_MODIFIER);
     LOG_SYMBOL(MACRO_START);
+    LOG_SYMBOL(MACRO_START_AFTER_PARAMS);
     LOG_SYMBOL(MACRO_WHITESPACE_TRIM);
     LOG_SYMBOL(MACRO_DELIMITER_END);
     LOG_SYMBOL(MACRO_DELIMITER_ELSE);

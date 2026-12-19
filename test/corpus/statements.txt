@@ -1746,9 +1746,7 @@ end
     name: (operator)
     params: (param_list
       (param
-        name: (identifier)))
-    body: (expressions
-      (macro_content))))
+        name: (identifier)))))
 
 ========================
 method in private module

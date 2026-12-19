@@ -877,7 +877,6 @@ macro bar() if true; puts "yes"; end end
     body: (expressions
       (macro_content)
       (macro_content)
-      (macro_content)
       (macro_content
         (literal_content))
       (macro_content)
@@ -1812,3 +1811,251 @@ end
         arguments: (argument_list
           (string
             (literal_content)))))))
+
+================================================================================
+inline macro: macro foo;end
+:language(crystal)
+================================================================================
+
+macro foo;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo=;end
+:language(crystal)
+================================================================================
+
+macro foo=;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo(x, *args);{{ x }};end
+:language(crystal)
+================================================================================
+
+macro foo(x, *args);{{ x }};end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier))
+      (splat_param
+        name: (identifier)))
+    body: (expressions
+      (macro_expression
+        (identifier))
+      (macro_content)))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo;bar{% if x %}body{% end %}baz;end
+:language(crystal)
+================================================================================
+
+macro foo;bar{% if x %}body{% end %}baz;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_content)
+      (macro_if
+        cond: (identifier)
+        then: (expressions
+          (macro_content)))
+      (macro_content)))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo;def bar;1;end;end
+:language(crystal)
+================================================================================
+
+macro foo;def bar;1;end;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_content)
+      (macro_content)
+      (macro_content)
+      (macro_content)))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo;if %var;true;end;end
+:language(crystal)
+================================================================================
+
+macro foo;if %var;true;end;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_content)
+      (macro_content)
+      (macro_var
+        name: (identifier))
+      (macro_content)
+      (macro_content)
+      (macro_content)))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo;%var if true;end
+:language(crystal)
+================================================================================
+
+macro foo;%var if true;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_var
+        name: (identifier))
+      (macro_content)))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo;%var unless true;end
+:language(crystal)
+================================================================================
+
+macro foo;%var unless true;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_var
+        name: (identifier))
+      (macro_content)))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo;%var{}end
+:language(crystal)
+================================================================================
+
+macro foo;%var{}end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_var
+        name: (identifier))))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo;%var{1, x} = hello;end
+:language(crystal)
+================================================================================
+
+macro foo;%var{1, x} = hello;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_var
+        name: (identifier)
+        (integer)
+        (identifier))
+      (macro_content)))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+inline macro: macro foo;"text;end";end
+:language(crystal)
+================================================================================
+
+macro foo;"text;end";end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def
+    name: (identifier)
+    body: (expressions
+      (macro_content
+        (literal_content))
+      (macro_content)))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
