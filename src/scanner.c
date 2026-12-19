@@ -1908,6 +1908,17 @@ static bool scan_keyword_type_name(TSLexer *lexer) {
     return true;
 }
 
+// Advance over an exact prefix, returning whether all of it matched.
+static bool advance_prefix(TSLexer *lexer, const char *prefix) {
+    for (; *prefix; ++prefix) {
+        if (lexer->lookahead != *prefix) {
+            return false;
+        }
+        lex_advance(lexer);
+    }
+    return true;
+}
+
 // Reserved words can name arguments when followed by a single, adjacent colon.
 // Leave the colon for the grammar so it is excluded from the identifier range.
 static bool scan_keyword_name(TSLexer *lexer, const char *keyword, bool type_name, bool argument_name) {
@@ -1916,6 +1927,13 @@ static bool scan_keyword_name(TSLexer *lexer, const char *keyword, bool type_nam
             return false;
         }
         lex_advance(lexer);
+    }
+
+    // A predicate name such as `nil?:` or `as?:` can also name an argument.
+    bool suffix = false;
+    if (argument_name && (lexer->lookahead == '?' || lexer->lookahead == '!')) {
+        lex_advance(lexer);
+        suffix = true;
     }
 
     if (argument_name && lexer->lookahead == ':') {
@@ -1927,7 +1945,7 @@ static bool scan_keyword_name(TSLexer *lexer, const char *keyword, bool type_nam
         }
         return false;
     }
-    return type_name && scan_keyword_type_name(lexer);
+    return !suffix && type_name && scan_keyword_type_name(lexer);
 }
 
 // Advance while the next character is a space, tab, or newline
@@ -3341,12 +3359,23 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
         case 'w':
             return argument_name && scan_keyword_name(lexer, "with", false, true);
         case 'b':
-        case 't':
             if (argument_name || (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY])) {
-                const char *keyword = lexer->lookahead == 'b' ? "begin" : "then";
-                return scan_keyword_name(lexer, keyword, valid_symbols[KEYWORD_TYPE_NAME], argument_name);
+                return scan_keyword_name(lexer, "begin", valid_symbols[KEYWORD_TYPE_NAME], argument_name);
             }
             break;
+        case 't':
+            if (argument_name || (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY])) {
+                lex_advance(lexer);
+                if (argument_name && lexer->lookahead == 'r') {
+                    return scan_keyword_name(lexer, "rue", false, true);
+                }
+                return scan_keyword_name(lexer, "hen", valid_symbols[KEYWORD_TYPE_NAME], argument_name);
+            }
+            break;
+        case 'f':
+            return argument_name && scan_keyword_name(lexer, "false", false, true);
+        case 'n':
+            return argument_name && scan_keyword_name(lexer, "nil", false, true);
         case 'e':
             {
                 bool type_name = valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY];
@@ -3407,6 +3436,9 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 if (argument_name && lexer->lookahead == 'n') {
                     return scan_keyword_name(lexer, "n", false, true);
                 }
+                if (argument_name && lexer->lookahead == 's') {
+                    return scan_keyword_name(lexer, "s_a", false, true);
+                }
                 if (lexer->lookahead != 'f') {
                     return false;
                 }
@@ -3442,12 +3474,18 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             }
             break;
         case 'r':
-            if (valid_symbols[REGULAR_RESCUE_KEYWORD] || valid_symbols[MODIFIER_RESCUE_KEYWORD]) {
+            if (argument_name || valid_symbols[REGULAR_RESCUE_KEYWORD] || valid_symbols[MODIFIER_RESCUE_KEYWORD]) {
                 lex_advance(lexer);
                 if (lexer->lookahead != 'e') { return false; }
                 lex_advance(lexer);
                 if (lexer->lookahead != 's') { return false; }
                 lex_advance(lexer);
+                if (argument_name && lexer->lookahead == 'p') {
+                    return scan_keyword_name(lexer, "ponds_to", false, true);
+                }
+                if (!valid_symbols[REGULAR_RESCUE_KEYWORD] && !valid_symbols[MODIFIER_RESCUE_KEYWORD]) {
+                    return false;
+                }
                 if (lexer->lookahead != 'c') { return false; }
                 lex_advance(lexer);
                 if (lexer->lookahead != 'u') { return false; }
@@ -3479,7 +3517,14 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             break;
         case 's':
             if (argument_name || (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY])) {
-                return scan_keyword_name(lexer, "select", valid_symbols[KEYWORD_TYPE_NAME], argument_name);
+                // `select` and `self` share their first three letters.
+                if (!advance_prefix(lexer, "sel")) {
+                    return false;
+                }
+                if (lexer->lookahead == 'f') {
+                    return argument_name && scan_keyword_name(lexer, "f", false, true);
+                }
+                return scan_keyword_name(lexer, "ect", valid_symbols[KEYWORD_TYPE_NAME], argument_name);
             }
             break;
         case 'u':

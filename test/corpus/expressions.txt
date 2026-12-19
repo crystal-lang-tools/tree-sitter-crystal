@@ -6849,3 +6849,135 @@ end
     lhs: (constant)
     rhs: (class_def
       name: (constant))))
+
+================================================================================
+keywords as named arguments
+:language(crystal)
+================================================================================
+
+pages.series(begin: 2, end: 2)
+before_save(if: nil, unless: nil) do
+  x = 1
+end
+validate_format_of(color, with: /\A#[0-9a-fA-F]{6}\z/)
+before_save :foo, if: nil, unless: nil
+@[MyAnn(if: true, with: 1)]
+x[if: 1, with: 2]
+foo(true: 1, false: 2, nil: 3, self: 4, nil?: 5, as?: 6, is_a?: 7, responds_to?: 8)
+cond ? foo a : b
+cond ? foo nil : x
+cond ? foo true : false
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (nil))
+      (named_expr
+        name: (identifier)
+        (nil)))
+    block: (block
+      body: (expressions
+        (assign
+          lhs: (identifier)
+          rhs: (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (identifier)
+      (named_expr
+        name: (identifier)
+        (regex
+          (literal_content)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (symbol
+        (literal_content))
+      (named_expr
+        name: (identifier)
+        (nil))
+      (named_expr
+        name: (identifier)
+        (nil))))
+  (annotation
+    (constant)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (true))
+      (named_expr
+        name: (identifier)
+        (integer))))
+  (index_call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))))
+  (conditional
+    cond: (identifier)
+    then: (call
+      method: (identifier)
+      arguments: (argument_list
+        (identifier)))
+    else: (identifier))
+  (conditional
+    cond: (identifier)
+    then: (call
+      method: (identifier)
+      arguments: (argument_list
+        (nil)))
+    else: (identifier))
+  (conditional
+    cond: (identifier)
+    then: (call
+      method: (identifier)
+      arguments: (argument_list
+        (true)))
+    else: (false)))
