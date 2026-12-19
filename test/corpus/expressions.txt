@@ -7034,3 +7034,75 @@ x.tap(&.flush = true)
           lhs: (implicit_object_call
             method: (identifier))
           rhs: (true))))))
+
+================================================================================
+declaration keywords as argument names
+:language(crystal)
+================================================================================
+
+span class: item[0].to_s do
+  text item
+end
+foo(class: 1, struct: 2, module: 3, enum: 4, alias: 5, macro: 6, abstract: 7, private: 8, protected: 9)
+foo class: 1, private: 2
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (call
+          receiver: (index_call
+            receiver: (identifier)
+            method: (operator)
+            arguments: (argument_list
+              (integer)))
+          method: (identifier))))
+    block: (block
+      body: (expressions
+        (call
+          method: (identifier)
+          arguments: (argument_list
+            (identifier))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr
+        name: (identifier)
+        (integer))
+      (named_expr
+        name: (identifier)
+        (integer)))))

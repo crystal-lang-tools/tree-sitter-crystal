@@ -6608,43 +6608,47 @@
       ]
     },
     "forall": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "forall"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_constant_segment"
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "forall"
           },
-          "named": true,
-          "value": "constant"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_constant_segment"
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_constant_segment"
+            },
+            "named": true,
+            "value": "constant"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ","
                 },
-                "named": true,
-                "value": "constant"
-              }
-            ]
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_constant_segment"
+                  },
+                  "named": true,
+                  "value": "constant"
+                }
+              ]
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     "param_list": {
       "type": "CHOICE",
@@ -10384,7 +10388,16 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "method_def"
+          "name": "_declaration_argument"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_declaration_visibility_argument"
+          },
+          "named": true,
+          "value": "visibility_modifier"
         },
         {
           "type": "ALIAS",
@@ -10394,6 +10407,69 @@
           },
           "named": true,
           "value": "const_assign"
+        }
+      ]
+    },
+    "_declaration_argument": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "method_def"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "abstract_method_def"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "macro_def"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "class_def"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "struct_def"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "module_def"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "enum_def"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "alias"
+        }
+      ]
+    },
+    "_declaration_visibility_argument": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "visibility",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "private"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "protected"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_declaration_argument"
         }
       ]
     },
@@ -12916,6 +12992,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "out"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "method_def"
                       }
                     ]
                   },
@@ -12963,6 +13043,10 @@
                             {
                               "type": "SYMBOL",
                               "name": "out"
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "method_def"
                             }
                           ]
                         }
@@ -13049,6 +13133,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "out"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "method_def"
                       }
                     ]
                   },
@@ -13096,6 +13184,10 @@
                             {
                               "type": "SYMBOL",
                               "name": "out"
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "method_def"
                             }
                           ]
                         }

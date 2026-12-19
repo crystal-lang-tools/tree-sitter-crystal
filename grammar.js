@@ -1532,11 +1532,11 @@ module.exports = grammar({
     forall: $ => {
       const constant = alias($._constant_segment, $.constant)
 
-      return seq(
+      return prec.right(seq(
         'forall',
         constant,
         repeat(seq(',', constant)),
-      )
+      ))
     },
 
     param_list: $ => {
@@ -2301,9 +2301,28 @@ module.exports = grammar({
       )
     },
 
+    // A declaration can be the only argument, as in `memoize def foo`,
+    // `memoize private def foo` or `wrap class Foo`.
     special_argument_list: $ => choice(
-      $.method_def,
+      $._declaration_argument,
+      alias($._declaration_visibility_argument, $.visibility_modifier),
       alias($._constant_assignment_argument, $.const_assign),
+    ),
+
+    _declaration_argument: $ => choice(
+      $.method_def,
+      $.abstract_method_def,
+      $.macro_def,
+      $.class_def,
+      $.struct_def,
+      $.module_def,
+      $.enum_def,
+      $.alias,
+    ),
+
+    _declaration_visibility_argument: $ => seq(
+      field('visibility', choice($.private, $.protected)),
+      $._declaration_argument,
     ),
 
     _constant_assignment_argument: $ => prec.right('assignment_operator', seq(
@@ -2740,6 +2759,8 @@ module.exports = grammar({
         $.double_splat,
         $.named_expr,
         $.out,
+        // A method definition can be an argument, as in `memoize(def foo ... end)`.
+        $.method_def,
       )
 
       return prec.right(seq(
@@ -2762,6 +2783,8 @@ module.exports = grammar({
         $.double_splat,
         $.named_expr,
         $.out,
+        // A method definition can be an argument, as in `memoize(def foo ... end)`.
+        $.method_def,
       )
 
       return prec.right(seq(

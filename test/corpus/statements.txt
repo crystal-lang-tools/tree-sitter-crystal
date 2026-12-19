@@ -2590,3 +2590,274 @@ ITEM : {Key: Int32} = {Key: 1}
       (named_expr
         name: (identifier)
         (integer)))))
+
+================================================================================
+declarations as macro call arguments
+:language(crystal)
+================================================================================
+
+memoize def method_3(arg_a : String, arg_b : String = "default-arg-b") : String
+  arg_a + ", " + arg_b
+end
+
+class A
+  memoize def foo : Int32
+    1
+  end
+
+  foo abstract def baz : Int32
+
+  def bar : String
+    "hi"
+  end
+end
+
+private memoize def find_current_user(id : String | User::PrimaryKeyType) : User?
+  nil
+end
+
+memoize def self.bar : Int32
+  1
+end
+
+foo abstract def bar : Int32
+
+memoize private def foo
+  1
+end
+
+Mod.memoize def foo : Int32
+  1
+end
+
+memoize(def foo
+  1
+end)
+
+wrap class Foo
+  def x; end
+end
+
+wrap struct Bar
+  def x; end
+end
+
+wrap module Baz
+end
+
+wrap macro qux
+  1
+end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (method_def
+        name: (identifier)
+        params: (param_list
+          (param
+            name: (identifier)
+            type: (constant))
+          (param
+            name: (identifier)
+            type: (constant)
+            default: (string
+              (literal_content))))
+        type: (constant)
+        body: (expressions
+          (call
+            receiver: (call
+              receiver: (identifier)
+              method: (operator)
+              arguments: (argument_list
+                (string
+                  (literal_content))))
+            method: (operator)
+            arguments: (argument_list
+              (identifier)))))))
+  (class_def
+    name: (constant)
+    body: (expressions
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (method_def
+            name: (identifier)
+            type: (constant)
+            body: (expressions
+              (integer)))))
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (abstract_method_def
+            name: (identifier)
+            type: (constant))))
+      (method_def
+        name: (identifier)
+        type: (constant)
+        body: (expressions
+          (string
+            (literal_content))))))
+  (visibility_modifier
+    visibility: (private)
+    (call
+      method: (identifier)
+      arguments: (argument_list
+        (method_def
+          name: (identifier)
+          params: (param_list
+            (param
+              name: (identifier)
+              type: (union_type
+                (constant)
+                (constant))))
+          type: (nilable_type
+            (constant))
+          body: (expressions
+            (nil))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (method_def
+        class: (self)
+        name: (identifier)
+        type: (constant)
+        body: (expressions
+          (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (abstract_method_def
+        name: (identifier)
+        type: (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (visibility_modifier
+        visibility: (private)
+        (method_def
+          name: (identifier)
+          body: (expressions
+            (integer))))))
+  (call
+    receiver: (constant)
+    method: (identifier)
+    arguments: (argument_list
+      (method_def
+        name: (identifier)
+        type: (constant)
+        body: (expressions
+          (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (method_def
+        name: (identifier)
+        body: (expressions
+          (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (class_def
+        name: (constant)
+        body: (expressions
+          (method_def
+            name: (identifier))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (struct_def
+        name: (constant)
+        body: (expressions
+          (method_def
+            name: (identifier))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (module_def
+        name: (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (macro_def
+        name: (identifier)
+        body: (expressions
+          (macro_content))))))
+
+================================================================================
+declaration keywords as type declaration names
+:language(crystal)
+================================================================================
+
+property class : String
+property? private : Bool
+property protected : Bool = false
+getter macro : Crystal::Macro
+property? abstract : Bool
+property? struct : Bool
+getter module : Module
+property alias : String?
+property enum : Int32
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant)
+        value: (false))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (nilable_type
+          (constant)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (type_declaration
+        var: (identifier)
+        type: (constant)))))

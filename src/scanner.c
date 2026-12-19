@@ -2461,6 +2461,9 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
     }
 
     bool argument_name = valid_symbols[KEYWORD_ARGUMENT_NAME] && !valid_symbols[ERROR_RECOVERY];
+    // Keywords that can start a declaration argument, as in `wrap class Foo`,
+    // still name a type declaration, as in `property class : String`.
+    bool keyword_type_name = valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY];
 
     switch (lexer->lookahead) {
         case '(':
@@ -3349,7 +3352,40 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             }
             break;
         case 'a':
-            return argument_name && scan_keyword_name(lexer, "as", false, true);
+            if (!argument_name && !keyword_type_name) {
+                break;
+            }
+            lex_advance(lexer);
+            switch (lexer->lookahead) {
+                case 's':
+                    return argument_name && scan_keyword_name(lexer, "s", false, true);
+                case 'b':
+                    return scan_keyword_name(lexer, "bstract", keyword_type_name, argument_name);
+                case 'l':
+                    return scan_keyword_name(lexer, "lias", keyword_type_name, argument_name);
+                default:
+                    return false;
+            }
+        case 'c':
+            return (argument_name || keyword_type_name)
+                && scan_keyword_name(lexer, "class", keyword_type_name, argument_name);
+        case 'm':
+            if (!argument_name && !keyword_type_name) {
+                break;
+            }
+            lex_advance(lexer);
+            if (lexer->lookahead == 'a') {
+                return scan_keyword_name(lexer, "acro", keyword_type_name, argument_name);
+            }
+            return scan_keyword_name(lexer, "odule", keyword_type_name, argument_name);
+        case 'p':
+            if ((!argument_name && !keyword_type_name) || !advance_prefix(lexer, "pr")) {
+                break;
+            }
+            if (lexer->lookahead == 'i') {
+                return scan_keyword_name(lexer, "ivate", keyword_type_name, argument_name);
+            }
+            return scan_keyword_name(lexer, "otected", keyword_type_name, argument_name);
         case 'd':
             // Keep `getter def : Def` distinct from `memoize def method`.
             if (argument_name || (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY])) {
@@ -3386,6 +3422,9 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                     }
                     if (lexer->lookahead != 'n') { return false; }
                     lex_advance(lexer);
+                    if (lexer->lookahead == 'u' && (type_name || argument_name)) {
+                        return scan_keyword_name(lexer, "um", type_name, argument_name);
+                    }
                     if (lexer->lookahead == 'd') {
                         // A parenless macro can take a typed `end` argument.
                         // Otherwise leave the token available to close a block before a ternary colon.
@@ -3517,8 +3556,12 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             break;
         case 's':
             if (argument_name || (valid_symbols[KEYWORD_TYPE_NAME] && !valid_symbols[ERROR_RECOVERY])) {
+                lex_advance(lexer);
+                if (lexer->lookahead == 't') {
+                    return scan_keyword_name(lexer, "truct", keyword_type_name, argument_name);
+                }
                 // `select` and `self` share their first three letters.
-                if (!advance_prefix(lexer, "sel")) {
+                if (!advance_prefix(lexer, "el")) {
                     return false;
                 }
                 if (lexer->lookahead == 'f') {
