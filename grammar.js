@@ -3174,7 +3174,8 @@ module.exports = grammar({
 
       return seq(
         'case',
-        optional(cond),
+        repeat(';'),
+        optional(seq(cond, repeat(';'))),
         repeat($.when),
         optional($.else),
         'end',
@@ -3184,6 +3185,7 @@ module.exports = grammar({
     select: $ => {
       return seq(
         'select',
+        repeat(';'),
         repeat($.when),
         optional($.else),
         'end',
@@ -3211,7 +3213,9 @@ module.exports = grammar({
 
       return seq(
         'case',
+        repeat(';'),
         cond,
+        repeat(';'),
         repeat1($.in),
         'end',
       )

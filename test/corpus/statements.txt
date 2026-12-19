@@ -2314,3 +2314,146 @@ end
           (param
             name: (class_var)
             type: (constant)))))))
+
+================================================================================
+semicolon-separated branches: case 1; when 1; 2; else; 3; end
+:language(crystal)
+================================================================================
+
+case 1; when 1; 2; else; 3; end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (case
+    cond: (integer)
+    (when
+      cond: (integer)
+      body: (expressions
+        (integer)))
+    (else
+      body: (expressions
+        (integer))))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+semicolon-separated branches: case;when true;1;end
+:language(crystal)
+================================================================================
+
+case;when true;1;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (case
+    (when
+      cond: (true)
+      body: (expressions
+        (integer))))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+semicolon-separated branches: case value;;when 1, 2 then 3;end
+:language(crystal)
+================================================================================
+
+case value;;when 1, 2 then 3;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (case
+    cond: (identifier)
+    (when
+      cond: (integer)
+      cond: (integer)
+      body: (expressions
+        (integer))))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+semicolon-separated branches: case value;in Bool;1;end
+:language(crystal)
+================================================================================
+
+case value;in Bool;1;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (case
+    cond: (identifier)
+    (in
+      cond: (constant)
+      body: (expressions
+        (integer))))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+semicolon-separated branches: case / /; when / /; / /; else; / /; end
+:language(crystal)
+================================================================================
+
+case / /; when / /; / /; else; / /; end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (case
+    cond: (regex
+      (literal_content))
+    (when
+      cond: (regex
+        (literal_content))
+      body: (expressions
+        (regex
+          (literal_content))))
+    (else
+      body: (expressions
+        (regex
+          (literal_content)))))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
+
+================================================================================
+semicolon-separated branches: select;when channel.receive;1;end
+:language(crystal)
+================================================================================
+
+select;when channel.receive;1;end
+def after; 1; end
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (select
+    (when
+      cond: (call
+        receiver: (identifier)
+        method: (identifier))
+      body: (expressions
+        (integer))))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (integer))))
