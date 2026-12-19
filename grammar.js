@@ -2807,10 +2807,11 @@ module.exports = grammar({
 
     const_assign: $ => {
       const lhs = field('lhs', $.constant)
+      const type = field('type', seq($._type_field_separator, $._bare_type))
       const rhs = field('rhs', choice($._expression, $._control_transfer, $._non_inline_statement))
 
       return prec.right('assignment_operator', seq(
-        lhs, '=', rhs,
+        lhs, optional(type), '=', rhs,
       ))
     },
 

@@ -2457,3 +2457,136 @@ def after; 1; end
     name: (identifier)
     body: (expressions
       (integer))))
+
+================================================================================
+typed constant: FOO : Int64
+:language(crystal)
+================================================================================
+
+FOO : Int64 = 1
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    type: (constant)
+    rhs: (integer)))
+
+================================================================================
+typed constant: FOO : Foo::Bar
+:language(crystal)
+================================================================================
+
+FOO : Foo::Bar = 1
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    type: (constant)
+    rhs: (integer)))
+
+================================================================================
+typed constant: Foo::BAR : Int64
+:language(crystal)
+================================================================================
+
+Foo::BAR : Int64 = 1
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    type: (constant)
+    rhs: (integer)))
+
+================================================================================
+typed constant: ::FOO : Int64
+:language(crystal)
+================================================================================
+
+::FOO : Int64 = 1
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    type: (constant)
+    rhs: (integer)))
+
+================================================================================
+typed constant: ::Foo::BAR : Int64
+:language(crystal)
+================================================================================
+
+::Foo::BAR : Int64 = 1
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    type: (constant)
+    rhs: (integer)))
+
+================================================================================
+typed constant: VALUES : Array(String?)
+:language(crystal)
+================================================================================
+
+VALUES : Array(String?) = [nil]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    type: (generic_instance_type
+      (constant)
+      params: (param_list
+        (nilable_type
+          (constant))))
+    rhs: (array
+      (nil))))
+
+================================================================================
+typed constant: CHOICE : String | Nil
+:language(crystal)
+================================================================================
+
+CHOICE : String | Nil = nil
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    type: (union_type
+      (constant)
+      (constant))
+    rhs: (nil)))
+
+================================================================================
+typed constant: ITEM : {Key: Int32}
+:language(crystal)
+================================================================================
+
+ITEM : {Key: Int32} = {Key: 1}
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (const_assign
+    lhs: (constant)
+    type: (named_tuple_type
+      (named_type
+        name: (identifier)
+        (constant)))
+    rhs: (named_tuple
+      (named_expr
+        name: (identifier)
+        (integer)))))

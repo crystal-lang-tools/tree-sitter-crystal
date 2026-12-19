@@ -1849,6 +1849,23 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : TypeDeclaration)
+    # The grammar parses a typed constant, `FOO : Int64 = 1`, as a constant
+    # assignment with a type, so it stays with untyped constant assignments.
+    if node.var.is_a?(Crystal::Path)
+      in_node("const_assign") do
+        field "lhs" do
+          node.var.accept self
+        end
+        field "type" do
+          node.declared_type.accept self
+        end
+        field "rhs" do
+          node.value.try &.accept self
+        end
+      end
+      return false
+    end
+
     in_node("type_declaration") do
       field "var" do
         node.var.accept self
