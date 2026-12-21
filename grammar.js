@@ -3165,28 +3165,13 @@ module.exports = grammar({
       )
     },
 
-    case: $ => {
-      const cond = field('cond', $._expression)
+    _case_head: $ => seq('case', repeat(';')),
+    _case_condition: $ => seq(field('cond', $._expression), repeat(';')),
+    _when_clauses: $ => seq(repeat($.when), optional($.else), 'end'),
 
-      return seq(
-        'case',
-        repeat(';'),
-        optional(seq(cond, repeat(';'))),
-        repeat($.when),
-        optional($.else),
-        'end',
-      )
-    },
+    case: $ => seq($._case_head, optional($._case_condition), $._when_clauses),
 
-    select: $ => {
-      return seq(
-        'select',
-        repeat(';'),
-        repeat($.when),
-        optional($.else),
-        'end',
-      )
-    },
+    select: $ => seq('select', repeat(';'), $._when_clauses),
 
     in: $ => {
       const cond = field('cond', choice(
@@ -3204,18 +3189,7 @@ module.exports = grammar({
       )
     },
 
-    exhaustive_case: $ => {
-      const cond = field('cond', $._expression)
-
-      return seq(
-        'case',
-        repeat(';'),
-        cond,
-        repeat(';'),
-        repeat1($.in),
-        'end',
-      )
-    },
+    exhaustive_case: $ => seq($._case_head, $._case_condition, repeat1($.in), 'end'),
 
     asm: $ => seq(
       'asm',
