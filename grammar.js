@@ -2116,22 +2116,14 @@ module.exports = grammar({
       $._macro_end_keyword,
     ),
 
-    macro_if: $ => seq(
-      $._macro_if_cond,
-      optional($._trimmed_macro_then),
-      optional(
-        field('else', choice($.macro_elsif, $.macro_else)),
-      ),
-      $._macro_end_keyword,
+    _macro_if_branch: $ => choice(
+      seq($._trimmed_macro_then, optional(field('else', choice($.macro_elsif, $.macro_else)))),
+      field('else', choice($.macro_elsif, $.macro_else)),
     ),
 
-    macro_elsif: $ => seq(
-      $._macro_elsif_cond,
-      optional($._trimmed_macro_then),
-      optional(
-        field('else', choice($.macro_elsif, $.macro_else)),
-      ),
-    ),
+    macro_if: $ => seq($._macro_if_cond, optional($._macro_if_branch), $._macro_end_keyword),
+
+    macro_elsif: $ => seq($._macro_elsif_cond, optional($._macro_if_branch)),
 
     macro_else: $ => seq(
       $._macro_else_keyword,
@@ -2669,22 +2661,19 @@ module.exports = grammar({
       $._expression,
     )),
 
-    named_expr: $ => {
-      const name = field('name', choice(
+    _named_argument_key: $ => seq(
+      field('name', choice(
         $.identifier,
         alias($._keyword_argument_name, $.identifier),
         alias($._constant_segment, $.identifier),
         alias($.identifier_method_call, $.identifier),
         $.string,
         alias($.string_percent_literal, $.string),
-      ))
+      )),
+      alias($._named_argument_colon, ':'),
+    ),
 
-      return seq(
-        name,
-        alias($._named_argument_colon, ':'),
-        choice($._expression, $.out),
-      )
-    },
+    named_expr: $ => seq($._named_argument_key, choice($._expression, $.out)),
 
     argument_list_no_parens: $ => prec.right(seq(
       optional($._start_of_parenless_args),
@@ -3051,13 +3040,13 @@ module.exports = grammar({
 
     until: $ => seq('until', $._loop_tail),
 
-    if: $ => seq(
-      alias($._regular_if_keyword, 'if'),
+    _if_branch: $ => seq(
       $._conditional_head,
       optional(field('then', $.then)),
       optional(field('else', choice($.elsif, $.else))),
-      'end',
     ),
+
+    if: $ => seq(alias($._regular_if_keyword, 'if'), $._if_branch, 'end'),
 
     unless: $ => seq(
       alias($._regular_unless_keyword, 'unless'),
@@ -3069,17 +3058,7 @@ module.exports = grammar({
 
     then: $ => seq($._statements),
 
-    elsif: $ => {
-      const then = field('then', $.then)
-      const else_ = field('else', choice($.elsif, $.else))
-
-      return seq(
-        'elsif',
-        $._conditional_head,
-        optional(then),
-        optional(else_),
-      )
-    },
+    elsif: $ => seq('elsif', $._if_branch),
 
     else: $ => seq(
       'else',
