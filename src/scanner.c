@@ -3738,6 +3738,13 @@ unsigned tree_sitter_crystal_external_scanner_serialize(void *payload, char *buf
     memcpy(buffer + offset, &state->macro_state.literal, sizeof(PercentLiteral));
     offset += sizeof(PercentLiteral);
     buffer[offset++] = state->macro_state.in_heredoc;
+
+    // Omit the variable-length section when all four collections are empty.
+    if (!state->macro_state.heredoc_size && !state->macro_state.interpolation_count
+        && !state->literals.size && !state->heredocs.size) {
+        return offset;
+    }
+
     memcpy(buffer + offset, &state->macro_state.heredoc_size, sizeof(uint16_t));
     offset += sizeof(uint16_t);
     memcpy(buffer + offset, state->macro_state.heredocs, state->macro_state.heredoc_size);
@@ -3832,6 +3839,14 @@ void tree_sitter_crystal_external_scanner_deserialize(void *payload, const char 
     memcpy(&state->macro_state.literal, buffer + offset, sizeof(PercentLiteral));
     offset += sizeof(PercentLiteral);
     state->macro_state.in_heredoc = (bool)buffer[offset++];
+
+    if (length == offset) {
+        // The literal and heredoc arrays were already cleared above.
+        state->macro_state.heredoc_size = 0;
+        state->macro_state.interpolation_count = 0;
+        return;
+    }
+
     memcpy(&state->macro_state.heredoc_size, buffer + offset, sizeof(uint16_t));
     offset += sizeof(uint16_t);
     memcpy(state->macro_state.heredocs, buffer + offset, state->macro_state.heredoc_size);
