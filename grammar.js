@@ -111,6 +111,7 @@ module.exports = grammar({
     $._method_return_colon,
     $._keyword_type_name,
     $._keyword_argument_name,
+    $._keyword_external_name,
     $._named_argument_colon,
     $._start_of_pseudo_call_arguments,
 
@@ -182,6 +183,13 @@ module.exports = grammar({
   ],
 
   word: $ => $.identifier,
+
+  // Keep the next declaration visible after an unfinished parameter list.
+  // Keywords are still legal as external parameter names.
+  reserved: {
+    global: $ => [],
+    parameter: $ => ['def', 'end'],
+  },
 
   inline: $ => [
     $._argument,
@@ -1564,10 +1572,10 @@ module.exports = grammar({
 
     param: $ => {
       const extern_name = field('extern_name', choice(
-        $.identifier, $.string,
+        $.identifier, $.string, alias($._keyword_external_name, $.identifier),
       ))
       const name = field('name', choice(
-        $.identifier,
+        reserved('parameter', $.identifier),
         alias($.identifier_method_call, $.identifier),
         $.instance_var,
         $.class_var,

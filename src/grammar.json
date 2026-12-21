@@ -6962,6 +6962,15 @@
                   {
                     "type": "SYMBOL",
                     "name": "string"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_keyword_external_name"
+                    },
+                    "named": true,
+                    "value": "identifier"
                   }
                 ]
               }
@@ -6978,8 +6987,12 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "identifier"
+                "type": "RESERVED",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                "context_name": "parameter"
               },
               {
                 "type": "ALIAS",
@@ -16576,6 +16589,10 @@
     },
     {
       "type": "SYMBOL",
+      "name": "_keyword_external_name"
+    },
+    {
+      "type": "SYMBOL",
       "name": "_named_argument_colon"
     },
     {
@@ -16739,5 +16756,17 @@
     "_type_field_separator"
   ],
   "supertypes": [],
-  "reserved": {}
+  "reserved": {
+    "global": [],
+    "parameter": [
+      {
+        "type": "STRING",
+        "value": "def"
+      },
+      {
+        "type": "STRING",
+        "value": "end"
+      }
+    ]
+  }
 }

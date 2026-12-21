@@ -3015,3 +3015,34 @@ end
     params: (param_list
       (param
         name: (identifier)))))
+
+================================================================================
+Keyword parameter labels and symbol bodies
+:language(crystal)
+================================================================================
+def foo(end x, def y)
+  :value
+end
+def bar()
+  :String
+end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param
+        extern_name: (identifier)
+        name: (identifier))
+      (param
+        extern_name: (identifier)
+        name: (identifier)))
+    body: (expressions
+      (symbol
+        (literal_content))))
+  (method_def
+    name: (identifier)
+    body: (expressions
+      (symbol
+        (literal_content)))))

@@ -68,6 +68,7 @@ enum Token {
     METHOD_RETURN_COLON,
     KEYWORD_TYPE_NAME,
     KEYWORD_ARGUMENT_NAME,
+    KEYWORD_EXTERNAL_NAME,
     NAMED_ARGUMENT_COLON,
     START_OF_PSEUDO_CALL_ARGUMENTS,
 
@@ -2460,6 +2461,22 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
         return true;
     }
 
+    // A keyword can label a parameter only if its local name follows
+    // on the same line. Leave a standalone end for error recovery.
+    if (valid_symbols[KEYWORD_EXTERNAL_NAME] && !valid_symbols[ERROR_RECOVERY]
+        && (lexer->lookahead == 'e' || lexer->lookahead == 'd')) {
+        if (!advance_prefix(lexer, lexer->lookahead == 'e' ? "end" : "def")) {
+            return false;
+        }
+        if (lexer->lookahead != ' ' && lexer->lookahead != '\t') {
+            return false;
+        }
+        lexer->mark_end(lexer);
+        advance_space(lexer);
+        lexer->result_symbol = KEYWORD_EXTERNAL_NAME;
+        return next_char_is_identifier(lexer) || lexer->lookahead == '@';
+    }
+
     bool argument_name = valid_symbols[KEYWORD_ARGUMENT_NAME] && !valid_symbols[ERROR_RECOVERY];
     // Keywords that can start a declaration argument, as in `wrap class Foo`,
     // still name a type declaration, as in `property class : String`.
@@ -3664,6 +3681,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(METHOD_RETURN_COLON);
     LOG_SYMBOL(KEYWORD_TYPE_NAME);
     LOG_SYMBOL(KEYWORD_ARGUMENT_NAME);
+    LOG_SYMBOL(KEYWORD_EXTERNAL_NAME);
     LOG_SYMBOL(NAMED_ARGUMENT_COLON);
     LOG_SYMBOL(START_OF_PSEUDO_CALL_ARGUMENTS);
     LOG_SYMBOL(STRING_LITERAL_START);

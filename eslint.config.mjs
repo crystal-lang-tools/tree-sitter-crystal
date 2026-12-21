@@ -19,6 +19,7 @@ export default [
         prec: 'readonly',
         repeat: 'readonly',
         repeat1: 'readonly',
+        reserved: 'readonly',
         seq: 'readonly',
         token: 'readonly',
       },

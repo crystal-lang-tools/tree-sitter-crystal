@@ -707,3 +707,35 @@ def/(x); end
 --------------------------------------------------------------------------------
 
 (ERROR)
+
+================================================================================
+An unfinished parameter list preserves the following method
+================================================================================
+def first(x)
+  x
+end
+
+def foo(x,
+end
+
+def last(y)
+  y
+end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param name: (identifier)))
+    body: (expressions (identifier)))
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param name: (identifier)))
+    (MISSING ")"))
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param name: (identifier)))
+    body: (expressions (identifier))))
