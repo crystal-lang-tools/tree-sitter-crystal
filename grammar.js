@@ -2062,8 +2062,21 @@ module.exports = grammar({
     ),
 
     _macro_expression_body: $ => choice(
-      $.splat, $.double_splat, $._expression, $._inline_statement,
+      $.splat,
+      $.double_splat,
+      $._expression,
+      $._inline_statement,
+      alias($._macro_nil_call, $.call),
     ),
+
+    // Within a macro, nil? can be an ordinary method with arguments.
+    _macro_nil_call: $ => seq(
+      optional(seq(field('receiver', $._expression), '.')),
+      field('method', alias('nil?', $.identifier)),
+      field('arguments', alias($._macro_nil_args, $.argument_list)),
+    ),
+
+    _macro_nil_args: $ => seq('(', $._parenthesized_arguments, ')'),
 
     macro_statement: $ => seq(
       '{%',

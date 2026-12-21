@@ -2156,3 +2156,24 @@ end
                     method: (identifier))))))
           method: (identifier)))
       (macro_content))))
+
+================================================================================
+nil predicates with arguments inside macro expressions
+:language(crystal)
+================================================================================
+{{ foo.nil?(foo) }}
+{{ nil?(foo) }}
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_expression
+    (call
+      receiver: (identifier)
+      method: (identifier)
+      arguments: (argument_list
+        (identifier))))
+  (macro_expression
+    (call
+      method: (identifier)
+      arguments: (argument_list
+        (identifier)))))
