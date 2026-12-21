@@ -1633,6 +1633,7 @@ class SExpVisitor < Crystal::Visitor
 
         field "rhs" do
           value = node.args.first
+          alias_next_node!("splat") if value.is_a?(Splat)
           if implicit_receiver?(node.obj) && source_before(value.location).try(&.rstrip.ends_with?("=("))
             in_node("expressions") { value.accept(self) }
           else
@@ -1644,11 +1645,18 @@ class SExpVisitor < Crystal::Visitor
       return false
     end
 
-    if node.name == "[]=" && node.args_in_brackets?
+    if node.name == "[]=" && (node.args_in_brackets? || source_at(node.name_location).try(&.matches?(/\A\[\]\s+=/)))
       in_node("assign") do
         field "lhs" do
           if explicit_implicit_index?(node)
-            implicit_index(node) { visit_index_assignment_target(node, show_receiver: false) }
+            if node.args.size == 1 && !node.named_args
+              in_node("implicit_object_call") do
+                field("receiver") { node.obj.try &.accept(self) }
+                field("method") { print_node("operator") }
+              end
+            else
+              implicit_index(node) { visit_index_assignment_target(node, show_receiver: false) }
+            end
           else
             visit_index_assignment_target(node)
           end
@@ -1694,6 +1702,8 @@ class SExpVisitor < Crystal::Visitor
     in_node("index_call") do
       field("receiver") { node.obj.try &.accept(self) } if show_receiver
       field("method") { print_node("operator") }
+
+      next if node.args.size == 1 && !node.named_args
 
       field("arguments") do
         in_node("argument_list") do

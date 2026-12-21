@@ -7224,3 +7224,56 @@ foo %W
     method: (operator)
     arguments: (argument_list
       (constant))))
+
+================================================================================
+empty bracket setter after a dot
+:language(crystal)
+================================================================================
+a.[] = 1
+--------------------------------------------------------------------------------
+
+(expressions
+  (assign
+    lhs: (index_call
+      receiver: (identifier)
+      method: (operator))
+    rhs: (integer)))
+
+================================================================================
+splat argument to a setter
+:language(crystal)
+================================================================================
+foo.bar=(*baz)
+foo.bar= *baz
+--------------------------------------------------------------------------------
+
+(expressions
+  (assign
+    lhs: (assign_call
+      receiver: (identifier)
+      method: (identifier))
+    rhs: (splat
+      (identifier)))
+  (assign
+    lhs: (assign_call
+      receiver: (identifier)
+      method: (identifier))
+    rhs: (splat
+      (identifier))))
+
+================================================================================
+empty bracket setter on an implicit receiver
+:language(crystal)
+================================================================================
+foo &.[] = 1
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            method: (operator))
+          rhs: (integer))))))

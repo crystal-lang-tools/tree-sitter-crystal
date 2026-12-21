@@ -2118,6 +2118,10 @@
             "named": true
           },
           {
+            "type": "splat",
+            "named": true
+          },
+          {
             "type": "string",
             "named": true
           },

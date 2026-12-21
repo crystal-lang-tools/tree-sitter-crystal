@@ -2764,6 +2764,10 @@ module.exports = grammar({
       ),
     ),
 
+    _empty_index_target: $ => seq(
+      field('receiver', $._expression), '.', field('method', alias('[]', $.operator)),
+    ),
+
     assign: $ => {
       const lhs = field('lhs', choice(
         $.underscore,
@@ -2775,11 +2779,12 @@ module.exports = grammar({
         $.index_call,
         alias($.index_operator, $.index_call),
         $.special_variable,
+        alias($._empty_index_target, $.index_call),
       ))
-      const rhs = field('rhs', $._expression)
-
-      return prec('assignment_operator', seq(
-        lhs, '=', rhs,
+      const splat = field('rhs', $.splat)
+      return prec('assignment_operator', choice(
+        seq(lhs, '=', field('rhs', $._expression)),
+        seq(field('lhs', $.assign_call), '=', choice(splat, seq('(', splat, ')'))),
       ))
     },
 

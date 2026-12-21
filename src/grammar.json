@@ -13243,73 +13243,168 @@
         }
       ]
     },
+    "_empty_index_target": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "receiver",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "."
+        },
+        {
+          "type": "FIELD",
+          "name": "method",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "[]"
+            },
+            "named": true,
+            "value": "operator"
+          }
+        }
+      ]
+    },
     "assign": {
       "type": "PREC",
       "value": "assignment_operator",
       "content": {
-        "type": "SEQ",
+        "type": "CHOICE",
         "members": [
           {
-            "type": "FIELD",
-            "name": "lhs",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "lhs",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "underscore"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "instance_var"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "class_var"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "macro_var"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "assign_call"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "index_call"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "index_operator"
+                      },
+                      "named": true,
+                      "value": "index_call"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "special_variable"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_empty_index_target"
+                      },
+                      "named": true,
+                      "value": "index_call"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "STRING",
+                "value": "="
+              },
+              {
+                "type": "FIELD",
+                "name": "rhs",
+                "content": {
                   "type": "SYMBOL",
-                  "name": "underscore"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "instance_var"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "class_var"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "macro_var"
-                },
-                {
+                  "name": "_expression"
+                }
+              }
+            ]
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "lhs",
+                "content": {
                   "type": "SYMBOL",
                   "name": "assign_call"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "index_call"
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "index_operator"
-                  },
-                  "named": true,
-                  "value": "index_call"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "special_variable"
                 }
-              ]
-            }
-          },
-          {
-            "type": "STRING",
-            "value": "="
-          },
-          {
-            "type": "FIELD",
-            "name": "rhs",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
+              },
+              {
+                "type": "STRING",
+                "value": "="
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "rhs",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "splat"
+                    }
+                  },
+                  {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "("
+                      },
+                      {
+                        "type": "FIELD",
+                        "name": "rhs",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "splat"
+                        }
+                      },
+                      {
+                        "type": "STRING",
+                        "value": ")"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
