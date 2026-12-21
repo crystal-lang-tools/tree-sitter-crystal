@@ -1129,7 +1129,7 @@ module.exports = grammar({
       optional(','),
     ),
 
-    method_proc: $ => {
+    _method_proc_target: $ => {
       const receiver = field('receiver', choice(
         $.identifier,
         $.instance_var,
@@ -1154,6 +1154,10 @@ module.exports = grammar({
         )),
       )
 
+      return prec.right(choice(seq(receiver, '.', method), plain_method))
+    },
+
+    method_proc: $ => {
       const param_types = seq(
         '(',
         field('params', alias($.type_instance_param_list, $.param_list)),
@@ -1162,10 +1166,7 @@ module.exports = grammar({
 
       return prec.right(seq(
         '->',
-        choice(
-          seq(receiver, '.', method),
-          plain_method,
-        ),
+        $._method_proc_target,
         optional(param_types),
       ))
     },
@@ -1469,23 +1470,20 @@ module.exports = grammar({
 
     _method_params: $ => seq('(', field('params', optional($.param_list)), ')'),
 
-    _base_method_def: $ => {
+    _method_head: $ => {
       const klass = field('class', seq(
         choice($.constant, $.self),
         '.',
       ))
-      const return_type = field('type', seq($._type_field_separator, $._bare_type))
-      const forall = field('forall', $.forall)
-
-      return prec.right(seq(
-        'def',
-        optional(klass),
-        $._method_name,
-        optional($._method_params),
-        optional(return_type),
-        optional(forall),
-      ))
+      return seq('def', optional(klass), $._method_name)
     },
+
+    _base_method_def: $ => prec.right(seq(
+      $._method_head,
+      optional($._method_params),
+      optional(field('type', seq($._type_field_separator, $._bare_type))),
+      optional(field('forall', $.forall)),
+    )),
 
     method_def: $ => seq(
       $._base_method_def,
