@@ -1030,6 +1030,12 @@ module.exports = grammar({
       )
     },
 
+    _hash_entries: $ => seq(
+      $.hash_entry,
+      repeat(seq(',', $.hash_entry)),
+      optional($._trailing_comma),
+    ),
+
     hash: $ => {
       const of_type = seq(
         'of',
@@ -1041,9 +1047,8 @@ module.exports = grammar({
       return choice(
         seq(
           alias($._start_of_hash_or_tuple, '{'),
-          $.hash_entry,
-          repeat(seq(',', $.hash_entry)),
-          $._trailing_curly_end,
+          $._hash_entries,
+          '}',
           optional(of_type),
         ),
         seq(
@@ -1949,12 +1954,12 @@ module.exports = grammar({
       alias($._unary_double_star, '**'), $._type,
     )),
 
-    tuple_type: $ => seq(
-      alias($._start_of_tuple_type, '{'),
+    tuple_type: $ => seq(alias($._start_of_tuple_type, '{'), $._tuple_types, '}'),
+
+    _tuple_types: $ => seq(
       $._splattable_type,
       repeat(seq(',', $._splattable_type)),
       optional(','),
-      '}',
     ),
 
     named_type: $ => {
@@ -1973,12 +1978,12 @@ module.exports = grammar({
       )
     },
 
-    named_tuple_type: $ => seq(
-      alias($._start_of_named_tuple_type, '{'),
+    named_tuple_type: $ => seq(alias($._start_of_named_tuple_type, '{'), $._named_types, '}'),
+
+    _named_types: $ => seq(
       $.named_type,
       repeat(seq(',', $.named_type)),
       optional(','),
-      '}',
     ),
 
     // `generic_type` is used for generic class/module/struct definitions, e.g.

@@ -3913,6 +3913,43 @@
         }
       ]
     },
+    "_hash_entries": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "hash_entry"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "hash_entry"
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_trailing_comma"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
     "hash": {
       "type": "CHOICE",
       "members": [
@@ -3930,27 +3967,11 @@
             },
             {
               "type": "SYMBOL",
-              "name": "hash_entry"
+              "name": "_hash_entries"
             },
             {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "hash_entry"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_trailing_curly_end"
+              "type": "STRING",
+              "value": "}"
             },
             {
               "type": "CHOICE",
@@ -8213,6 +8234,19 @@
         },
         {
           "type": "SYMBOL",
+          "name": "_tuple_types"
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
+    "_tuple_types": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "_splattable_type"
         },
         {
@@ -8242,10 +8276,6 @@
               "type": "BLANK"
             }
           ]
-        },
-        {
-          "type": "STRING",
-          "value": "}"
         }
       ]
     },
@@ -8323,6 +8353,19 @@
         },
         {
           "type": "SYMBOL",
+          "name": "_named_types"
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
+    "_named_types": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "named_type"
         },
         {
@@ -8352,10 +8395,6 @@
               "type": "BLANK"
             }
           ]
-        },
-        {
-          "type": "STRING",
-          "value": "}"
         }
       ]
     },
