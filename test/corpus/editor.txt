@@ -1,0 +1,18 @@
+================================================================================
+Return types while editing colon spacing
+================================================================================
+def foo:String
+end
+def foo :String
+end
+def foo():String
+end
+def foo() :String
+end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def name: (identifier) type: (constant))
+  (method_def name: (identifier) type: (constant))
+  (method_def name: (identifier) type: (constant))
+  (method_def name: (identifier) type: (constant)))

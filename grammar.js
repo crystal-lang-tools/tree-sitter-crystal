@@ -108,6 +108,7 @@ module.exports = grammar({
     // A literal like `/\s:\s/` or `' : '` in the grammar causes problems with
     // other leading whitespace.
     $._type_field_colon,
+    $._method_return_colon,
     $._keyword_type_name,
     $._keyword_argument_name,
     $._named_argument_colon,
@@ -1450,23 +1451,31 @@ module.exports = grammar({
       )
     },
 
+    _method_return_type: $ => field('type', seq(alias($._method_return_colon, ':'), $._bare_type)),
+
+    // Without parameters or a return type, a method name must be followed
+    // by a statement separator. After a signature the body may start inline.
     _base_method_def: $ => prec.right(seq(
       $._method_head,
-      optional($._method_params),
-      optional(field('type', seq($._type_field_separator, $._bare_type))),
+      choice(
+        seq($._method_params, optional($._method_return_type)),
+        $._method_return_type,
+      ),
       optional(field('forall', $.forall)),
     )),
 
     method_def: $ => seq(
-      $._base_method_def,
-      optional($._terminator),
+      choice(
+        seq($._method_head, $._terminator),
+        seq($._base_method_def, optional($._terminator)),
+      ),
       $._exception_handled_block_end,
     ),
 
     // The enclosing statement list consumes the separator after the signature.
     abstract_method_def: $ => prec.left(seq(
       'abstract',
-      $._base_method_def,
+      choice($._method_head, $._base_method_def),
     )),
 
     _macro_signature: $ => {

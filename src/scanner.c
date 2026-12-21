@@ -65,6 +65,7 @@ enum Token {
     UNQUOTED_SYMBOL_CONTENT,
 
     TYPE_FIELD_COLON,
+    METHOD_RETURN_COLON,
     KEYWORD_TYPE_NAME,
     KEYWORD_ARGUMENT_NAME,
     NAMED_ARGUMENT_COLON,
@@ -541,7 +542,7 @@ static bool scan_whitespace(State *state, TSLexer *lexer, const bool *valid_symb
                         }
                     } else if (lexer->lookahead == '#') {
                         // Comments don't interrupt line continuations
-                    } else if (lexer->lookahead == ':' && valid_symbols[TYPE_FIELD_COLON]) {
+                    } else if (lexer->lookahead == ':' && (valid_symbols[TYPE_FIELD_COLON] || valid_symbols[METHOD_RETURN_COLON])) {
                         // Check for a type field separator that comes after a newline, e.g.
                         //   ( params )
                         //   : ReturnType
@@ -549,7 +550,7 @@ static bool scan_whitespace(State *state, TSLexer *lexer, const bool *valid_symb
                         if (iswspace(lexer->lookahead)) {
                             lex_advance(lexer);
                             lexer->mark_end(lexer);
-                            lexer->result_symbol = TYPE_FIELD_COLON;
+                            lexer->result_symbol = valid_symbols[METHOD_RETURN_COLON] ? METHOD_RETURN_COLON : TYPE_FIELD_COLON;
                         } else {
                             lexer->result_symbol = LINE_BREAK;
                         }
@@ -3193,10 +3194,18 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             break;
 
         case ':':
-            if (valid_symbols[START_OF_SYMBOL] || valid_symbols[TYPE_FIELD_COLON] || valid_symbols[NAMED_ARGUMENT_COLON]) {
+            if (valid_symbols[START_OF_SYMBOL] || valid_symbols[TYPE_FIELD_COLON]
+                || valid_symbols[METHOD_RETURN_COLON] || valid_symbols[NAMED_ARGUMENT_COLON]) {
                 lex_advance(lexer);
 
                 int32_t lookahead = lexer->lookahead;
+
+                // Keep an unspaced return type in the signature. On the next
+                // line, :name can still start the body with a symbol.
+                if (valid_symbols[METHOD_RETURN_COLON] && !valid_symbols[ERROR_RECOVERY] && lookahead != ':') {
+                    lexer->result_symbol = METHOD_RETURN_COLON;
+                    return true;
+                }
 
                 if (valid_symbols[NAMED_ARGUMENT_COLON] && !valid_symbols[ERROR_RECOVERY]
                     && !state->has_leading_whitespace && lookahead != ':') {
@@ -3652,6 +3661,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(START_OF_SYMBOL);
     LOG_SYMBOL(UNQUOTED_SYMBOL_CONTENT);
     LOG_SYMBOL(TYPE_FIELD_COLON);
+    LOG_SYMBOL(METHOD_RETURN_COLON);
     LOG_SYMBOL(KEYWORD_TYPE_NAME);
     LOG_SYMBOL(KEYWORD_ARGUMENT_NAME);
     LOG_SYMBOL(NAMED_ARGUMENT_COLON);
