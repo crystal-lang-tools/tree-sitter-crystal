@@ -4,6 +4,17 @@
 
 This grammar is mostly complete, and can parse the majority of Crystal's own source code without errors.
 
+## Error recovery
+
+The grammar aims to preserve useful syntax trees during edits. For example, an
+unfinished parameter list should leave the following method visible. Duplicate
+names, setter arity, splat placement and heredoc indentation can all be
+represented in the tree. Use the Crystal compiler for diagnostics about them.
+
+The [editor corpus](test/corpus/editor.txt) checks tree shapes for incomplete
+or invalid code. The [error corpus](test/corpus/errors.txt) covers syntax errors
+and recovery. [Pending tests](test/corpus/pending) track unresolved differences.
+
 ## Setup
 
 Hopefully support for this parser will be upstreamed by editors soon. At the moment, it must be integrated manually.
