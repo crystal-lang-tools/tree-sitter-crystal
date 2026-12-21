@@ -2989,26 +2989,16 @@ module.exports = grammar({
       )
     },
 
-    do_end_block: $ => {
-      const params = seq('|', field('params', alias($.block_param_list, $.param_list)), '|')
+    _block_params: $ => seq('|', field('params', alias($.block_param_list, $.param_list)), '|'),
 
-      return seq(
-        'do',
-        optional(params),
-        $._exception_handled_block_end,
-      )
-    },
+    do_end_block: $ => seq('do', optional($._block_params), $._exception_handled_block_end),
 
-    brace_block: $ => {
-      const params = seq('|', field('params', alias($.block_param_list, $.param_list)), '|')
-
-      return seq(
-        alias($._start_of_brace_block, '{'),
-        optional(params),
-        field('body', seq(optional(alias($._statements, $.expressions)))),
-        '}',
-      )
-    },
+    brace_block: $ => seq(
+      alias($._start_of_brace_block, '{'),
+      optional($._block_params),
+      field('body', optional(alias($._statements, $.expressions))),
+      '}',
+    ),
 
     block_argument: $ => {
       return prec('block_ampersand', seq(
