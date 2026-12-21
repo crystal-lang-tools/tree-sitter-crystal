@@ -383,6 +383,90 @@ def foo(x : (*Int32)); end
     params: (param_list (param name: (identifier) type: (splat_type (constant))))))
 
 ================================================================================
+Commas moved to the following line in literals and calls
+================================================================================
+[1
+,2]
+{1
+,2}
+{1, 2
+,3}
+{1 => 2
+,3 => 4}
+foo(1
+,2)
+foo(a: 1
+,b: 2)
+--------------------------------------------------------------------------------
+
+(expressions
+  (array (integer) (integer))
+  (tuple (integer) (integer))
+  (tuple (integer) (integer) (integer))
+  (hash (hash_entry (integer) (integer)) (hash_entry (integer) (integer)))
+  (call method: (identifier) arguments: (argument_list (integer) (integer)))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr name: (identifier) (integer))
+      (named_expr name: (identifier) (integer)))))
+
+================================================================================
+Commas moved to the following line in declarations and types
+================================================================================
+def foo(x
+,y); 1; end
+macro foo(x
+,y); 1; end
+class Foo(X
+,Y); 1; end
+Foo(X
+,Y)
+Foo(x: X
+,y: Y)
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier)) (param name: (identifier)))
+    body: (expressions (integer)))
+  (macro_def
+    name: (identifier)
+    params: (param_list (param name: (identifier)) (param name: (identifier)))
+    body: (expressions (macro_content)))
+  (class_def
+    name: (generic_type (constant) params: (param_list (constant) (constant)))
+    body: (expressions (integer)))
+  (generic_instance_type (constant) params: (param_list (constant) (constant)))
+  (generic_instance_type
+    (constant)
+    params: (param_list
+      (named_type name: (identifier) (constant))
+      (named_type name: (identifier) (constant)))))
+
+================================================================================
+Empty quoted keys
+================================================================================
+foo("": 1)
+Foo("": T)
+{"": 1}
+{a: 1, "": 2}
+@[Foo("": 1)]
+--------------------------------------------------------------------------------
+
+(expressions
+  (call method: (identifier) arguments: (argument_list (named_expr name: (string) (integer))))
+  (generic_instance_type
+    (constant)
+    params: (param_list (named_type name: (string) (constant))))
+  (named_tuple (named_expr name: (string) (integer)))
+  (named_tuple
+    (named_expr name: (identifier) (integer))
+    (named_expr name: (string) (integer)))
+  (annotation (constant) arguments: (argument_list (named_expr name: (string) (integer)))))
+
+================================================================================
 Interpolation in asm clobbers and options
 ================================================================================
 asm("nop" ::: "#{foo}")
@@ -396,6 +480,33 @@ asm("nop" :::: "#{volatile}")
   (asm
     text: (string (literal_content))
     options: (asm_options (string (interpolation (identifier))))))
+
+================================================================================
+Arguments after double splats
+================================================================================
+foo **bar, 1
+foo(**bar, 1)
+foo **bar, *x
+foo(**bar, *x)
+foo **bar, out x
+foo(**bar, out x)
+--------------------------------------------------------------------------------
+
+(expressions
+  (call method: (identifier) arguments: (argument_list (double_splat (identifier)) (integer)))
+  (call method: (identifier) arguments: (argument_list (double_splat (identifier)) (integer)))
+  (call
+    method: (identifier)
+    arguments: (argument_list (double_splat (identifier)) (splat (identifier))))
+  (call
+    method: (identifier)
+    arguments: (argument_list (double_splat (identifier)) (splat (identifier))))
+  (call
+    method: (identifier)
+    arguments: (argument_list (double_splat (identifier)) (out (identifier))))
+  (call
+    method: (identifier)
+    arguments: (argument_list (double_splat (identifier)) (out (identifier)))))
 
 ================================================================================
 Capture indices outside the compiler range
