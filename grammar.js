@@ -1194,7 +1194,7 @@ module.exports = grammar({
     _class_body_end: $ => seq(
       field('name', choice($.constant, $.generic_type)),
       optional(seq(
-        '<', field('superclass', choice($.constant, $.generic_instance_type)),
+        '<', field('superclass', choice($.constant, $.generic_instance_type, $.self)),
       )),
       $._statement_body_end,
     ),

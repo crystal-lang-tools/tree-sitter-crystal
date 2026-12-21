@@ -3740,6 +3740,10 @@
           {
             "type": "generic_instance_type",
             "named": true
+          },
+          {
+            "type": "self",
+            "named": true
           }
         ]
       }
@@ -17477,6 +17481,10 @@
           },
           {
             "type": "generic_instance_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           }
         ]

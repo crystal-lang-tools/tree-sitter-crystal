@@ -4855,6 +4855,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "generic_instance_type"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "self"
                       }
                     ]
                   }

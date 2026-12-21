@@ -2939,3 +2939,16 @@ wrap private a().b
             method: (identifier)
             arguments: (argument_list))
           method: (identifier))))))
+
+================================================================================
+self as a superclass
+:language(crystal)
+================================================================================
+class Foo < self; end
+--------------------------------------------------------------------------------
+
+(expressions
+  (class_def
+    name: (constant)
+    superclass: (self)
+    body: (expressions)))
