@@ -7106,3 +7106,21 @@ foo class: 1, private: 2
       (named_expr
         name: (identifier)
         (integer)))))
+
+================================================================================
+ternary with a constant argument in a parenless call
+:language(crystal)
+================================================================================
+
+cond ? render String : fallback
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (conditional
+    cond: (identifier)
+    then: (call
+      method: (identifier)
+      arguments: (argument_list
+        (constant)))
+    else: (identifier)))

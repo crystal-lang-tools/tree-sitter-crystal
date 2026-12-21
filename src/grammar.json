@@ -10449,8 +10449,15 @@
                   "type": "SEQ",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "_type_field_separator"
+                      "type": "STRING",
+                      "value": ":"
+                    },
+                    {
+                      "type": "IMMEDIATE_TOKEN",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "\\s"
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -16337,6 +16344,16 @@
       {
         "type": "SYMBOL",
         "name": "type_declaration"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "_expression"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_constant_assignment_argument"
       }
     ],
     [

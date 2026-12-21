@@ -314,6 +314,11 @@ module.exports = grammar({
       $._expression,
       $.type_declaration,
     ],
+    // In `cond ? render String : fallback`, the colon ends the then branch.
+    [
+      $._expression,
+      $._constant_assignment_argument,
+    ],
     // Ensure `fun foo() end` parses `()` as empty params instead of a nil body.
     [
       $.top_level_fun_def,
@@ -2328,7 +2333,7 @@ module.exports = grammar({
 
     _constant_assignment_argument: $ => prec.right('assignment_operator', seq(
       field('lhs', $.constant),
-      optional(field('type', seq($._type_field_separator, $._bare_type))),
+      optional(field('type', seq(':', token.immediate(/\s/), $._bare_type))),
       '=',
       field('rhs', $._expression),
     )),
