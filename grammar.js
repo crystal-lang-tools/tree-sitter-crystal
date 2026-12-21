@@ -128,6 +128,7 @@ module.exports = grammar({
 
     $._string_percent_literal_start,
     $._continued_percent_string_start,
+    $._continued_string_start,
     $._command_percent_literal_start,
     $._string_array_percent_literal_start,
     $._symbol_array_percent_literal_start,
@@ -801,11 +802,17 @@ module.exports = grammar({
     // not actually included here because it doesn't play with `extras`, see
     // https://github.com/tree-sitter/tree-sitter/issues/1950
     chained_string: $ => choice(
-      seq($.string, repeat1($.string)),
+      seq($.string, repeat1(alias($._continued_string, $.string))),
       seq(
         alias($.string_percent_literal, $.string),
         repeat1(alias($._continued_percent_string, $.string)),
       ),
+    ),
+
+    _continued_string: $ => seq(
+      alias($._continued_string_start, '"'),
+      optional($._string_literal_content),
+      alias($._string_literal_end, '"'),
     ),
 
     _continued_percent_string: $ => seq(

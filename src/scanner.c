@@ -85,6 +85,7 @@ enum Token {
 
     STRING_PERCENT_LITERAL_START,
     CONTINUED_PERCENT_STRING_START,
+    CONTINUED_STRING_START,
     COMMAND_PERCENT_LITERAL_START,
     STRING_ARRAY_PERCENT_LITERAL_START,
     SYMBOL_ARRAY_PERCENT_LITERAL_START,
@@ -3096,7 +3097,8 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
         case '"': {
             bool nested_macro_string = valid_symbols[NESTED_MACRO_STRING_START]
                 && state->macro_string_interpolations && !state->macro_interpolation_evaluations;
-            if (valid_symbols[STRING_LITERAL_START] || nested_macro_string) {
+            bool continued_string = continued_line && valid_symbols[CONTINUED_STRING_START];
+            if (valid_symbols[STRING_LITERAL_START] || nested_macro_string || continued_string) {
                 lex_advance(lexer);
 
                 PUSH_LITERAL(state, ((PercentLiteral){
@@ -3106,7 +3108,8 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                                         .nesting_level = 0,
                                     }));
 
-                lexer->result_symbol = nested_macro_string ? NESTED_MACRO_STRING_START : STRING_LITERAL_START;
+                lexer->result_symbol = continued_string ? CONTINUED_STRING_START
+                    : nested_macro_string ? NESTED_MACRO_STRING_START : STRING_LITERAL_START;
                 return true;
             } else if (valid_symbols[STRING_LITERAL_END]) {
                 lex_advance(lexer);
@@ -3658,6 +3661,7 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(COMMAND_LITERAL_END);
     LOG_SYMBOL(STRING_PERCENT_LITERAL_START);
     LOG_SYMBOL(CONTINUED_PERCENT_STRING_START);
+    LOG_SYMBOL(CONTINUED_STRING_START);
     LOG_SYMBOL(COMMAND_PERCENT_LITERAL_START);
     LOG_SYMBOL(STRING_ARRAY_PERCENT_LITERAL_START);
     LOG_SYMBOL(SYMBOL_ARRAY_PERCENT_LITERAL_START);

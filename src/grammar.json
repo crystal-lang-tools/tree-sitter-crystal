@@ -2669,8 +2669,13 @@
             {
               "type": "REPEAT1",
               "content": {
-                "type": "SYMBOL",
-                "name": "string"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_continued_string"
+                },
+                "named": true,
+                "value": "string"
               }
             }
           ]
@@ -2700,6 +2705,41 @@
               }
             }
           ]
+        }
+      ]
+    },
+    "_continued_string": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_continued_string_start"
+          },
+          "named": false,
+          "value": "\""
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_string_literal_content"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_string_literal_end"
+          },
+          "named": false,
+          "value": "\""
         }
       ]
     },
@@ -16286,6 +16326,10 @@
     {
       "type": "SYMBOL",
       "name": "_continued_percent_string_start"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_continued_string_start"
     },
     {
       "type": "SYMBOL",
