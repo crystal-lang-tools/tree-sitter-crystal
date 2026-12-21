@@ -32,17 +32,12 @@ enum Token {
 
     UNARY_PLUS,
     UNARY_MINUS,
-    BINARY_PLUS,
-    BINARY_MINUS,
-
-    UNARY_WRAPPING_PLUS,
-    UNARY_WRAPPING_MINUS,
-    BINARY_WRAPPING_PLUS,
-    BINARY_WRAPPING_MINUS,
+    BINARY_ADDITIVE,
+    UNARY_WRAPPING_SIGN,
 
     POINTER_STAR,
     UNARY_STAR,
-    BINARY_STAR,
+    BINARY_MULTIPLICATIVE,
 
     UNARY_DOUBLE_STAR,
     BINARY_DOUBLE_STAR,
@@ -53,8 +48,6 @@ enum Token {
     BEGINLESS_RANGE_OPERATOR,
 
     REGEX_START,
-    BINARY_SLASH,
-    BINARY_DOUBLE_SLASH,
 
     REGULAR_IF_KEYWORD,
     MODIFIER_IF_KEYWORD,
@@ -67,8 +60,6 @@ enum Token {
 
     REGULAR_ENSURE_KEYWORD,
     MODIFIER_ENSURE_KEYWORD,
-
-    MODULO_OPERATOR,
 
     START_OF_SYMBOL,
     UNQUOTED_SYMBOL_CONTENT,
@@ -97,7 +88,6 @@ enum Token {
     COMMAND_PERCENT_LITERAL_START,
     STRING_ARRAY_PERCENT_LITERAL_START,
     SYMBOL_ARRAY_PERCENT_LITERAL_START,
-    REGEX_PERCENT_LITERAL_START,
     PERCENT_LITERAL_END,
 
     DELIMITED_ARRAY_ELEMENT_START,
@@ -2736,57 +2726,31 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             break;
 
         case '+':
-            if (valid_symbols[UNARY_PLUS] || valid_symbols[BINARY_PLUS]) {
-                lex_advance(lexer);
-
-                if (lexer->lookahead == '=') {
-                    return false;
-                }
-
-                // Give precedence to the unary operator if:
-                // - there is space before but not after, e.g.
-                //      puts +foo
-                // - we are just after a range operator, e.g.
-                //      -5 .. + foo
-                bool unary_priority = (state->has_leading_whitespace && !iswspace(lexer->lookahead))
-                    || valid_symbols[END_OF_RANGE];
-
-                if (valid_symbols[UNARY_PLUS] && unary_priority) {
-                    lexer->result_symbol = UNARY_PLUS;
-                } else if (valid_symbols[BINARY_PLUS]) {
-                    lexer->result_symbol = BINARY_PLUS;
-                } else {
-                    lexer->result_symbol = UNARY_PLUS;
-                }
-
-                return true;
+        case '-': {
+            bool minus = lexer->lookahead == '-';
+            enum Token unary = minus ? UNARY_MINUS : UNARY_PLUS;
+            if (!valid_symbols[unary] && !valid_symbols[BINARY_ADDITIVE]) {
+                return false;
             }
-            break;
-        case '-':
-            if (valid_symbols[UNARY_MINUS] || valid_symbols[BINARY_MINUS]) {
-                lex_advance(lexer);
-
-                if (lexer->lookahead == '=' || lexer->lookahead == '>') {
-                    return false;
-                }
-
-                bool unary_priority = (state->has_leading_whitespace && !iswspace(lexer->lookahead))
-                    || valid_symbols[END_OF_RANGE];
-
-                if (valid_symbols[UNARY_MINUS] && unary_priority) {
-                    lexer->result_symbol = UNARY_MINUS;
-                } else if (valid_symbols[BINARY_MINUS]) {
-                    lexer->result_symbol = BINARY_MINUS;
-                } else {
-                    lexer->result_symbol = UNARY_MINUS;
-                }
-
-                return true;
+            lex_advance(lexer);
+            if (lexer->lookahead == '=' || (minus && lexer->lookahead == '>')) {
+                return false;
             }
-            break;
+
+            // Prefer a unary sign in `puts +foo` and after a range operator.
+            bool unary_priority = (state->has_leading_whitespace && !iswspace(lexer->lookahead))
+                || valid_symbols[END_OF_RANGE];
+            if (!valid_symbols[BINARY_ADDITIVE] || (valid_symbols[unary] && unary_priority)) {
+                lexer->result_symbol = unary;
+            } else {
+                lexer->result_symbol = BINARY_ADDITIVE;
+            }
+            return true;
+        }
 
         case '*':
-            if (valid_symbols[POINTER_STAR] || valid_symbols[UNARY_STAR] || valid_symbols[BINARY_STAR] || valid_symbols[UNARY_DOUBLE_STAR] || valid_symbols[BINARY_DOUBLE_STAR]) {
+            if (valid_symbols[POINTER_STAR] || valid_symbols[UNARY_STAR] || valid_symbols[BINARY_MULTIPLICATIVE]
+                || valid_symbols[UNARY_DOUBLE_STAR] || valid_symbols[BINARY_DOUBLE_STAR]) {
                 lex_advance(lexer);
 
                 if (valid_symbols[POINTER_STAR] && !valid_symbols[ERROR_RECOVERY]) {
@@ -2827,8 +2791,8 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 if (valid_symbols[UNARY_STAR] && unary_priority) {
                     lexer->result_symbol = UNARY_STAR;
                     return true;
-                } else if (valid_symbols[BINARY_STAR]) {
-                    lexer->result_symbol = BINARY_STAR;
+                } else if (valid_symbols[BINARY_MULTIPLICATIVE]) {
+                    lexer->result_symbol = BINARY_MULTIPLICATIVE;
                     return true;
                 } else if (valid_symbols[UNARY_STAR] && !iswspace(lexer->lookahead)) {
                     // A splat _cannot_ have whitespace after the *
@@ -2840,46 +2804,22 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
 
         case '&':
             if (
-                valid_symbols[UNARY_WRAPPING_PLUS]
-                || valid_symbols[UNARY_WRAPPING_MINUS]
-                || valid_symbols[BINARY_WRAPPING_PLUS]
-                || valid_symbols[BINARY_WRAPPING_MINUS]
+                valid_symbols[UNARY_WRAPPING_SIGN]
+                || valid_symbols[BINARY_ADDITIVE]
                 || valid_symbols[BLOCK_AMPERSAND]
                 || valid_symbols[BINARY_AMPERSAND]) {
                 lex_advance(lexer);
                 lexer->mark_end(lexer);
 
-                if (lexer->lookahead == '+') {
+                if (lexer->lookahead == '+' || lexer->lookahead == '-') {
+                    bool minus = lexer->lookahead == '-';
                     lex_advance(lexer);
 
                     if (lexer->lookahead == '=') {
                         return false;
                     }
 
-                    // The binary form of &+ is always preferred. E.g.
-                    //   foo! &+bar
-                    // is still binary.
-                    if (valid_symbols[BINARY_WRAPPING_PLUS]) {
-                        lexer->mark_end(lexer);
-                        lexer->result_symbol = BINARY_WRAPPING_PLUS;
-                        return true;
-                    } else if (valid_symbols[UNARY_WRAPPING_PLUS]) {
-                        lexer->mark_end(lexer);
-                        lexer->result_symbol = UNARY_WRAPPING_PLUS;
-                        return true;
-                    }
-
-                    return false;
-                }
-
-                if (lexer->lookahead == '-') {
-                    lex_advance(lexer);
-
-                    if (lexer->lookahead == '=') {
-                        return false;
-                    }
-
-                    if (lexer->lookahead == '>') {
+                    if (minus && lexer->lookahead == '>') {
                         // In the case of '&->', we always return just the '&',
                         // so mark_end is _not_ called here.
 
@@ -2899,13 +2839,14 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                         }
                     }
 
-                    if (valid_symbols[BINARY_WRAPPING_MINUS]) {
+                    // Prefer the binary form even in `foo! &+bar`.
+                    if (valid_symbols[BINARY_ADDITIVE]) {
                         lexer->mark_end(lexer);
-                        lexer->result_symbol = BINARY_WRAPPING_MINUS;
+                        lexer->result_symbol = BINARY_ADDITIVE;
                         return true;
-                    } else if (valid_symbols[UNARY_WRAPPING_MINUS]) {
+                    } else if (valid_symbols[UNARY_WRAPPING_SIGN]) {
                         lexer->mark_end(lexer);
-                        lexer->result_symbol = UNARY_WRAPPING_MINUS;
+                        lexer->result_symbol = UNARY_WRAPPING_SIGN;
                         return true;
                     }
 
@@ -2949,56 +2890,32 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
             break;
 
         case '/':
-            if (valid_symbols[REGEX_START]
-                || valid_symbols[BINARY_SLASH]
-                || valid_symbols[BINARY_DOUBLE_SLASH]) {
-
+            if (valid_symbols[REGEX_START] || valid_symbols[BINARY_MULTIPLICATIVE]) {
                 lex_advance(lexer);
-
                 if (lexer->lookahead == '=') {
-                    if (valid_symbols[REGEX_START] || valid_symbols[BINARY_SLASH]) {
-                        if (valid_symbols[REGEX_START] && !valid_symbols[BINARY_SLASH]) {
-                            // This is a case like `foo = /=` or `foo(/=`.
-                            // We can unambiguously prefer a regex here.
-                            return start_regex(state, lexer);
-                        } else if (valid_symbols[BINARY_SLASH] && !valid_symbols[REGEX_START]) {
-                            // This might be a case like `@foo /=`. We assume that `@a /= b` is valid
-                            // everywhere `@a / b` is valid, but `/=` is not an external symbol so return false.
-                            return false;
-                        } else {
-                            if (valid_symbols[START_OF_PARENLESS_ARGS]) {
-                                // This is a case like `a.b /=`. The Crystal parser uses
-                                // `slash_is_not_regex!` in this scenario, so return false.
-                                return false;
-                            } else {
-                                // This could be a case like `a .. /=`. The Crystal parser doesn't
-                                // recognize the `/=` token here, so just return false.
-                                return false;
-                            }
-                        }
-                    }
-                    return false;
+                    // Leave /= to the internal lexer unless only a regex can start here.
+                    return !valid_symbols[BINARY_MULTIPLICATIVE] && start_regex(state, lexer);
                 }
 
-                if (lexer->lookahead == '/' && valid_symbols[BINARY_DOUBLE_SLASH]) {
+                if (lexer->lookahead == '/' && valid_symbols[BINARY_MULTIPLICATIVE]) {
                     lex_advance(lexer);
 
                     if (lexer->lookahead == '=') {
                         return false;
                     }
 
-                    lexer->result_symbol = BINARY_DOUBLE_SLASH;
+                    lexer->result_symbol = BINARY_MULTIPLICATIVE;
                     return true;
                 }
 
-                if (valid_symbols[BINARY_SLASH] && !valid_symbols[REGEX_START]) {
-                    lexer->result_symbol = BINARY_SLASH;
+                if (valid_symbols[BINARY_MULTIPLICATIVE] && !valid_symbols[REGEX_START]) {
+                    lexer->result_symbol = BINARY_MULTIPLICATIVE;
                     return true;
-                } else if (valid_symbols[REGEX_START] && !valid_symbols[BINARY_SLASH]) {
+                } else if (valid_symbols[REGEX_START] && !valid_symbols[BINARY_MULTIPLICATIVE]) {
                     return start_regex(state, lexer);
                 } else {
                     // Both are valid
-                    assert(valid_symbols[REGEX_START] && valid_symbols[BINARY_SLASH]);
+                    assert(valid_symbols[REGEX_START] && valid_symbols[BINARY_MULTIPLICATIVE]);
 
                     // If we've reached this point, we need to distinguish between two cases:
                     //   foo /
@@ -3033,7 +2950,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                             //       ^
                             // In each of these cases, we give the slash operator
                             // higher precedence over a regex.
-                            lexer->result_symbol = BINARY_SLASH;
+                            lexer->result_symbol = BINARY_MULTIPLICATIVE;
                             return true;
                         }
                     } else if (valid_symbols[END_OF_RANGE]) {
@@ -3069,7 +2986,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                 || valid_symbols[COMMAND_PERCENT_LITERAL_START]
                 || valid_symbols[STRING_ARRAY_PERCENT_LITERAL_START]
                 || valid_symbols[SYMBOL_ARRAY_PERCENT_LITERAL_START]
-                || valid_symbols[REGEX_PERCENT_LITERAL_START]) {
+                || valid_symbols[REGEX_START]) {
 
                 LiteralType type = STRING;
                 Token return_symbol = continued_string ? CONTINUED_PERCENT_STRING_START : STRING_PERCENT_LITERAL_START;
@@ -3102,7 +3019,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                     case 'r':
                         lex_advance(lexer);
                         type = REGEX;
-                        return_symbol = REGEX_PERCENT_LITERAL_START;
+                        return_symbol = REGEX_START;
                         break;
                 }
 
@@ -3130,8 +3047,8 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                         closing_char = '|';
                         break;
                     default:
-                        if (valid_symbols[MODULO_OPERATOR]) {
-                            lexer->result_symbol = MODULO_OPERATOR;
+                        if (valid_symbols[BINARY_MULTIPLICATIVE]) {
+                            lexer->result_symbol = BINARY_MULTIPLICATIVE;
                             return true;
                         }
                 }
@@ -3166,8 +3083,8 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
                     return true;
                 }
 
-            } else if (valid_symbols[MODULO_OPERATOR]) {
-                lexer->result_symbol = MODULO_OPERATOR;
+            } else if (valid_symbols[BINARY_MULTIPLICATIVE]) {
+                lexer->result_symbol = BINARY_MULTIPLICATIVE;
                 return true;
             }
             break;
@@ -3699,22 +3616,16 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(END_OF_WITH_EXPRESSSION);
     LOG_SYMBOL(UNARY_PLUS);
     LOG_SYMBOL(UNARY_MINUS);
-    LOG_SYMBOL(BINARY_PLUS);
-    LOG_SYMBOL(BINARY_MINUS);
-    LOG_SYMBOL(UNARY_WRAPPING_PLUS);
-    LOG_SYMBOL(UNARY_WRAPPING_MINUS);
-    LOG_SYMBOL(BINARY_WRAPPING_PLUS);
-    LOG_SYMBOL(BINARY_WRAPPING_MINUS);
+    LOG_SYMBOL(BINARY_ADDITIVE);
+    LOG_SYMBOL(UNARY_WRAPPING_SIGN);
     LOG_SYMBOL(UNARY_STAR);
-    LOG_SYMBOL(BINARY_STAR);
+    LOG_SYMBOL(BINARY_MULTIPLICATIVE);
     LOG_SYMBOL(UNARY_DOUBLE_STAR);
     LOG_SYMBOL(BINARY_DOUBLE_STAR);
     LOG_SYMBOL(BLOCK_AMPERSAND);
     LOG_SYMBOL(BINARY_AMPERSAND);
     LOG_SYMBOL(BEGINLESS_RANGE_OPERATOR);
     LOG_SYMBOL(REGEX_START);
-    LOG_SYMBOL(BINARY_SLASH);
-    LOG_SYMBOL(BINARY_DOUBLE_SLASH);
     LOG_SYMBOL(REGULAR_IF_KEYWORD);
     LOG_SYMBOL(MODIFIER_IF_KEYWORD);
     LOG_SYMBOL(REGULAR_UNLESS_KEYWORD);
@@ -3723,7 +3634,6 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(MODIFIER_RESCUE_KEYWORD);
     LOG_SYMBOL(REGULAR_ENSURE_KEYWORD);
     LOG_SYMBOL(MODIFIER_ENSURE_KEYWORD);
-    LOG_SYMBOL(MODULO_OPERATOR);
     LOG_SYMBOL(START_OF_SYMBOL);
     LOG_SYMBOL(UNQUOTED_SYMBOL_CONTENT);
     LOG_SYMBOL(TYPE_FIELD_COLON);
@@ -3747,7 +3657,6 @@ bool tree_sitter_crystal_external_scanner_scan(void *payload, TSLexer *lexer, co
     LOG_SYMBOL(COMMAND_PERCENT_LITERAL_START);
     LOG_SYMBOL(STRING_ARRAY_PERCENT_LITERAL_START);
     LOG_SYMBOL(SYMBOL_ARRAY_PERCENT_LITERAL_START);
-    LOG_SYMBOL(REGEX_PERCENT_LITERAL_START);
     LOG_SYMBOL(PERCENT_LITERAL_END);
     LOG_SYMBOL(DELIMITED_ARRAY_ELEMENT_START);
     LOG_SYMBOL(DELIMITED_ARRAY_ELEMENT_END);

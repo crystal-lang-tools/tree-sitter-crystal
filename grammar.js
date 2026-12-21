@@ -71,17 +71,12 @@ module.exports = grammar({
 
     $.unary_plus,
     $.unary_minus,
-    $.binary_plus,
-    $.binary_minus,
-
-    $.unary_wrapping_plus,
-    $.unary_wrapping_minus,
-    $.binary_wrapping_plus,
-    $.binary_wrapping_minus,
+    $._binary_additive,
+    $._unary_wrapping_sign,
 
     $._pointer_star,
     $._unary_star,
-    $._binary_star,
+    $._binary_multiplicative,
     $._unary_double_star,
     $._binary_double_star,
 
@@ -91,8 +86,6 @@ module.exports = grammar({
     $._beginless_range_operator,
 
     $._regex_start,
-    $._binary_slash,
-    $._binary_double_slash,
 
     $._regular_if_keyword,
     $._modifier_if_keyword,
@@ -105,8 +98,6 @@ module.exports = grammar({
 
     $._regular_ensure_keyword,
     $._modifier_ensure_keyword,
-
-    $._modulo_operator,
 
     $._start_of_symbol,
     $.unquoted_symbol_content,
@@ -140,7 +131,6 @@ module.exports = grammar({
     $._command_percent_literal_start,
     $._string_array_percent_literal_start,
     $._symbol_array_percent_literal_start,
-    $._regex_percent_literal_start,
     $._percent_literal_end,
     $._delimited_array_element_start,
     $._delimited_array_element_end,
@@ -599,7 +589,6 @@ module.exports = grammar({
       $.command,
       alias($.command_percent_literal, $.command),
       $.regex,
-      alias($.regex_percent_literal, $.regex),
 
       // Groupings
       alias($.empty_parens, $.nil),
@@ -983,13 +972,6 @@ module.exports = grammar({
       optional($.regex_modifier),
     ),
 
-    regex_percent_literal: $ => seq(
-      alias($._regex_percent_literal_start, '/'),
-      optional($._regex_content),
-      alias($._percent_literal_end, '/'),
-      optional($.regex_modifier),
-    ),
-
     _regex_content: $ => repeat1(choice(
       $.interpolation,
       alias($._delimited_string_contents, $.literal_content),
@@ -1072,7 +1054,7 @@ module.exports = grammar({
 
     range: $ => {
       const begin = field('begin', $._expression)
-      const range_op = field('operator', alias(choice('..', '...'), $.operator))
+      const range_op = field('operator', alias(token(choice('..', '...')), $.operator))
       const end = field('end', $._expression)
 
       return prec.left('range_operator', seq(
@@ -2490,13 +2472,7 @@ module.exports = grammar({
     )),
 
     additive_operator: $ => {
-      const operator = choice(
-        $.binary_plus,
-        $.binary_minus,
-        $.binary_wrapping_plus,
-        $.binary_wrapping_minus,
-      )
-
+      const operator = $._binary_additive
       const receiver = field('receiver', $._expression)
       const method = field('method', alias(operator, $.operator))
       const arg = field('arguments', alias($._expression, $.argument_list))
@@ -2510,8 +2486,7 @@ module.exports = grammar({
       const operator = choice(
         $.unary_plus,
         $.unary_minus,
-        $.unary_wrapping_plus,
-        $.unary_wrapping_minus,
+        $._unary_wrapping_sign,
       )
 
       return prec('unary_operator', seq(
@@ -2521,14 +2496,7 @@ module.exports = grammar({
     },
 
     multiplicative_operator: $ => {
-      const operator = choice(
-        $._binary_star,
-        '&*',
-        $._binary_slash,
-        $._binary_double_slash,
-        $._modulo_operator,
-      )
-
+      const operator = choice($._binary_multiplicative, '&*')
       const receiver = field('receiver', $._expression)
       const method = field('method', alias(operator, $.operator))
       const arg = field('arguments', alias($._expression, $.argument_list))
@@ -2605,7 +2573,8 @@ module.exports = grammar({
     },
 
     comparison_operator: $ => {
-      const operator = choice('<', '<=', '>', '>=', '<=>')
+      // Keep < separate for error recovery at malformed <<- heredoc openers.
+      const operator = choice('<', token(choice('<=', '>', '>=', '<=>')))
       const receiver = field('receiver', $._expression)
       const method = field('method', alias(operator, $.operator))
       const arg = field('arguments', alias($._expression, $.argument_list))
