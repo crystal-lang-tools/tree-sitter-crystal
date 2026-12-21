@@ -167,6 +167,89 @@ foo &.bar.[](0) = 1
           rhs: (integer))))))
 
 ================================================================================
+Heredocs during reindentation
+================================================================================
+<<-HERE
+   One
+wrong
+  Zero
+  HERE
+<<-HERE
+   One
+ wrong
+  Zero
+  HERE
+<<-HERE
+   One
+ #{1}
+  Zero
+  HERE
+<<-HERE
+   One
+  #{1}
+ wrong
+  HERE
+<<-HERE
+   One
+  #{1}
+ wrong#{1}
+  HERE
+<<-HERE
+ One
+  #{1}
+  HERE
+--------------------------------------------------------------------------------
+
+(expressions
+  (heredoc_start)
+  (heredoc_body (literal_content) (heredoc_end))
+  (heredoc_start)
+  (heredoc_body (literal_content) (heredoc_end))
+  (heredoc_start)
+  (heredoc_body (literal_content) (interpolation (integer)) (literal_content) (heredoc_end))
+  (heredoc_start)
+  (heredoc_body (literal_content) (interpolation (integer)) (literal_content) (heredoc_end))
+  (heredoc_start)
+  (heredoc_body
+    (literal_content)
+    (interpolation (integer))
+    (literal_content)
+    (interpolation (integer))
+    (literal_content)
+    (heredoc_end))
+  (heredoc_start)
+  (heredoc_body (literal_content) (interpolation (integer)) (literal_content) (heredoc_end)))
+
+================================================================================
+Heredoc in interpolation
+================================================================================
+"#{<<-HERE}"
+HERE
+--------------------------------------------------------------------------------
+
+(expressions
+  (string (interpolation (heredoc_start)))
+  (heredoc_body (heredoc_end)))
+
+================================================================================
+Unquoted heredoc before adding its body
+================================================================================
+<<-HEREDOC
+--------------------------------------------------------------------------------
+
+(expressions
+  (heredoc_start))
+
+================================================================================
+Quoted heredoc before adding its body
+================================================================================
+<<-'HEREDOC'
+--------------------------------------------------------------------------------
+
+(expressions
+  (heredoc_start))
+
+================================================================================
 Setter parameters while editing arity
 ================================================================================
 def foo=(a, b); end
@@ -300,6 +383,41 @@ def foo(x : (*Int32)); end
     params: (param_list (param name: (identifier) type: (splat_type (constant))))))
 
 ================================================================================
+Interpolation in asm clobbers and options
+================================================================================
+asm("nop" ::: "#{foo}")
+asm("nop" :::: "#{volatile}")
+--------------------------------------------------------------------------------
+
+(expressions
+  (asm
+    text: (string (literal_content))
+    clobbers: (asm_clobbers (string (interpolation (identifier)))))
+  (asm
+    text: (string (literal_content))
+    options: (asm_options (string (interpolation (identifier))))))
+
+================================================================================
+Capture indices outside the compiler range
+================================================================================
+$2147483648
+$99999999999999999999999?
+--------------------------------------------------------------------------------
+
+(expressions
+  (special_variable)
+  (special_variable))
+
+================================================================================
+Closed regex with an invalid pattern
+================================================================================
+/foo)/
+--------------------------------------------------------------------------------
+
+(expressions
+  (regex (literal_content)))
+
+================================================================================
 Parameter defaults, names and restrictions
 ================================================================================
 def foo(var = x : Int); end
@@ -328,6 +446,17 @@ macro foo(x : Int32); end
     name: (identifier)
     params: (param_list (param name: (identifier) type: (constant)))
     body: (expressions (macro_content))))
+
+================================================================================
+Octal escapes followed by another digit
+================================================================================
+"\1111"
+:"\1111"
+--------------------------------------------------------------------------------
+
+(expressions
+  (string (escape_sequence) (literal_content))
+  (symbol (escape_sequence) (literal_content)))
 
 ================================================================================
 Quoted parameter labels while editing their contents
