@@ -2982,3 +2982,18 @@ end
     body: (expressions
       (fun_def
         name: (identifier)))))
+
+================================================================================
+Crystal 1.22 skips a token after def and a location pragma
+================================================================================
+def#<loc:push>foo bar(a)
+end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    (loc_pragma_push)
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)))))

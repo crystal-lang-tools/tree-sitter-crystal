@@ -1428,12 +1428,26 @@ module.exports = grammar({
 
     _method_params: $ => seq('(', field('params', optional($.param_list)), ')'),
 
+    // Crystal 1.22 advances one token after def before reading the
+    // method name. Normally that token is whitespace. A location pragma
+    // is transparent to the lexer, so the token can be an identifier.
+    _def_separator: $ => token.immediate(choice(
+      /\s+/,
+      seq(ident_start, repeat(ident_part)),
+      ...operator_tokens,
+    )),
+
     _method_head: $ => {
       const klass = field('class', seq(
         choice($.constant, $.self, $.identifier),
         '.',
       ))
-      return seq('def', optional(klass), $._method_name)
+      return seq(
+        'def',
+        choice($._def_separator, $._line_continuation),
+        optional(klass),
+        $._method_name,
+      )
     },
 
     _base_method_def: $ => prec.right(seq(
