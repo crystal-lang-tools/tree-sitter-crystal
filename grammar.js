@@ -1430,7 +1430,7 @@ module.exports = grammar({
 
     _method_head: $ => {
       const klass = field('class', seq(
-        choice($.constant, $.self),
+        choice($.constant, $.self, $.identifier),
         '.',
       ))
       return seq('def', optional(klass), $._method_name)

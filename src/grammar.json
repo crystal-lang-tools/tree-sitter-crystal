@@ -6254,6 +6254,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "self"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "identifier"
                       }
                     ]
                   },

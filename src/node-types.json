@@ -16,6 +16,10 @@
             "named": true
           },
           {
+            "type": "identifier",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           }
@@ -10689,6 +10693,10 @@
           },
           {
             "type": "constant",
+            "named": true
+          },
+          {
+            "type": "identifier",
             "named": true
           },
           {
