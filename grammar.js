@@ -1880,10 +1880,10 @@ module.exports = grammar({
 
     _proc_type_params: $ => seq(
       '(',
-      choice(
+      optional(choice(
         seq($._splattable_type, repeat1(seq(',', $._splattable_type)), optional(',')),
         seq($._bare_type, ','),
-      ),
+      )),
       ')',
     ),
 

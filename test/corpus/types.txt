@@ -1420,3 +1420,19 @@ alias ShorthandNamedTuple = {count: Int32}
       (named_type
         name: (identifier)
         (constant)))))
+
+================================================================================
+empty proc parameter list in a type restriction
+:language(crystal)
+================================================================================
+def foo(var : () -> Double); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)
+        type: (proc_type
+          return: (constant))))))
