@@ -3183,3 +3183,23 @@ foo x, {} of {Int32} => String
         of_key: (tuple_type
           (constant))
         of_value: (constant)))))
+
+================================================================================
+splat interpolation in word arrays
+:language(crystal)
+================================================================================
+%W[#{*%w(one two)}]
+%W[#{*a}]
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (splat
+      (array
+        (string
+          (literal_content))
+        (string
+          (literal_content)))))
+  (array
+    (splat
+      (identifier))))

@@ -2338,6 +2338,14 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
     state->previous_line_continued = false;
     state->previous_percent_opener = 0;
 
+    // After a splat interpolation no other word content is legal. Check
+    // the boundary before whitespace scanning can advance to the next word.
+    if (valid_symbols[DELIMITED_ARRAY_ELEMENT_END] && !valid_symbols[DELIMITED_STRING_CONTENTS]
+        && HAS_ACTIVE_LITERAL(state) && ACTIVE_LITERAL(state)->type == INTERPOLATED_STRING_ARRAY) {
+        lexer->result_symbol = DELIMITED_ARRAY_ELEMENT_END;
+        return iswspace(lexer->lookahead) || lexer->lookahead == ACTIVE_LITERAL(state)->closing_char;
+    }
+
     if ((valid_symbols[DELIMITED_STRING_CONTENTS] || valid_symbols[MACRO_STRING_CONTENTS]) && HAS_ACTIVE_LITERAL(state)) {
         switch (scan_string_contents(state, lexer, valid_symbols)) {
             case SR_STOP:

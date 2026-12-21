@@ -877,10 +877,21 @@ module.exports = grammar({
 
     string_array_percent_literal: $ => seq(
       alias($._string_array_percent_literal_start, '['),
-      repeat(
+      repeat(choice(
         alias($.percent_literal_array_word, $.string),
-      ),
+        alias($._word_array_splat, $.splat),
+      )),
       alias($._percent_literal_end, ']'),
+    ),
+
+    // A splat must occupy the entire interpolated word.
+    _word_array_splat: $ => seq(
+      $._delimited_array_element_start,
+      token(prec(1, '#{')),
+      alias($._unary_star, '*'),
+      $._expression,
+      '}',
+      $._delimited_array_element_end,
     ),
 
     symbol_array_percent_literal: $ => seq(
