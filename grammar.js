@@ -1976,7 +1976,7 @@ module.exports = grammar({
     generic_type: $ => seq(
       $.constant,
       token.immediate('('),
-      field('params', optional(alias($.type_param_list, $.param_list))),
+      optional(field('params', alias($.type_param_list, $.param_list))),
       ')',
     ),
 
