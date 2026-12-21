@@ -8854,25 +8854,8 @@
           ]
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "splat"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "double_splat"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_expression"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_inline_statement"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_macro_expression_body"
         },
         {
           "type": "CHOICE",
@@ -8891,6 +8874,27 @@
               "value": "}}"
             }
           ]
+        }
+      ]
+    },
+    "_macro_expression_body": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "splat"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "double_splat"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_inline_statement"
         }
       ]
     },

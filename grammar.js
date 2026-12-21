@@ -2065,8 +2065,12 @@ module.exports = grammar({
 
     macro_expression: $ => seq(
       choice('{{', alias($._macro_interpolation_eval_start, '{{')),
-      choice($.splat, $.double_splat, $._expression, $._inline_statement),
+      $._macro_expression_body,
       choice('}}', alias($._macro_interpolation_eval_end, '}}')),
+    ),
+
+    _macro_expression_body: $ => choice(
+      $.splat, $.double_splat, $._expression, $._inline_statement,
     ),
 
     macro_statement: $ => seq(
