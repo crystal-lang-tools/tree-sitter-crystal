@@ -272,12 +272,14 @@ module.exports = grammar({
     [
       'brace_block_call',
       'no_block_call',
+      'parenless_call',
     ],
 
     // Ensure `a b() do 1 end` parses as `a(b()) do 1 end`
     [
       'no_block_call',
       'do_end_block_call',
+      'parenless_call',
     ],
 
     // Ensure `a b &c` parses as `a b(&c)`
@@ -290,6 +292,7 @@ module.exports = grammar({
     [
       'ampersand_block_call',
       'no_block_call',
+      'parenless_call',
     ],
 
     // Ensure `[] of A | B` parses as `[] of (A | B)`
@@ -2248,11 +2251,11 @@ module.exports = grammar({
     // - arguments
     // - block arg
     call: $ => {
-      const receiver_call = choice(
-        $._dot_call,
+      const explicit_method = choice(
         field('method', alias($.identifier_method_call, $.identifier)),
         $._global_method,
       )
+      const receiver_call = choice($._dot_call, explicit_method)
       const ambiguous_call = field('method', $.identifier)
 
       const argument_list = field('arguments', choice(
@@ -2270,8 +2273,21 @@ module.exports = grammar({
       const special_argument = field('arguments', alias($.special_argument_list, $.argument_list))
 
       return choice(
-        prec('no_block_call', seq(receiver_call, optional(argument_list))),
-        prec('no_block_call', seq(ambiguous_call, argument_list)),
+        prec('no_block_call', receiver_call),
+        prec('no_block_call', seq(
+          choice(receiver_call, ambiguous_call),
+          field('arguments', alias($.argument_list_with_parens, $.argument_list)),
+        )),
+        // In a b c do ... end, b receives the block. With a dotted
+        // receiver (a b.c d do ... end), the block belongs to a.
+        prec('no_block_call', seq(
+          $._dot_call,
+          field('arguments', alias($.argument_list_no_parens, $.argument_list)),
+        )),
+        prec('parenless_call', seq(
+          choice(ambiguous_call, explicit_method),
+          field('arguments', alias($.argument_list_no_parens, $.argument_list)),
+        )),
         prec('no_block_call', seq(choice(receiver_call, ambiguous_call), special_argument)),
 
         prec('brace_block_call',

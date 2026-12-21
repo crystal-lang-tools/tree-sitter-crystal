@@ -2354,6 +2354,7 @@ end
 
 ================================================================================
 calls with do/end blocks
+:language(crystal)
 ================================================================================
 a do end
 
@@ -2390,17 +2391,17 @@ a (b do 1 end) do 2 end
       (call
         method: (identifier)
         arguments: (argument_list
-          (identifier))))
-    block: (block
-      body: (expressions
-        (call
-          method: (identifier)
-          block: (block))
-        (call
-          method: (identifier)
-          arguments: (argument_list
-            (identifier))
-          block: (block)))))
+          (identifier))
+        block: (block
+          body: (expressions
+            (call
+              method: (identifier)
+              block: (block))
+            (call
+              method: (identifier)
+              arguments: (argument_list
+                (identifier))
+              block: (block)))))))
   (call
     method: (identifier)
     arguments: (argument_list
@@ -2541,10 +2542,10 @@ a 1, {2, b { 4 }} { 3 }
       (call
         method: (identifier)
         arguments: (argument_list
-          (identifier))))
-    block: (block
-      body: (expressions
-        (integer))))
+          (identifier))
+        block: (block
+          body: (expressions
+            (integer))))))
   (call
     method: (identifier)
     arguments: (argument_list
@@ -7290,3 +7291,116 @@ foo &.[] = 1
           lhs: (implicit_object_call
             method: (operator))
           rhs: (integer))))))
+
+================================================================================
+successive blocks on nested parenless calls
+:language(crystal)
+================================================================================
+a b c d e do 1 end do 2 end { 3 } do 4 end
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (call
+            method: (identifier)
+            arguments: (argument_list
+              (call
+                method: (identifier)
+                arguments: (argument_list
+                  (identifier))
+                block: (block
+                  body: (expressions
+                    (integer)))))
+            block: (block
+              body: (expressions
+                (integer)))))
+        block: (block
+          body: (expressions
+            (integer)))))
+    block: (block
+      body: (expressions
+        (integer)))))
+
+================================================================================
+mixed brace and do blocks on nested calls
+:language(crystal)
+================================================================================
+a b c d e { 1 } { 2 } do 3 end { 4 }
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (call
+        method: (identifier)
+        arguments: (argument_list
+          (call
+            method: (identifier)
+            arguments: (argument_list
+              (call
+                method: (identifier)
+                arguments: (argument_list
+                  (call
+                    method: (identifier)
+                    block: (block
+                      body: (expressions
+                        (integer)))))
+                block: (block
+                  body: (expressions
+                    (integer)))))
+            block: (block
+              body: (expressions
+                (integer)))))
+        block: (block
+          body: (expressions
+            (integer)))))))
+
+================================================================================
+outer do block after a dotted call with parenless arguments
+:language(crystal)
+================================================================================
+builder.field self.normalize node do
+  emit
+end
+handler.add "foo", Route.new "/foo" do |ctx|
+  ctx
+end
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (call
+        receiver: (self)
+        method: (identifier)
+        arguments: (argument_list
+          (identifier))))
+    block: (block
+      body: (expressions
+        (identifier))))
+  (call
+    receiver: (identifier)
+    method: (identifier)
+    arguments: (argument_list
+      (string
+        (literal_content))
+      (call
+        receiver: (constant)
+        method: (identifier)
+        arguments: (argument_list
+          (string
+            (literal_content)))))
+    block: (block
+      params: (param_list
+        (param
+          name: (identifier)))
+      body: (expressions
+        (identifier)))))

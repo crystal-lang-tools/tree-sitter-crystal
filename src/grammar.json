@@ -10020,15 +10020,15 @@
           "type": "PREC",
           "value": "no_block_call",
           "content": {
-            "type": "SEQ",
+            "type": "CHOICE",
             "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_dot_call"
+              },
               {
                 "type": "CHOICE",
                 "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_dot_call"
-                  },
                   {
                     "type": "FIELD",
                     "name": "method",
@@ -10047,41 +10047,6 @@
                     "name": "_global_method"
                   }
                 ]
-              },
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "FIELD",
-                    "name": "arguments",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "argument_list_with_parens"
-                          },
-                          "named": true,
-                          "value": "argument_list"
-                        },
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "argument_list_no_parens"
-                          },
-                          "named": true,
-                          "value": "argument_list"
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
               }
             ]
           }
@@ -10093,38 +10058,143 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "FIELD",
-                "name": "method",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                }
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_dot_call"
+                      },
+                      {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "FIELD",
+                            "name": "method",
+                            "content": {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "identifier_method_call"
+                              },
+                              "named": true,
+                              "value": "identifier"
+                            }
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "_global_method"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "method",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    }
+                  }
+                ]
               },
               {
                 "type": "FIELD",
                 "name": "arguments",
                 "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "argument_list_with_parens"
-                      },
-                      "named": true,
-                      "value": "argument_list"
-                    },
-                    {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "argument_list_no_parens"
-                      },
-                      "named": true,
-                      "value": "argument_list"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "argument_list_with_parens"
+                  },
+                  "named": true,
+                  "value": "argument_list"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC",
+          "value": "no_block_call",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_dot_call"
+              },
+              {
+                "type": "FIELD",
+                "name": "arguments",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "argument_list_no_parens"
+                  },
+                  "named": true,
+                  "value": "argument_list"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC",
+          "value": "parenless_call",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "method",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "identifier"
                     }
-                  ]
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "FIELD",
+                        "name": "method",
+                        "content": {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "identifier_method_call"
+                          },
+                          "named": true,
+                          "value": "identifier"
+                        }
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_global_method"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "FIELD",
+                "name": "arguments",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "argument_list_no_parens"
+                  },
+                  "named": true,
+                  "value": "argument_list"
                 }
               }
             ]
@@ -10147,21 +10217,26 @@
                         "name": "_dot_call"
                       },
                       {
-                        "type": "FIELD",
-                        "name": "method",
-                        "content": {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "identifier_method_call"
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "FIELD",
+                            "name": "method",
+                            "content": {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "identifier_method_call"
+                              },
+                              "named": true,
+                              "value": "identifier"
+                            }
                           },
-                          "named": true,
-                          "value": "identifier"
-                        }
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "_global_method"
+                          {
+                            "type": "SYMBOL",
+                            "name": "_global_method"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -10205,21 +10280,26 @@
                     "name": "_dot_call"
                   },
                   {
-                    "type": "FIELD",
-                    "name": "method",
-                    "content": {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "identifier_method_call"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "FIELD",
+                        "name": "method",
+                        "content": {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "identifier_method_call"
+                          },
+                          "named": true,
+                          "value": "identifier"
+                        }
                       },
-                      "named": true,
-                      "value": "identifier"
-                    }
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_global_method"
+                      {
+                        "type": "SYMBOL",
+                        "name": "_global_method"
+                      }
+                    ]
                   }
                 ]
               },
@@ -10353,21 +10433,26 @@
                     "name": "_dot_call"
                   },
                   {
-                    "type": "FIELD",
-                    "name": "method",
-                    "content": {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "identifier_method_call"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "FIELD",
+                        "name": "method",
+                        "content": {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "identifier_method_call"
+                          },
+                          "named": true,
+                          "value": "identifier"
+                        }
                       },
-                      "named": true,
-                      "value": "identifier"
-                    }
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_global_method"
+                      {
+                        "type": "SYMBOL",
+                        "name": "_global_method"
+                      }
+                    ]
                   }
                 ]
               },
@@ -10501,21 +10586,26 @@
                     "name": "_dot_call"
                   },
                   {
-                    "type": "FIELD",
-                    "name": "method",
-                    "content": {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "identifier_method_call"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "FIELD",
+                        "name": "method",
+                        "content": {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "identifier_method_call"
+                          },
+                          "named": true,
+                          "value": "identifier"
+                        }
                       },
-                      "named": true,
-                      "value": "identifier"
-                    }
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_global_method"
+                      {
+                        "type": "SYMBOL",
+                        "name": "_global_method"
+                      }
+                    ]
                   }
                 ]
               },
@@ -16498,6 +16588,10 @@
       {
         "type": "STRING",
         "value": "no_block_call"
+      },
+      {
+        "type": "STRING",
+        "value": "parenless_call"
       }
     ],
     [
@@ -16508,6 +16602,10 @@
       {
         "type": "STRING",
         "value": "do_end_block_call"
+      },
+      {
+        "type": "STRING",
+        "value": "parenless_call"
       }
     ],
     [
@@ -16528,6 +16626,10 @@
       {
         "type": "STRING",
         "value": "no_block_call"
+      },
+      {
+        "type": "STRING",
+        "value": "parenless_call"
       }
     ],
     [
