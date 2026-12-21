@@ -559,6 +559,97 @@ foo(**bar, out x)
     arguments: (argument_list (double_splat (identifier)) (out (identifier)))))
 
 ================================================================================
+Multiple assignment while editing either side
+================================================================================
+*a, *b = 1
+*a, b, c, d = 1, 2
+a, b, *c, d = 1, 2
+*a, b, c, d, e = 1, 2
+a, b, c, d, *e = 1, 2, 3
+--------------------------------------------------------------------------------
+
+(expressions
+  (assign lhs: (splat (identifier)) lhs: (splat (identifier)) rhs: (integer))
+  (assign
+    lhs: (splat (identifier))
+    lhs: (identifier)
+    lhs: (identifier)
+    lhs: (identifier)
+    rhs: (integer)
+    rhs: (integer))
+  (assign
+    lhs: (identifier)
+    lhs: (identifier)
+    lhs: (splat (identifier))
+    lhs: (identifier)
+    rhs: (integer)
+    rhs: (integer))
+  (assign
+    lhs: (splat (identifier))
+    lhs: (identifier)
+    lhs: (identifier)
+    lhs: (identifier)
+    lhs: (identifier)
+    rhs: (integer)
+    rhs: (integer))
+  (assign
+    lhs: (identifier)
+    lhs: (identifier)
+    lhs: (identifier)
+    lhs: (identifier)
+    lhs: (splat (identifier))
+    rhs: (integer)
+    rhs: (integer)
+    rhs: (integer)))
+
+================================================================================
+Case and select conditions before validation
+================================================================================
+case {1, 2}; when {3}; 4; end
+select
+when 1
+2
+end
+case {*1}
+when {2}; 3; end
+case {1}
+when {*2}; 3; end
+case when .foo? then 1; end
+--------------------------------------------------------------------------------
+
+(expressions
+  (case
+    cond: (tuple (integer) (integer))
+    (when cond: (tuple (integer)) body: (expressions (integer))))
+  (select (when cond: (integer) body: (expressions (integer))))
+  (case
+    cond: (tuple (splat (integer)))
+    (when cond: (tuple (integer)) body: (expressions (integer))))
+  (case
+    cond: (tuple (integer))
+    (when cond: (tuple (splat (integer))) body: (expressions (integer))))
+  (case
+    (when cond: (implicit_object_call method: (identifier)) body: (expressions (integer)))))
+
+================================================================================
+Nested macro expressions
+================================================================================
+{{ {{ 1 }} }}
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_expression (macro_expression (integer))))
+
+================================================================================
+Pointer to self
+================================================================================
+pointerof(self)
+--------------------------------------------------------------------------------
+
+(expressions
+  (pointerof (self)))
+
+================================================================================
 Repeated names in signatures and argument lists
 ================================================================================
 def foo(x x); 1; end
@@ -804,6 +895,82 @@ macro foo(x : Int32); end
     name: (identifier)
     params: (param_list (param name: (identifier) type: (constant)))
     body: (expressions (macro_content))))
+
+================================================================================
+Assignments before local variable resolution
+================================================================================
+a = a
+a += 1
+--------------------------------------------------------------------------------
+
+(expressions
+  (assign lhs: (identifier) rhs: (identifier))
+  (op_assign lhs: (identifier) (operator) rhs: (integer)))
+
+================================================================================
+Constant assignments in methods and initializers
+================================================================================
+def foo; A = 1; end
+A = B = 1
+A = (B = 1)
+A = foo(B = 1)
+A = foo { B = 1 }
+A = begin; B = 1; end
+A = begin; 1; rescue; B = 1; end
+A = begin; 1; rescue; 1; else; B = 1; end
+A = begin; 1; ensure; B = 1; end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    body: (expressions (const_assign lhs: (constant) rhs: (integer))))
+  (const_assign lhs: (constant) rhs: (const_assign lhs: (constant) rhs: (integer)))
+  (const_assign
+    lhs: (constant)
+    rhs: (expressions (const_assign lhs: (constant) rhs: (integer))))
+  (const_assign
+    lhs: (constant)
+    rhs: (call
+      method: (identifier)
+      arguments: (argument_list (const_assign lhs: (constant) rhs: (integer)))))
+  (const_assign
+    lhs: (constant)
+    rhs: (call
+      method: (identifier)
+      block: (block body: (expressions (const_assign lhs: (constant) rhs: (integer))))))
+  (const_assign
+    lhs: (constant)
+    rhs: (begin body: (expressions (const_assign lhs: (constant) rhs: (integer)))))
+  (const_assign
+    lhs: (constant)
+    rhs: (begin
+      body: (expressions (integer))
+      rescue: (rescue body: (expressions (const_assign lhs: (constant) rhs: (integer))))))
+  (const_assign
+    lhs: (constant)
+    rhs: (begin
+      body: (expressions (integer))
+      rescue: (rescue body: (expressions (integer)))
+      else: (else body: (expressions (const_assign lhs: (constant) rhs: (integer))))))
+  (const_assign
+    lhs: (constant)
+    rhs: (begin
+      body: (expressions (integer))
+      ensure: (ensure body: (expressions (const_assign lhs: (constant) rhs: (integer)))))))
+
+================================================================================
+Require inside declarations
+================================================================================
+class Foo; require "bar"; end
+module Foo; require "bar"; end
+def foo; require "bar"; end
+--------------------------------------------------------------------------------
+
+(expressions
+  (class_def name: (constant) body: (expressions (require (string (literal_content)))))
+  (module_def name: (constant) body: (expressions (require (string (literal_content)))))
+  (method_def name: (identifier) body: (expressions (require (string (literal_content))))))
 
 ================================================================================
 Octal escapes followed by another digit
