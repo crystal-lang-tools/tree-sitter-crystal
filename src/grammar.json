@@ -13050,6 +13050,10 @@
         {
           "type": "SYMBOL",
           "name": "out"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "underscore"
         }
       ]
     },
@@ -13068,10 +13072,6 @@
           },
           "named": true,
           "value": "const_assign"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "underscore"
         },
         {
           "type": "SYMBOL",

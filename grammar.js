@@ -2717,12 +2717,12 @@ module.exports = grammar({
       $.double_splat,
       $.named_expr,
       $.out,
+      $.underscore,
     ),
 
     _parenthesized_argument: $ => choice(
       $._argument,
       alias($._constant_assignment_argument, $.const_assign),
-      $.underscore,
       // A method definition can be an argument, as in `memoize(def foo ... end)`.
       $.method_def,
     ),
