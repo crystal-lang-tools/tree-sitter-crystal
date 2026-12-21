@@ -27,6 +27,146 @@ end
   (method_def name: (identifier) type: (constant)))
 
 ================================================================================
+Nilable indexing before adding arguments
+================================================================================
+foo[]?
+foo[]?.bar
+foo[]?[]?
+--------------------------------------------------------------------------------
+
+(expressions
+  (index_call receiver: (identifier) method: (operator))
+  (call receiver: (index_call receiver: (identifier) method: (operator)) method: (identifier))
+  (index_call
+    receiver: (index_call receiver: (identifier) method: (operator))
+    method: (operator)))
+
+================================================================================
+Assignments to nilable index calls
+================================================================================
+foo[]? = 1
+foo[]? += 1
+foo[0]? = 1
+foo[0]? += 1
+foo.[0]? = 1
+foo.[0]? += 1
+--------------------------------------------------------------------------------
+
+(expressions
+  (assign lhs: (index_call receiver: (identifier) method: (operator)) rhs: (integer))
+  (op_assign
+    lhs: (index_call receiver: (identifier) method: (operator))
+    (operator)
+    rhs: (integer))
+  (assign
+    lhs: (index_call
+      receiver: (identifier)
+      method: (operator)
+      arguments: (argument_list (integer)))
+    rhs: (integer))
+  (op_assign
+    lhs: (index_call
+      receiver: (identifier)
+      method: (operator)
+      arguments: (argument_list (integer)))
+    (operator)
+    rhs: (integer))
+  (assign
+    lhs: (index_call
+      receiver: (identifier)
+      method: (operator)
+      arguments: (argument_list (integer)))
+    rhs: (integer))
+  (op_assign
+    lhs: (index_call
+      receiver: (identifier)
+      method: (operator)
+      arguments: (argument_list (integer)))
+    (operator)
+    rhs: (integer)))
+
+================================================================================
+Index assignments in short blocks
+================================================================================
+foo &.[0]? = 1
+foo &.[]?=(1)
+foo &.[]? = 1
+foo &.[]?(0)=(1)
+foo &.[]?(0) = 1
+foo &.[](0)=(1)
+foo &.[](0) = 1
+foo &.bar.[](0)=(1)
+foo &.bar.[](0) = 1
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            (index_call method: (operator) arguments: (argument_list (integer))))
+          rhs: (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign lhs: (implicit_object_call method: (operator)) rhs: (expressions (integer))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument (assign lhs: (implicit_object_call method: (operator)) rhs: (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call method: (operator) arguments: (argument_list (integer)))
+          rhs: (expressions (integer))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call method: (operator) arguments: (argument_list (integer)))
+          rhs: (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call method: (operator) arguments: (argument_list (integer)))
+          rhs: (expressions (integer))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call method: (operator) arguments: (argument_list (integer)))
+          rhs: (integer)))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            receiver: (implicit_object_call method: (identifier))
+            method: (operator)
+            arguments: (argument_list (integer)))
+          rhs: (expressions (integer))))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (block_argument
+        (assign
+          lhs: (implicit_object_call
+            receiver: (implicit_object_call method: (identifier))
+            method: (operator)
+            arguments: (argument_list (integer)))
+          rhs: (integer))))))
+
+================================================================================
 Setter parameters while editing arity
 ================================================================================
 def foo=(a, b); end
