@@ -192,6 +192,7 @@ module.exports = grammar({
   word: $ => $.identifier,
 
   inline: $ => [
+    $._argument,
     $._statement,
     $._terminator,
     $._string_literal_content,
@@ -1192,20 +1193,16 @@ module.exports = grammar({
       )
     },
 
-    // Same as argument_list_with_parens, except without `token.immediate`
-    annotation_argument_list: $ => {
-      const args = choice($._expression, $.splat, $.double_splat, $.named_expr, $.out)
-
-      return seq(
-        '(',
-        optional(seq(
-          args,
-          repeat(seq(',', args)),
-          optional(','),
-        )),
-        ')',
-      )
-    },
+    // An annotation allows whitespace before the opening parenthesis.
+    annotation_argument_list: $ => seq(
+      '(',
+      optional(seq(
+        $._argument,
+        repeat(seq(',', $._argument)),
+        optional(','),
+      )),
+      ')',
+    ),
 
     module_def: $ => seq(
       'module',
@@ -2050,15 +2047,11 @@ module.exports = grammar({
       return prec('dot_operator', seq(receiver, '.', method))
     },
 
-    bracket_argument_list: $ => {
-      const args = choice($._expression, $.splat, $.double_splat, $.named_expr, $.out)
-
-      return seq(
-        args,
-        repeat(seq(',', args)),
-        optional(','),
-      )
-    },
+    bracket_argument_list: $ => seq(
+      $._argument,
+      repeat(seq(',', $._argument)),
+      optional(','),
+    ),
 
     _macro_node: $ => choice(
       $.macro_expression,
@@ -2730,59 +2723,61 @@ module.exports = grammar({
       )
     },
 
-    argument_list_no_parens: $ => {
-      const args = choice($._expression, $.splat, $.double_splat, $.named_expr, $.out)
+    argument_list_no_parens: $ => prec.right(seq(
+      optional($._start_of_parenless_args),
+      $._argument,
+      repeat(prec('comma', seq(',', $._argument))),
+    )),
 
-      return prec.right(seq(
-        optional($._start_of_parenless_args),
-        args,
-        repeat(prec('comma', seq(',', args))),
-      ))
-    },
+    argument_list_no_parens_with_block: $ => prec.right(seq(
+      optional($._start_of_parenless_args),
+      optional(seq(
+        $._argument,
+        repeat(prec('comma', seq(',', $._argument))),
+        ',',
+      )),
+      $.block_argument,
+    )),
 
-    argument_list_no_parens_with_block: $ => {
-      const args = choice($._expression, $.splat, $.double_splat, $.named_expr, $.out)
-
-      return prec.right(seq(
-        optional($._start_of_parenless_args),
-        optional(seq(
-          args,
-          repeat(prec('comma', seq(',', args))),
-          ',',
-        )),
-        $.block_argument,
-      ))
-    },
-
-    _parenthesized_argument: $ => choice(
+    _argument: $ => choice(
       $._expression,
-      alias($._constant_assignment_argument, $.const_assign),
-      $.underscore,
       $.splat,
       $.double_splat,
       $.named_expr,
       $.out,
+    ),
+
+    _parenthesized_argument: $ => choice(
+      $._argument,
+      alias($._constant_assignment_argument, $.const_assign),
+      $.underscore,
       // A method definition can be an argument, as in `memoize(def foo ... end)`.
       $.method_def,
     ),
 
+    // Reduce the list before the closing delimiter so its states can be
+    // shared across call sites. A block argument requires a literal comma.
+    _parenthesized_arguments: $ => seq(
+      $._parenthesized_argument,
+      repeat(seq(',', $._parenthesized_argument)),
+      optional($._trailing_comma),
+    ),
+
+    _arguments_before_block: $ => seq(
+      $._parenthesized_argument,
+      repeat(seq(',', $._parenthesized_argument)),
+      ',',
+    ),
+
     argument_list_with_parens: $ => prec.right(seq(
       token.immediate('('),
-      optional(seq(
-        $._parenthesized_argument,
-        repeat(seq(',', $._parenthesized_argument)),
-        optional($._trailing_comma),
-      )),
+      optional($._parenthesized_arguments),
       ')',
     )),
 
     argument_list_with_parens_and_block: $ => prec.right(seq(
       token.immediate('('),
-      optional(seq(
-        $._parenthesized_argument,
-        repeat(seq(',', $._parenthesized_argument)),
-        ',',
-      )),
+      optional($._arguments_before_block),
       $.block_argument,
       ')',
     )),
