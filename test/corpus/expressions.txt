@@ -7404,3 +7404,29 @@ end
           name: (identifier)))
       body: (expressions
         (identifier)))))
+
+================================================================================
+block argument after a double splat
+:language(crystal)
+================================================================================
+foo 1, **bar, &block
+foo(1, **bar, &block)
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (integer)
+      (double_splat
+        (identifier))
+      (block_argument
+        (identifier))))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (integer)
+      (double_splat
+        (identifier))
+      (block_argument
+        (identifier)))))
