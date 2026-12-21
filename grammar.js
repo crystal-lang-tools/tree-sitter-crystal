@@ -744,7 +744,7 @@ module.exports = grammar({
     char: $ => seq(
       '\'',
       choice(
-        alias(token.immediate(prec(1, /[^\\]/)), $.literal_content),
+        alias(token.immediate(prec(1, /[^\\']/)), $.literal_content),
         alias($.char_escape_sequence, $.escape_sequence),
       ),
       token.immediate('\''),
