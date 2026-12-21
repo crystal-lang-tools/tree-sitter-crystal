@@ -1667,14 +1667,13 @@ module.exports = grammar({
       )
     },
 
-    typeof: $ => seq(
-      'typeof',
-      '(',
+    _expression_list: $ => seq(
       $._expression,
       repeat(seq(',', $._expression)),
       optional(','),
-      ')',
     ),
+
+    typeof: $ => seq('typeof', '(', $._expression_list, ')'),
 
     pointerof: $ => seq(
       'pointerof',
@@ -1777,11 +1776,7 @@ module.exports = grammar({
       const exp = seq(
         optional($._start_of_macro_var_exps),
         token.immediate('{'),
-        optional(seq(
-          $._expression,
-          repeat(seq(',', $._expression)),
-          optional(','),
-        )),
+        optional($._expression_list),
         '}',
       )
 
