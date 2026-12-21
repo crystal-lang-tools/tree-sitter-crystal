@@ -601,7 +601,7 @@ def worst_syntax(b, &:
 ================================================================================
 method definitions with splat parameters
 ================================================================================
-def foo(*); end
+def foo(*, option); end
 
 def bar(a, *b : Int32, c, **d : Bool); end
 
@@ -612,7 +612,9 @@ def baz(*a, **b, &c); end
   (method_def
     name: (identifier)
     params: (param_list
-      (splat_param)))
+      (splat_param)
+      (param
+        name: (identifier))))
   (method_def
     name: (identifier)
     params: (param_list

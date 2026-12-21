@@ -27,6 +27,169 @@ end
   (method_def name: (identifier) type: (constant)))
 
 ================================================================================
+Setter parameters while editing arity
+================================================================================
+def foo=(a, b); end
+def foo=(a = 1, b = 2); end
+def foo=(*args); end
+def foo=(**kwargs); end
+def foo=(*, a); end
+def foo=(&block); end
+def foo=(x, &); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier)) (param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param name: (identifier) default: (integer))
+      (param name: (identifier) default: (integer))))
+  (method_def name: (identifier) params: (param_list (splat_param name: (identifier))))
+  (method_def name: (identifier) params: (param_list (double_splat_param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list (splat_param) (param name: (identifier))))
+  (method_def name: (identifier) params: (param_list (block_param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier)) (block_param))))
+
+================================================================================
+Splat placement in method and macro signatures
+================================================================================
+def foo(x, *); 1; end
+def foo(**args, **args2); end
+def foo(**args, x); end
+def foo(**args, *x); end
+macro foo(x, *); 1; end
+macro foo(*x, *y); end
+def foo(*); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier)) (splat_param))
+    body: (expressions (integer)))
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (double_splat_param name: (identifier))
+      (double_splat_param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list (double_splat_param name: (identifier)) (param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (double_splat_param name: (identifier))
+      (splat_param name: (identifier))))
+  (macro_def
+    name: (identifier)
+    params: (param_list (param name: (identifier)) (splat_param))
+    body: (expressions (macro_content)))
+  (macro_def
+    name: (identifier)
+    params: (param_list (splat_param name: (identifier)) (splat_param name: (identifier)))
+    body: (expressions (macro_content)))
+  (method_def name: (identifier) params: (param_list (splat_param))))
+
+================================================================================
+Multiple splats in block and class parameters
+================================================================================
+x { |*a, *b| }
+class Foo(*T, *U); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    method: (identifier)
+    block: (block
+      params: (param_list (splat_param name: (identifier)) (splat_param name: (identifier)))))
+  (class_def
+    name: (generic_type (constant) params: (param_list (splat (constant)) (splat (constant))))
+    body: (expressions)))
+
+================================================================================
+Proc parameters in the block or signature
+================================================================================
+{1, ->{ |x| x } }
+{1, ->{ |_| x } }
+->(x y) { }
+->(x, y z) { }
+--------------------------------------------------------------------------------
+
+(expressions
+  (tuple
+    (integer)
+    (proc
+      block: (block
+        params: (param_list (param name: (identifier)))
+        body: (expressions (identifier)))))
+  (tuple
+    (integer)
+    (proc
+      block: (block
+        params: (param_list (param name: (underscore)))
+        body: (expressions (identifier)))))
+  (proc
+    params: (param_list (param extern_name: (identifier) name: (identifier)))
+    block: (block))
+  (proc
+    params: (param_list
+      (param name: (identifier))
+      (param extern_name: (identifier) name: (identifier)))
+    block: (block)))
+
+================================================================================
+Splatted parameter types
+================================================================================
+def foo(x : *Int32); end
+def foo(x : (*Int32)); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier) type: (splat_type (constant)))))
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier) type: (splat_type (constant))))))
+
+================================================================================
+Parameter defaults, names and restrictions
+================================================================================
+def foo(var = x : Int); end
+def foo(_ y); y; end
+def foo(x = 1, y); end
+macro foo(x : Int32); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param
+        name: (identifier)
+        default: (type_declaration var: (identifier) type: (constant)))))
+  (method_def
+    name: (identifier)
+    params: (param_list (param extern_name: (identifier) name: (identifier)))
+    body: (expressions (identifier)))
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param name: (identifier) default: (integer))
+      (param name: (identifier))))
+  (macro_def
+    name: (identifier)
+    params: (param_list (param name: (identifier) type: (constant)))
+    body: (expressions (macro_content))))
+
+================================================================================
 Quoted parameter labels while editing their contents
 ================================================================================
 def foo("bar #{1} qux" y); y; end

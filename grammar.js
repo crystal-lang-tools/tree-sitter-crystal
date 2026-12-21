@@ -1557,10 +1557,7 @@ module.exports = grammar({
     },
 
     param_list: $ => {
-      // Splat and double splat params have restrictions on where they can appear in the parameter
-      // list: https://crystal-lang.org/reference/1.4/syntax_and_semantics/default_values_named_arguments_splats_tuples_and_overloading.html
-      // However, it's much simpler for the grammar to treat them interchangably. (Otherwise the
-      // repeats and comma placement would be ugly.) We'll leave the rest up to the compiler.
+      // Keep the list intact while parameters are reordered. The compiler checks splat placement.
       const param = choice($.param, $.splat_param, $.double_splat_param)
 
       return choice(
