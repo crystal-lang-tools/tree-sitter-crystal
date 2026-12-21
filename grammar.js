@@ -1563,7 +1563,9 @@ module.exports = grammar({
     },
 
     param: $ => {
-      const extern_name = field('extern_name', $.identifier)
+      const extern_name = field('extern_name', choice(
+        $.identifier, $.string,
+      ))
       const name = field('name', choice(
         $.identifier,
         alias($.identifier_method_call, $.identifier),

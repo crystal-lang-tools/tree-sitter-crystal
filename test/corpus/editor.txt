@@ -16,3 +16,28 @@ end
   (method_def name: (identifier) type: (constant))
   (method_def name: (identifier) type: (constant))
   (method_def name: (identifier) type: (constant)))
+
+================================================================================
+Quoted parameter labels while editing their contents
+================================================================================
+def foo("bar #{1} qux" y); y; end
+def foo("" y); y; end
+macro foo("" y); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param
+        extern_name: (string (literal_content) (interpolation (integer)) (literal_content))
+        name: (identifier)))
+    body: (expressions (identifier)))
+  (method_def
+    name: (identifier)
+    params: (param_list (param extern_name: (string) name: (identifier)))
+    body: (expressions (identifier)))
+  (macro_def
+    name: (identifier)
+    params: (param_list (param extern_name: (string) name: (identifier)))
+    body: (expressions (macro_content))))

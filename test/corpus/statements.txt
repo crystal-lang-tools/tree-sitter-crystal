@@ -2955,6 +2955,24 @@ end
     name: (identifier)))
 
 ================================================================================
+quoted external parameter name
+:language(crystal)
+================================================================================
+def foo("bar qux" y); y; end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param
+        extern_name: (string
+          (literal_content))
+        name: (identifier)))
+    body: (expressions
+      (identifier))))
+
+================================================================================
 self as a superclass
 :language(crystal)
 ================================================================================

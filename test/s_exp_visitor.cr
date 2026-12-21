@@ -713,7 +713,11 @@ class SExpVisitor < Crystal::Visitor
                         else                            node.name
                         end
         if node.external_name != node.name && node.external_name != implicit_name
-          print_node("identifier")
+          if source_at(node.location).try(&.starts_with?('"'))
+            print_string(node.external_name)
+          else
+            print_node("identifier")
+          end
         end
       end
 
