@@ -1,0 +1,17 @@
+================================================================================
+parse a = 1; a /b
+:skip
+:language(crystal)
+================================================================================
+a = 1; a /b
+--------------------------------------------------------------------------------
+
+(expressions
+  (assign
+    lhs: (identifier)
+    rhs: (integer))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier))))
