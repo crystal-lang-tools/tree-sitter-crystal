@@ -27,6 +27,56 @@ end
   (method_def name: (identifier) type: (constant)))
 
 ================================================================================
+Method names that Crystal reserves for builtins
+================================================================================
+def !; end
+def is_a?; end
+def as; end
+def as?; end
+def responds_to?; end
+def nil?; end
+def self.!; end
+def self.is_a?; end
+def self.as; end
+def self.as?; end
+def self.responds_to?; end
+def self.nil?; end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def name: (operator))
+  (method_def name: (identifier))
+  (method_def name: (identifier))
+  (method_def name: (identifier))
+  (method_def name: (identifier))
+  (method_def name: (identifier))
+  (method_def class: (self) name: (operator))
+  (method_def class: (self) name: (identifier))
+  (method_def class: (self) name: (identifier))
+  (method_def class: (self) name: (identifier))
+  (method_def class: (self) name: (identifier))
+  (method_def class: (self) name: (identifier)))
+
+================================================================================
+Macro names that Crystal reserves for builtins
+================================================================================
+macro !;end
+macro is_a?; end
+macro as; end
+macro as?; end
+macro responds_to?; end
+macro nil?; end
+--------------------------------------------------------------------------------
+
+(expressions
+  (macro_def name: (operator))
+  (macro_def name: (identifier) body: (expressions (macro_content)))
+  (macro_def name: (identifier) body: (expressions (macro_content)))
+  (macro_def name: (identifier) body: (expressions (macro_content)))
+  (macro_def name: (identifier) body: (expressions (macro_content)))
+  (macro_def name: (identifier) body: (expressions (macro_content))))
+
+================================================================================
 Nilable indexing before adding arguments
 ================================================================================
 foo[]?
@@ -507,6 +557,203 @@ foo(**bar, out x)
   (call
     method: (identifier)
     arguments: (argument_list (double_splat (identifier)) (out (identifier)))))
+
+================================================================================
+Repeated names in signatures and argument lists
+================================================================================
+def foo(x x); 1; end
+def foo(x @x); 1; end
+def foo(x @@x); 1; end
+def foo(x : U) forall U, U; end
+Foo({x: X, x: Y})
+{a: 1, a: 2}
+foo x: 1, x: 1
+def foo(x, x); end
+def foo(x y, x z); end
+class Foo(T, T); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list (param extern_name: (identifier) name: (identifier)))
+    body: (expressions (integer)))
+  (method_def
+    name: (identifier)
+    params: (param_list (param extern_name: (identifier) name: (instance_var)))
+    body: (expressions (integer)))
+  (method_def
+    name: (identifier)
+    params: (param_list (param extern_name: (identifier) name: (class_var)))
+    body: (expressions (integer)))
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier) type: (constant)))
+    forall: (forall (constant) (constant)))
+  (generic_instance_type
+    (constant)
+    params: (param_list
+      (named_tuple_type
+        (named_type name: (identifier) (constant))
+        (named_type name: (identifier) (constant)))))
+  (named_tuple
+    (named_expr name: (identifier) (integer))
+    (named_expr name: (identifier) (integer)))
+  (call
+    method: (identifier)
+    arguments: (argument_list
+      (named_expr name: (identifier) (integer))
+      (named_expr name: (identifier) (integer))))
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier)) (param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (param extern_name: (identifier) name: (identifier))
+      (param extern_name: (identifier) name: (identifier))))
+  (class_def
+    name: (generic_type (constant) params: (param_list (constant) (constant)))
+    body: (expressions)))
+
+================================================================================
+Repeated proc and block parameters
+================================================================================
+->(x : Int32, x : Int32) {}
+foo { |x, x| }
+foo { |x, (x)| }
+foo { |(x, x)| }
+--------------------------------------------------------------------------------
+
+(expressions
+  (proc
+    params: (param_list
+      (param name: (identifier) type: (constant))
+      (param name: (identifier) type: (constant)))
+    block: (block))
+  (call
+    method: (identifier)
+    block: (block params: (param_list (param name: (identifier)) (param name: (identifier)))))
+  (call
+    method: (identifier)
+    block: (block params: (param_list (param name: (identifier)) (param name: (identifier)))))
+  (call
+    method: (identifier)
+    block: (block params: (param_list (param name: (identifier)) (param name: (identifier))))))
+
+================================================================================
+Repeated splat and block names
+================================================================================
+def foo(*x, **x); end
+def foo(*x, &x); end
+def foo(**x, &x); end
+def foo(x, **x); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (splat_param name: (identifier))
+      (double_splat_param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list (splat_param name: (identifier)) (block_param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list
+      (double_splat_param name: (identifier))
+      (block_param name: (identifier))))
+  (method_def
+    name: (identifier)
+    params: (param_list (param name: (identifier)) (double_splat_param name: (identifier)))))
+
+================================================================================
+Repeated foreign function parameters
+================================================================================
+fun foo(x : Int32, x : Int64); end
+lib Foo; fun foo(x : Int32, x : Int64); end
+--------------------------------------------------------------------------------
+
+(expressions
+  (fun_def
+    name: (identifier)
+    params: (param_list
+      (fun_param name: (identifier) type: (constant))
+      (fun_param name: (identifier) type: (constant)))
+    body: (expressions))
+  (lib_def
+    name: (constant)
+    body: (expressions
+      (fun_def
+        name: (identifier)
+        params: (param_list
+          (fun_param name: (identifier) type: (constant))
+          (fun_param name: (identifier) type: (constant)))))))
+
+================================================================================
+Repeated case patterns
+================================================================================
+case x; when nil; 2; when nil; end
+case x; when true; 2; when true; end
+case x; when 1; 2; when 1; end
+case x; when 'a'; 2; when 'a'; end
+case x; when "a"; 2; when "a"; end
+case x; when :a; 2; when :a; end
+case x; when {1, 2}; 2; when {1, 2}; end
+case x; when [1, 2]; 2; when [1, 2]; end
+case x; when 1..2; 2; when 1..2; end
+case x; when /x/; 2; when /x/; end
+case x; when X; 2; when X; end
+--------------------------------------------------------------------------------
+
+(expressions
+  (case
+    cond: (identifier)
+    (when cond: (nil) body: (expressions (integer)))
+    (when cond: (nil)))
+  (case
+    cond: (identifier)
+    (when cond: (true) body: (expressions (integer)))
+    (when cond: (true)))
+  (case
+    cond: (identifier)
+    (when cond: (integer) body: (expressions (integer)))
+    (when cond: (integer)))
+  (case
+    cond: (identifier)
+    (when cond: (char (literal_content)) body: (expressions (integer)))
+    (when cond: (char (literal_content))))
+  (case
+    cond: (identifier)
+    (when cond: (string (literal_content)) body: (expressions (integer)))
+    (when cond: (string (literal_content))))
+  (case
+    cond: (identifier)
+    (when cond: (symbol (literal_content)) body: (expressions (integer)))
+    (when cond: (symbol (literal_content))))
+  (case
+    cond: (identifier)
+    (when cond: (tuple (integer) (integer)) body: (expressions (integer)))
+    (when cond: (tuple (integer) (integer))))
+  (case
+    cond: (identifier)
+    (when cond: (array (integer) (integer)) body: (expressions (integer)))
+    (when cond: (array (integer) (integer))))
+  (case
+    cond: (identifier)
+    (when
+      cond: (range begin: (integer) operator: (operator) end: (integer))
+      body: (expressions (integer)))
+    (when cond: (range begin: (integer) operator: (operator) end: (integer))))
+  (case
+    cond: (identifier)
+    (when cond: (regex (literal_content)) body: (expressions (integer)))
+    (when cond: (regex (literal_content))))
+  (case
+    cond: (identifier)
+    (when cond: (constant) body: (expressions (integer)))
+    (when cond: (constant))))
 
 ================================================================================
 Capture indices outside the compiler range
