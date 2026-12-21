@@ -381,17 +381,7 @@ module.exports = grammar({
     // `lookahead_start_of_type`) but some parsing decisions don't invoke the
     // scanner. The way tree-sitter resolves this conflict may not exactly
     // match the behavior of Crystal's parser, but hopefully it's good enough.
-    [
-      $.proc_type,
-    ],
-
-    // Similar conflicts for the other proc type variations
-    [
-      $.no_args_proc_type,
-    ],
-    [
-      $.parenthesized_proc_type,
-    ],
+    [$._proc_type_tail],
 
     // When the parser is in this state:
     //   lib Foo
@@ -1104,25 +1094,16 @@ module.exports = grammar({
       ))
     },
 
-    proc: $ => {
-      const params = seq(
-        '(',
-        field('params', optional(alias($.proc_param_list, $.param_list))),
-        ')',
-      )
-      const return_type = field('type', seq(/:\s/, $._bare_type))
-      const block = field('block', choice(
-        alias($.do_end_block, $.block),
-        alias($.brace_block, $.block),
-      ))
+    _proc_head: $ => seq(
+      '->',
+      optional(seq('(', field('params', optional(alias($.proc_param_list, $.param_list))), ')')),
+      optional(field('type', seq(/:\s/, $._bare_type))),
+    ),
 
-      return seq(
-        '->',
-        optional(params),
-        optional(return_type),
-        block,
-      )
-    },
+    proc: $ => seq(
+      $._proc_head,
+      field('block', choice(alias($.do_end_block, $.block), alias($.brace_block, $.block))),
+    ),
 
     proc_param_list: $ => seq(
       $.param,
@@ -1250,62 +1231,43 @@ module.exports = grammar({
       'end',
     ),
 
-    _base_fun_def: $ => {
-      const name = field('name', choice(
-        $.identifier,
-        alias($.identifier_method_call, $.identifier),
-      ))
-      const real_name = seq('=',
-        field('real_name', choice($.identifier, $.constant, $.string)),
-      )
-      const params = seq(
-        '(', optional(field('params', alias($.fun_param_list, $.param_list))), ')',
-      )
-      const return_type = field('type', seq($._type_field_separator, $._bare_type))
+    _fun_name: $ => field('name', choice(
+      $.identifier,
+      alias($.identifier_method_call, $.identifier),
+    )),
 
-      return prec.right(seq(
-        'fun',
-        name,
-        optional(real_name),
-        optional(params),
-        optional(return_type),
-      ))
-    },
+    _fun_real_name: $ => seq('=', field('real_name', choice($.identifier, $.constant, $.string))),
 
-    top_level_fun_def: $ => {
-      return seq(
-        $._base_fun_def,
-        $._statement_body_end,
-      )
-    },
+    _fun_params: $ => seq(
+      '(',
+      optional(field('params', alias($.fun_param_list, $.param_list))),
+      ')',
+    ),
 
-    fun_def: $ => {
-      const name = field('name', choice(
-        $.identifier,
-        alias($.identifier_method_call, $.identifier),
-        $.constant,
-      ))
-      const real_name = seq('=',
-        field('real_name', choice($.identifier, $.constant, $.string)),
-      )
-      const params = seq(
-        optional($._line_break),
-        '(',
-        optional(field('params',
-          alias($.fun_type_param_list, $.param_list),
-        )),
-        ')',
-      )
-      const return_type = field('type', seq($._type_field_separator, $._bare_type))
+    _base_fun_def: $ => prec.right(seq(
+      'fun',
+      $._fun_name,
+      optional($._fun_real_name),
+      optional($._fun_params),
+      optional(field('type', seq($._type_field_separator, $._bare_type))),
+    )),
 
-      return seq(
-        'fun',
-        name,
-        optional(real_name),
-        optional(params),
-        optional(return_type),
-      )
-    },
+    top_level_fun_def: $ => seq($._base_fun_def, $._statement_body_end),
+
+    _lib_fun_params: $ => seq(
+      optional($._line_break),
+      '(',
+      optional(field('params', alias($.fun_type_param_list, $.param_list))),
+      ')',
+    ),
+
+    fun_def: $ => seq(
+      'fun',
+      choice($._fun_name, field('name', $.constant)),
+      optional($._fun_real_name),
+      optional($._lib_fun_params),
+      optional(field('type', seq($._type_field_separator, $._bare_type))),
+    ),
 
     fun_param_list: $ => {
       return seq(
@@ -1330,8 +1292,7 @@ module.exports = grammar({
 
     _fun_proc_type: $ => prec('proc_type', seq(
       $._parenthesized_type,
-      '->',
-      optional(prec.dynamic(10, field('return', $._type))),
+      $._proc_type_tail,
     )),
 
     fun_param: $ => {
@@ -1867,7 +1828,7 @@ module.exports = grammar({
       $.union_type,
       $.tuple_type,
       $.named_tuple_type,
-      alias($.no_args_proc_type, $.proc_type),
+      alias($._proc_type_tail, $.proc_type),
       alias($.parenthesized_proc_type, $.proc_type),
       $.class_type,
       $.underscore,
@@ -1908,12 +1869,11 @@ module.exports = grammar({
     proc_type: $ => prec('proc_type', seq(
       $._splattable_type,
       repeat(seq(',', $._splattable_type)),
-      '->',
-      // use dynamic precedence so a valid return type is prefered
-      optional(prec.dynamic(10, field('return', $._type))),
+      $._proc_type_tail,
     )),
 
-    no_args_proc_type: $ => prec('proc_type', seq(
+    // All proc forms share the arrow and prefer a return type when one parses.
+    _proc_type_tail: $ => prec('proc_type', seq(
       '->',
       optional(prec.dynamic(10, field('return', $._type))),
     )),
@@ -1929,8 +1889,7 @@ module.exports = grammar({
 
     parenthesized_proc_type: $ => prec('proc_type', seq(
       $._proc_type_params,
-      '->',
-      optional(prec.dynamic(10, field('return', $._type))),
+      $._proc_type_tail,
     )),
 
     splat_type: $ => prec('splat_type', seq(
