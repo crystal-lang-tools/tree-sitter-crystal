@@ -2632,7 +2632,7 @@ module.exports = grammar({
     },
 
     binary_or_operator: $ => {
-      const operator = choice('|', '^')
+      const operator = token(choice('|', '^'))
       const receiver = field('receiver', $._expression)
       const method = field('method', alias(operator, $.operator))
       const arg = field('arguments', alias($._expression, $.argument_list))
@@ -2643,7 +2643,7 @@ module.exports = grammar({
     },
 
     equality_operator: $ => {
-      const operator = choice('==', '!=', '=~', '!~', '===')
+      const operator = token(choice('==', '!=', '=~', '!~', '==='))
       const receiver = field('receiver', $._expression)
       const method = field('method', alias(operator, $.operator))
       const arg = field('arguments', alias($._expression, $.argument_list))
