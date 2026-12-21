@@ -1257,7 +1257,7 @@ module.exports = grammar({
     _lib_fun_params: $ => seq(
       optional($._line_break),
       '(',
-      optional(field('params', alias($.fun_type_param_list, $.param_list))),
+      optional(choice('...', field('params', alias($.fun_type_param_list, $.param_list)))),
       ')',
     ),
 

@@ -5272,17 +5272,26 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
-              "name": "params",
-              "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "fun_type_param_list"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "..."
                 },
-                "named": true,
-                "value": "param_list"
-              }
+                {
+                  "type": "FIELD",
+                  "name": "params",
+                  "content": {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "fun_type_param_list"
+                    },
+                    "named": true,
+                    "value": "param_list"
+                  }
+                }
+              ]
             },
             {
               "type": "BLANK"

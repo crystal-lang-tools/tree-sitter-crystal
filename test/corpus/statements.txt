@@ -2952,3 +2952,19 @@ class Foo < self; end
     name: (constant)
     superclass: (self)
     body: (expressions)))
+
+================================================================================
+variadic foreign function without fixed parameters
+:language(crystal)
+================================================================================
+lib LibC
+fun getchar(...)
+end
+--------------------------------------------------------------------------------
+
+(expressions
+  (lib_def
+    name: (constant)
+    body: (expressions
+      (fun_def
+        name: (identifier)))))
