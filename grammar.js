@@ -363,7 +363,7 @@ module.exports = grammar({
     //   -> : ( A , B -> ) do ... end
     //   -> : ( A , B ) -> do ... end
     [
-      $._bare_type, $.proc_type, $.parenthesized_proc_type,
+      $._bare_type, $.proc_type, $._proc_type_params,
     ],
 
     // Determining when to end a proc type is very complex. For instance, when
@@ -1921,20 +1921,17 @@ module.exports = grammar({
       optional(prec.dynamic(10, field('return', $._type))),
     )),
 
-    parenthesized_proc_type: $ => prec('proc_type', seq(
+    _proc_type_params: $ => seq(
       '(',
       choice(
-        seq(
-          $._splattable_type,
-          repeat1(seq(',', $._splattable_type)),
-          optional(','),
-        ),
-        seq(
-          $._bare_type,
-          ',',
-        ),
+        seq($._splattable_type, repeat1(seq(',', $._splattable_type)), optional(',')),
+        seq($._bare_type, ','),
       ),
       ')',
+    ),
+
+    parenthesized_proc_type: $ => prec('proc_type', seq(
+      $._proc_type_params,
       '->',
       optional(prec.dynamic(10, field('return', $._type))),
     )),
