@@ -7124,3 +7124,103 @@ cond ? render String : fallback
       arguments: (argument_list
         (constant)))
     else: (identifier)))
+
+================================================================================
+modulo before percent literal prefixes
+:language(crystal)
+================================================================================
+foo%i
+foo%q
+foo%Q
+foo%r
+foo%x
+foo%w
+foo%W
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (constant)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (constant))))
+
+================================================================================
+spaced modulo before percent literal prefixes
+:language(crystal)
+================================================================================
+foo %i
+foo %q
+foo %Q
+foo %r
+foo %x
+foo %w
+foo %W
+--------------------------------------------------------------------------------
+
+(expressions
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (constant)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (identifier)))
+  (call
+    receiver: (identifier)
+    method: (operator)
+    arguments: (argument_list
+      (constant))))

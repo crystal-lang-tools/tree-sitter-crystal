@@ -2971,6 +2971,9 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
         case '%':
             lex_advance(lexer);
 
+            // A percent literal prefix without a delimiter is the divisor in foo%i.
+            lexer->mark_end(lexer);
+
             // End of a macro expression
             if (lexer->lookahead == '}') {
                 return false;
@@ -3055,6 +3058,7 @@ static bool inner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols)
 
                 if (opening_char) {
                     lex_advance(lexer);
+                    lexer->mark_end(lexer);
 
                     if (!valid_symbols[return_symbol]) {
                         return false;
