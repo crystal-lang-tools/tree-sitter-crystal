@@ -1016,8 +1016,6 @@ d |
 456
 7]
 
-# This is possibly a bug with the Crystal parser
-%w<a <b c >
 %w<a <b c>>
 --------------------------------------------------------------------------------
 
@@ -1087,14 +1085,21 @@ d |
       (literal_content))
     (string
       (literal_content)))
-  (comment)
   (array
     (string
       (literal_content))
     (string
       (literal_content))
     (string
-      (literal_content)))
+      (literal_content))))
+
+================================================================================
+legacy unbalanced percent string array
+================================================================================
+%w<a <b c >
+--------------------------------------------------------------------------------
+
+(expressions
   (array
     (string
       (literal_content))
@@ -1125,8 +1130,6 @@ d)
 456
 7]
 
-# This is possibly a bug with the Crystal parser
-%i<a <b c >
 %i<a <b c>>
 --------------------------------------------------------------------------------
 
@@ -1202,14 +1205,21 @@ d)
       (literal_content))
     (symbol
       (literal_content)))
-  (comment)
   (array
     (symbol
       (literal_content))
     (symbol
       (literal_content))
     (symbol
-      (literal_content)))
+      (literal_content))))
+
+================================================================================
+legacy unbalanced percent symbol array
+================================================================================
+%i<a <b c >
+--------------------------------------------------------------------------------
+
+(expressions
   (array
     (symbol
       (literal_content))
