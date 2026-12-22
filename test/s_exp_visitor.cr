@@ -1151,6 +1151,12 @@ class SExpVisitor < Crystal::Visitor
   end
 
   def visit(node : Union)
+    # The compiler can represent a parenthesized type as a one-member union.
+    if node.types.size == 1
+      node.types.first.accept self
+      return false
+    end
+
     # The type `Foo?` is expanded to `Union(Foo, ::Nil)`
     if node.types.size == 2 && node.types.last.to_s == "::Nil"
       in_node("nilable_type") do
